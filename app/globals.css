@@ -1,0 +1,474 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Spectral Flow : V4 "L'instrument"
+   Porcelain ground, deep ink, ONE blue used rarely. Giant sans
+   display. No neon, no glows, no grids, no mono eyebrows.
+   1.5% paper grain. Dark exists only as scoped cinema moments
+   (.cinema) where the product performs.
+   The luxury is what we remove.
+   ============================================================ */
+:root {
+  /* Ground */
+  --background: #FAFAF8;
+  --surface: #FFFFFF;
+  --surface-2: #F3F2EE;
+  --foreground: #0B0F1A;
+
+  /* Ink */
+  --text-primary: #0B0F1A;
+  --text-secondary: #3F4654;
+  --muted: #6A7180;
+
+  /* The one blue */
+  --accent: #0B5FFF;
+  --accent-deep: #0846C0;
+  --accent-soft: rgba(11, 95, 255, 0.07);
+
+  /* Lines */
+  --border: rgba(11, 15, 26, 0.10);
+  --border-strong: rgba(11, 15, 26, 0.22);
+
+  --radius: 16px;
+}
+
+/* Cinema moments : scoped dark. Components keep working because
+   they read the same custom properties. */
+.cinema {
+  --background: #0B0F1A;
+  --surface: #11161F;
+  --surface-2: #161C28;
+  --foreground: #F4F5F2;
+  --text-primary: #F4F5F2;
+  --text-secondary: #B9BEC9;
+  --muted: #828A9A;
+  --accent: #6FA1FF;
+  --accent-deep: #4E84F0;
+  --accent-soft: rgba(111, 161, 255, 0.12);
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  background: #0B0F1A;
+  color: var(--text-primary);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Paper grain : 1.5%: the porcelain is a material, not a void. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.015;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+/* The grain is a desktop nicety : spare small screens the fixed
+   full-viewport overlay while scrolling. */
+@media (max-width: 767px) {
+  body::after { display: none; }
+}
+
+@media (pointer: fine) {
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(11, 15, 26, 0.18);
+    border-radius: 999px;
+    border: 3px solid var(--background);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(11, 15, 26, 0.3); }
+}
+
+/* ----- Type ------------------------------------------------- */
+/* Quiet small caps : sans, never monospace. */
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Figure captions and data labels : same voice, smaller. */
+.figure-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.display {
+  letter-spacing: -0.035em;
+  line-height: 1.03;
+  text-wrap: balance;
+  font-weight: 600;
+}
+
+/* ----- Components ------------------------------------------- */
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow:
+    0 1px 2px rgba(11, 15, 26, 0.04),
+    0 12px 32px -20px rgba(11, 15, 26, 0.12);
+  transition: border-color 0.3s ease, box-shadow 0.35s ease;
+}
+.card:hover {
+  border-color: var(--border-strong);
+}
+.cinema .card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+}
+
+/* Plate : an object presented on a quiet ground. */
+.plate {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 8px);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--accent);
+  color: #FFFFFF;
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(11, 15, 26, 0.12), 0 8px 20px -10px rgba(11, 95, 255, 0.5);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+.btn-primary:hover {
+  background: var(--accent-deep);
+  transform: translateY(-1px);
+}
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(11, 15, 26, 0.16);
+}
+/* Cinema : the accent lightens to #6FA1FF, so the button text flips
+   to ink for contrast; the glow becomes a deep shadow. */
+.cinema .btn-primary {
+  color: #0B0F1A;
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: transparent;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.btn-ghost:hover {
+  border-color: var(--text-primary);
+  background: var(--surface);
+}
+.btn-ghost:active { transform: translateY(1px); }
+.btn-ghost:disabled,
+.btn-primary:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  transform: none;
+}
+.btn-ghost:disabled:hover {
+  border-color: var(--border-strong);
+  background: transparent;
+}
+.btn-primary:disabled:hover {
+  background: var(--accent);
+}
+
+/* Arrow text link : the arrow leans on hover. */
+.textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+.textlink > span:last-child {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  display: inline-block;
+}
+.textlink:hover > span:last-child {
+  transform: translateX(3px);
+}
+
+.hairline {
+  border-top: 1px solid var(--border);
+}
+
+.pill {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  box-shadow: 0 1px 2px rgba(11, 15, 26, 0.04);
+}
+
+/* ----- Motion ------------------------------------------------ */
+@keyframes fade-in-slow {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 1; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+.hero-rise {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ----- Accessibility & selection ----------------------------- */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+::selection {
+  background: rgba(11, 95, 255, 0.15);
+  color: var(--text-primary);
+}
+.cinema ::selection {
+  background: rgba(111, 161, 255, 0.3);
+  color: #F4F5F2;
+}
+
+/* ----- Print : a clean leave-behind ------------------------- */
+/* Everything settles : no motion, no shadows, no grain. Cinema
+   flattens to paper by resetting the tokens it redefines. */
+@media print {
+  * {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+  header { display: none !important; }
+  body::after { display: none !important; }
+  .cinema {
+    --background: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-2: #FFFFFF;
+    --foreground: #0B0F1A;
+    --text-primary: #0B0F1A;
+    --text-secondary: #3F4654;
+    --muted: #6A7180;
+    --accent: #0B5FFF;
+    --accent-deep: #0846C0;
+    --accent-soft: rgba(11, 95, 255, 0.07);
+    --border: rgba(11, 15, 26, 0.10);
+    --border-strong: rgba(11, 15, 26, 0.22);
+    background: #FFFFFF !important;
+  }
+  .cinema .card {
+    background: #FFFFFF;
+  }
+  .card, .plate { border: 1px solid #DDDDDD !important; }
+}
+
+/* ============================================================
+   V3 additions : menu panels, duotone photographs, small
+   utilities. Additive only : nothing above is overridden.
+   ============================================================ */
+
+/* ----- Menu ------------------------------------------------- */
+.nav-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 0.5rem 0.15rem;
+  transition: color 0.2s ease;
+}
+.nav-trigger:hover,
+.nav-trigger[aria-expanded="true"],
+.nav-trigger[data-active="true"] {
+  color: var(--text-primary);
+}
+.nav-trigger .nav-chevron {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-trigger[aria-expanded="true"] .nav-chevron {
+  transform: rotate(180deg);
+}
+
+.nav-panel {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow:
+    0 1px 2px rgba(11, 15, 26, 0.04),
+    0 24px 48px -24px rgba(11, 15, 26, 0.18);
+}
+@keyframes nav-panel-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+.nav-panel-in {
+  animation: nav-panel-in 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nav-panel-link {
+  display: block;
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+.nav-panel-link:hover,
+.nav-panel-link:focus-visible {
+  background: var(--surface-2);
+}
+.nav-panel-link .nav-link-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.nav-panel-link .nav-link-blurb {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* Mobile menu : full screen under the header. */
+.nav-mobile {
+  position: fixed;
+  inset: 4rem 0 0 0;
+  z-index: 60;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--background);
+  border-top: 1px solid var(--border);
+}
+
+/* ----- Duotone photographs ---------------------------------- */
+/* Ink and porcelain only : the photograph is turned to grey, then
+   its darkest tones are lifted to ink and its lightest held at
+   porcelain, so no raw colour ever reaches the page. */
+.duotone {
+  position: relative;
+  overflow: hidden;
+  background: #0B0F1A;
+  isolation: isolate;
+}
+.duotone img,
+.duotone video {
+  filter: grayscale(1) contrast(1.08) brightness(0.97);
+}
+.duotone::before,
+.duotone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.duotone::before {
+  background: #0B0F1A;
+  mix-blend-mode: lighten;
+}
+.duotone::after {
+  background: #FAFAF8;
+  mix-blend-mode: darken;
+}
+
+/* ----- Utilities -------------------------------------------- */
+/* A figure label in sentence case, for dates and sources. */
+.figure-label.is-plain {
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+/* Source note under a quoted figure. */
+.source-note {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.source-note a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: var(--border-strong);
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.source-note a:hover {
+  color: var(--text-primary);
+  text-decoration-color: currentColor;
+}
+
+/* Anchored sections clear the sticky header. */
+section[id],
+div[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Revealed blocks print and render without JS. */
+@media print {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+
+/* Third-party logos are shown in their official colours. */
+.logo-mono { filter: none; }
