@@ -18,6 +18,7 @@ const ROUTES: { path: string; priority: number; changeFrequency: Entry["changeFr
   { path: "/technology", priority: 0.8, changeFrequency: "monthly" },
   { path: "/company", priority: 0.8, changeFrequency: "monthly" },
   { path: "/careers/research-scientist", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/careers/industrialisation", priority: 0.6, changeFrequency: "monthly" },
   { path: "/news", priority: 0.7, changeFrequency: "weekly" },
   { path: "/events", priority: 0.7, changeFrequency: "weekly" },
   { path: "/press", priority: 0.6, changeFrequency: "monthly" },

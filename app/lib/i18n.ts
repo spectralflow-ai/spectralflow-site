@@ -14,6 +14,7 @@ export const FR_PATHS = [
   "/technology",
   "/company",
   "/careers/research-scientist",
+  "/careers/industrialisation",
   "/events",
   "/news",
   "/contact",

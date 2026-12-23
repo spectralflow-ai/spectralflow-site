@@ -499,9 +499,15 @@ export default function Company() {
             .
           </Lead>
           <Body className="mt-8">
-            Open position:{" "}
+            Open positions:
+            <br />
             <Link href="/careers/research-scientist" className="textlink" style={{ color: "var(--text-primary)" }}>
               Research scientist, diamond quantum sensors <span style={{ color: "var(--accent)" }}>→</span>
+            </Link>
+            <br />
+            <Link href="/careers/industrialisation" className="textlink" style={{ color: "var(--text-primary)" }}>
+              Industrialisation of quantum sensors, a 40-day assignment intended to lead to a salaried position{" "}
+              <span style={{ color: "var(--accent)" }}>→</span>
             </Link>
           </Body>
         </Reveal>
