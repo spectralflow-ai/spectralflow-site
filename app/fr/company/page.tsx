@@ -1,4 +1,4 @@
-// fr-source: app/(en)/company/page.tsx sha256:96b26bc2bc69a11a
+// fr-source: app/(en)/company/page.tsx sha256:b166f14693ff0966
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -563,6 +563,13 @@ export default function Company() {
             </Link>
             .
           </Lead>
+          <Body className="mt-8">
+            {fr("Poste ouvert :")}{" "}
+            <Link href={frHref("/careers/research-scientist")} className="textlink" style={{ color: "var(--text-primary)" }}>
+              Chercheuse ou chercheur en capteurs quantiques à diamant{" "}
+              <span style={{ color: "var(--accent)" }}>→</span>
+            </Link>
+          </Body>
         </Reveal>
       </Prose>
 

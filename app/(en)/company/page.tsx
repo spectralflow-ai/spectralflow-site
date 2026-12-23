@@ -498,6 +498,12 @@ export default function Company() {
             </Link>
             .
           </Lead>
+          <Body className="mt-8">
+            Open position:{" "}
+            <Link href="/careers/research-scientist" className="textlink" style={{ color: "var(--text-primary)" }}>
+              Research scientist, diamond quantum sensors <span style={{ color: "var(--accent)" }}>→</span>
+            </Link>
+          </Body>
         </Reveal>
       </Prose>
 

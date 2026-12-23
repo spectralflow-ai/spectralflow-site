@@ -13,6 +13,7 @@ export const FR_PATHS = [
   "/applications/navigation",
   "/technology",
   "/company",
+  "/careers/research-scientist",
   "/events",
   "/news",
   "/contact",
