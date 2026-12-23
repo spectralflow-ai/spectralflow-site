@@ -7,7 +7,7 @@ import { languages } from "../../../lib/i18n";
 const EN_PATH = "/careers/research-scientist";
 const PAGE_PATH = "/careers/research-scientist";
 const TITLE = "Research scientist, diamond quantum sensors (F/M)";
-const DESCRIPTION = "Salaried research position at Spectral Flow: measure, compare and tune room-temperature quantum sensors based on NV centres in diamond.";
+const DESCRIPTION = "Permanent research position at Spectral Flow: develop, measure and compare room-temperature quantum sensors based on NV centres in diamond.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -30,11 +30,17 @@ export const metadata: Metadata = {
   },
 };
 
+const STAND: [string, string][] = [
+  ["What exists", "A first mobile prototype, designed and now being assembled; a simulation checked against more than a hundred published experimental results; partner research laboratories in Europe; first funding secured, and a European project won in December, with the grant agreement in preparation."],
+  ["What does not exist yet", "A measurement on our own diamond."],
+  ["The team", "A founder from business, and partner researchers in diamond growth, nanofabrication, photonics and spin physics. The first hires are planned for 2027. On measurement, your judgement will count from day one."],
+];
+
 const MISSIONS = [
-  "Prepare the method for measuring our sensors and comparing them with others, within a civil European project expected to start in spring 2027.",
-  "Tune the sensor with us, from the laser to the measurement noise: first the prototype, then the next generation. This part grows after the first months of the European project.",
+  "Develop the sensor, from the laser to the measurement noise: first the prototype, then the next generation.",
+  "Establish what it really measures, and how to compare it fairly with other sensors.",
   "Meet future users and turn what they need into measurement requirements.",
-  "Write results that others can check, and publish when intellectual property allows it.",
+  "Publish when intellectual property allows it.",
 ];
 
 const FIELDS = [
@@ -45,11 +51,13 @@ const FIELDS = [
 ];
 
 const DETAILS: [string, string][] = [
-  ["Contract", "Employee. The type of contract is discussed at the interview."],
-  ["Start", "Between April and autumn 2027, depending on project funding."],
+  ["Contract", "Permanent contract (CDI), full time."],
+  ["Start", "Between April and autumn 2027, depending on your schedule and the project's."],
   ["Salary", "€45,000 to €55,000 gross per year, depending on experience."],
-  ["Place", "Remote work is possible, with stays in our partner laboratories and regular meetings on the French Riviera."],
-  ["Access", "Some projects may require an authorisation from the organisation that funds or hosts them."],
+  ["Place", "On the French Riviera and in our partner laboratories when you measure, remote when you analyse."],
+  ["Daily work", "In English or French, with AI tools."],
+  ["Access", "Some laboratories or projects require an authorisation, which we prepare with you."],
+  ["Published", "4 January 2027"],
 ];
 
 /** Read by job search engines. */
@@ -110,18 +118,31 @@ export default function ResearchScientist() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JOB_JSONLD).replace(/</g, "\\u003c") }}
       />
-      <PageHeader eyebrow={"Careers"} title={TITLE} intro={"We design quantum sensors that work at room temperature. They use NV centres, defects in diamond that respond to magnetic fields and can be read with light. The first use we chose is navigation where satellite positioning is absent or jammed. Our first mobile prototype is being assembled, our first funding is secured, and we are now building the team."} />
+      <PageHeader eyebrow={"Careers"} title={TITLE} intro={"Shine green light on certain defects in a diamond and they answer in red. That red changes with the magnetic field. This is a quantum sensor, and it works at room temperature. After that, everything comes down to noise. We are looking for someone who wants to take it on."} />
+
+      <Prose>
+        <Lead className="max-w-3xl mb-12">{"Spectral Flow is designing sensors based on NV centres. We started with the most demanding use: finding your position without GPS by reading the Earth's magnetic field, from a vehicle that is itself a much stronger magnet than the signal you are after."}</Lead>
+        <H2 className="mb-8">{"Where we stand."}</H2>
+        <dl>
+          {STAND.map(([label, text]) => (
+            <Row key={label} label={label}>
+              {text}
+            </Row>
+          ))}
+        </dl>
+      </Prose>
 
       <Prose>
         <H2 className="mb-8">{"What you will do."}</H2>
         <List items={MISSIONS} />
+        <Body className="max-w-3xl mt-6">{"The first six months go mainly to the European project, which is civil: you set the measurement protocol, run the campaigns on the prototype, and contribute to the roadmap with users and suppliers. The share of sensor work grows after that."}</Body>
       </Prose>
 
       <Prose>
-        <H2 className="mb-6">{"Who we are looking for."}</H2>
-        <Lead className="max-w-3xl mb-6">{"You have a PhD in physics or a related field, or you are about to defend. You have worked on real experiments and you know what makes a measurement reliable. You have solid experience in at least one of these areas:"}</Lead>
+        <H2 className="mb-6">{"You."}</H2>
+        <Lead className="max-w-3xl mb-6">{"You have a PhD in physics or a related field, or you are about to defend. You have built experiments with your own hands and you know what a clean measurement costs. You are at home in one of these areas, and one is enough:"}</Lead>
         <List items={FIELDS} />
-        <Body className="max-w-3xl mt-6">{"Nobody covers all of this, and we do not expect you to. We work in English or French, and we use AI tools every day."}</Body>
+        <Body className="max-w-3xl mt-6">{"Never worked with diamond? That can be learned."}</Body>
       </Prose>
 
       <Prose>
@@ -137,7 +158,7 @@ export default function ResearchScientist() {
 
       <Prose>
         <Eyebrow>{"How to apply"}</Eyebrow>
-        <Lead className="max-w-3xl mb-4">{"Send your CV, two pieces of work you are proud of, and a few lines about a difficult measurement you made work."}</Lead>
+        <Lead className="max-w-3xl mb-4">{"Attach your CV and two pieces of work you are proud of, and tell me in a few lines about a difficult measurement you made work."}</Lead>
         <Lead className="max-w-3xl mb-4">
           {FOUNDER.name}, founder{" · "}
           <a
@@ -148,7 +169,7 @@ export default function ResearchScientist() {
             {CONTACT_EMAIL}
           </a>
         </Lead>
-        <Body>{"All applications are assessed on the same criteria."}</Body>
+        <Body>{"I reply to every application."}</Body>
       </Prose>
     </main>
   );

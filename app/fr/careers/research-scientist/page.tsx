@@ -1,4 +1,4 @@
-// fr-source: app/(en)/careers/research-scientist/page.tsx sha256:a1f1247510d8a078
+// fr-source: app/(en)/careers/research-scientist/page.tsx sha256:16e2183d7abd3a7b
 import type { Metadata } from "next";
 import { Prose, Eyebrow, H2, Lead, Body, PageHeader } from "../../../components/kit";
 import { CONTACT_EMAIL } from "../../../lib/contact";
@@ -20,7 +20,7 @@ function fr(s: string): string {
 const EN_PATH = "/careers/research-scientist";
 const PAGE_PATH = "/fr/careers/research-scientist";
 const TITLE = fr("Chercheuse ou chercheur en capteurs quantiques à diamant (F/H)");
-const DESCRIPTION = fr("Poste de recherche salarié chez Spectral Flow : mesurer, comparer et mettre au point des capteurs quantiques à centres NV qui fonctionnent à température ambiante.");
+const DESCRIPTION = fr("Poste de recherche en CDI chez Spectral Flow : mettre au point, mesurer et comparer des capteurs quantiques à centres NV qui fonctionnent à température ambiante.");
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -43,11 +43,17 @@ export const metadata: Metadata = {
   },
 };
 
+const STAND: [string, string][] = [
+  [fr("Ce qui existe"), fr("Un premier prototype mobile, conçu et en cours d'assemblage ; une simulation confrontée à plus de cent résultats expérimentaux publiés ; des laboratoires de recherche européens partenaires ; de premiers financements ; un projet européen remporté en décembre, convention en préparation.")],
+  [fr("Ce qui n'existe pas encore"), fr("Une mesure sur notre propre diamant.")],
+  [fr("L'équipe"), fr("Un fondateur venu de l'entreprise, et des chercheurs partenaires en croissance du diamant, nanofabrication, photonique et physique du spin. Les premiers recrutements sont prévus en 2027. Sur la mesure, votre avis comptera dès le premier jour.")],
+];
+
 const MISSIONS = [
-  fr("Préparer la méthode pour mesurer nos capteurs et les comparer à d'autres, dans un projet européen civil dont le démarrage est attendu au printemps 2027."),
-  fr("Mettre au point le capteur avec nous, du laser au bruit de mesure : d'abord le prototype, puis la génération suivante. Cette part grandit après les premiers mois du projet européen."),
+  fr("Mettre au point le capteur, du laser au bruit de mesure : d'abord le prototype, puis la génération suivante."),
+  fr("Établir ce qu'il mesure vraiment, et comment le comparer loyalement à d'autres capteurs."),
   fr("Rencontrer les futurs utilisateurs et traduire leurs besoins en exigences de mesure."),
-  fr("Rédiger des résultats que d'autres peuvent vérifier, et publier quand la propriété intellectuelle le permet."),
+  fr("Publier quand la propriété intellectuelle le permet."),
 ];
 
 const FIELDS = [
@@ -58,11 +64,13 @@ const FIELDS = [
 ];
 
 const DETAILS: [string, string][] = [
-  [fr("Contrat"), fr("Salarié. La forme du contrat se définit en entretien.")],
-  [fr("Prise de poste"), fr("Entre avril et l'automne 2027, selon le financement du projet.")],
+  [fr("Contrat"), fr("CDI, à temps plein.")],
+  [fr("Prise de poste"), fr("Entre avril et l'automne 2027, selon votre calendrier et celui du projet.")],
   [fr("Salaire"), fr("45 000 à 55 000 € brut par an, selon l'expérience.")],
-  [fr("Lieu"), fr("Télétravail possible, avec des séjours dans nos laboratoires partenaires et des rencontres régulières sur la Côte d'Azur.")],
-  [fr("Accès"), fr("Certains projets peuvent demander une autorisation de l'organisme qui les finance ou les accueille.")],
+  [fr("Lieu"), fr("Sur la Côte d'Azur et dans nos laboratoires partenaires quand vous mesurez, en télétravail quand vous analysez.")],
+  [fr("Au quotidien"), fr("En français ou en anglais, avec des outils d'IA.")],
+  [fr("Accès"), fr("Certains laboratoires ou projets demandent une autorisation, préparée avec vous.")],
+  [fr("Publiée le"), fr("4 janvier 2027")],
 ];
 
 /** Read by job search engines. */
@@ -123,18 +131,31 @@ export default function ResearchScientist() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JOB_JSONLD).replace(/</g, "\\u003c") }}
       />
-      <PageHeader eyebrow={fr("Carrières")} title={TITLE} intro={fr("Nous concevons des capteurs quantiques qui fonctionnent à température ambiante. Ils utilisent les centres NV, des défauts du diamant sensibles au champ magnétique et que l'on lit avec de la lumière. Le premier usage que nous avons choisi est la navigation là où le GPS est absent ou brouillé. Notre premier prototype mobile est en cours d'assemblage, nos premiers financements sont acquis et nous construisons maintenant l'équipe.")} />
+      <PageHeader eyebrow={fr("Carrières")} title={TITLE} intro={fr("Éclairez en vert certains défauts d'un diamant : ils répondent en rouge, et ce rouge varie avec le champ magnétique. C'est un capteur quantique, et il fonctionne à température ambiante. Ensuite, tout se joue dans le bruit. Nous cherchons quelqu'un qui a envie de s'y attaquer.")} />
 
       <Prose>
-        <H2 className="mb-8">{fr("Vos missions.")}</H2>
-        <List items={MISSIONS} />
+        <Lead className="max-w-3xl mb-12">{fr("Spectral Flow conçoit des capteurs à centres NV. Nous avons commencé par l'usage le plus exigeant : se repérer sans GPS en lisant le champ magnétique de la Terre, depuis un véhicule qui est lui-même un aimant bien plus fort que ce que l'on cherche à lire.")}</Lead>
+        <H2 className="mb-8">{fr("Où nous en sommes.")}</H2>
+        <dl>
+          {STAND.map(([label, text]) => (
+            <Row key={label} label={label}>
+              {text}
+            </Row>
+          ))}
+        </dl>
       </Prose>
 
       <Prose>
-        <H2 className="mb-6">{fr("Votre profil.")}</H2>
-        <Lead className="max-w-3xl mb-6">{fr("Vous avez un doctorat en physique ou dans un domaine proche, ou vous allez bientôt soutenir. Vous avez travaillé sur de vraies expériences et vous savez ce qui rend une mesure fiable. Vous avez une expérience solide dans au moins un de ces domaines :")}</Lead>
+        <H2 className="mb-8">{fr("Ce que vous ferez.")}</H2>
+        <List items={MISSIONS} />
+        <Body className="max-w-3xl mt-6">{fr("Les six premiers mois vont surtout au projet européen, qui est civil : protocole de mesure, campagnes sur le prototype, feuille de route avec les utilisateurs et les fournisseurs. La part du capteur grandit ensuite.")}</Body>
+      </Prose>
+
+      <Prose>
+        <H2 className="mb-6">{fr("Vous.")}</H2>
+        <Lead className="max-w-3xl mb-6">{fr("Vous avez un doctorat en physique ou dans un domaine proche, ou vous allez bientôt soutenir. Vous avez monté des expériences de vos mains et vous savez ce que coûte une mesure propre. Vous êtes à l'aise dans l'un de ces domaines, et un seul suffit :")}</Lead>
         <List items={FIELDS} />
-        <Body className="max-w-3xl mt-6">{fr("Personne ne couvre tout cela et nous ne l'attendons pas de vous. Nous travaillons en français ou en anglais, et nous utilisons des outils d'IA tous les jours.")}</Body>
+        <Body className="max-w-3xl mt-6">{fr("Vous n'avez jamais travaillé sur le diamant ? Cela s'apprend.")}</Body>
       </Prose>
 
       <Prose>
@@ -150,7 +171,7 @@ export default function ResearchScientist() {
 
       <Prose>
         <Eyebrow>{fr("Pour candidater")}</Eyebrow>
-        <Lead className="max-w-3xl mb-4">{fr("Envoyez votre CV, deux travaux dont vous êtes fier ou fière, et quelques lignes sur une mesure difficile que vous avez réussie.")}</Lead>
+        <Lead className="max-w-3xl mb-4">{fr("Joignez votre CV et deux travaux dont vous êtes fier ou fière, et racontez-moi en quelques lignes une mesure difficile que vous avez réussie.")}</Lead>
         <Lead className="max-w-3xl mb-4">
           {FOUNDER.name}, fondateur{" · "}
           <a
@@ -161,7 +182,7 @@ export default function ResearchScientist() {
             {CONTACT_EMAIL}
           </a>
         </Lead>
-        <Body>{fr("Toutes les candidatures sont examinées selon les mêmes critères.")}</Body>
+        <Body>{fr("Je réponds à chaque candidature.")}</Body>
       </Prose>
     </main>
   );
