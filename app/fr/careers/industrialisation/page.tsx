@@ -1,4 +1,4 @@
-// fr-source: app/(en)/careers/industrialisation/page.tsx sha256:81f1d31b479bec3d
+// fr-source: app/(en)/careers/industrialisation/page.tsx sha256:bad41cd2583b158a
 import type { Metadata } from "next";
 import { JobPage, type JobSection } from "../../../components/JobPage";
 import { BRAND, LEGAL_NAME, SHARE_IMAGE, SITE_URL } from "../../../lib/fr/facts";
@@ -216,7 +216,7 @@ const JSON_LD = {
   ]
     .map((p) => `<p>${p.replaceAll("**", "")}</p>`)
     .join(""),
-  datePosted: "2027-01-04",
+  datePosted: "2026-12-24",
   validThrough: "2027-01-24T23:59:59+01:00",
   hiringOrganization: { "@type": "Organization", name: LEGAL_NAME, sameAs: SITE_URL },
   employmentType: "CONTRACTOR",
@@ -228,7 +228,7 @@ const JSON_LD = {
 export default function Industrialisation() {
   return (
     <JobPage
-      eyebrow="Carrières · publié le 4 janvier 2027"
+      eyebrow="Carrières · offre du 24 décembre 2026"
       title={TITLE}
       intro={INTRO}
       facts={FACTS}

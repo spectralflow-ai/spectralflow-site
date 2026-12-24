@@ -215,7 +215,7 @@ const JSON_LD = {
   ]
     .map((p) => `<p>${p.replaceAll("**", "")}</p>`)
     .join(""),
-  datePosted: "2027-01-04",
+  datePosted: "2026-12-24",
   validThrough: "2027-01-24T23:59:59+01:00",
   hiringOrganization: { "@type": "Organization", name: LEGAL_NAME, sameAs: SITE_URL },
   employmentType: "CONTRACTOR",
@@ -227,7 +227,7 @@ const JSON_LD = {
 export default function Industrialisation() {
   return (
     <JobPage
-      eyebrow="Careers · published 4 January 2027"
+      eyebrow="Careers · offer dated 24 December 2026"
       title={TITLE}
       intro={INTRO}
       facts={FACTS}
