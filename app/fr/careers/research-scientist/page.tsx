@@ -1,4 +1,4 @@
-// fr-source: app/(en)/careers/research-scientist/page.tsx sha256:22adfaa63d34986e
+// fr-source: app/(en)/careers/research-scientist/page.tsx sha256:dea27251bb114c82
 import type { Metadata } from "next";
 import { JobPage, type JobSection } from "../../../components/JobPage";
 import { BRAND, LEGAL_NAME, SHARE_IMAGE, SITE_URL } from "../../../lib/fr/facts";

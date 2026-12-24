@@ -1,4 +1,4 @@
-// fr-source: app/(en)/careers/industrialisation/page.tsx sha256:bad41cd2583b158a
+// fr-source: app/(en)/careers/industrialisation/page.tsx sha256:05fc947d4f8a8291
 import type { Metadata } from "next";
 import { JobPage, type JobSection } from "../../../components/JobPage";
 import { BRAND, LEGAL_NAME, SHARE_IMAGE, SITE_URL } from "../../../lib/fr/facts";
@@ -9,7 +9,7 @@ import { languages } from "../../../lib/i18n";
 const EN_PATH = "/careers/industrialisation";
 const PAGE_PATH = "/fr/careers/industrialisation";
 const TITLE = "Ingénieure ou ingénieur d’industrialisation, capteurs quantiques (F/H)";
-const DESCRIPTION = "Mission de 40 jours chez Spectral Flow, qui a vocation à devenir un poste salarié : concevoir ensemble un capteur quantique et son usine.";
+const DESCRIPTION = "Mission de 40 jours : choisir comment produire notre capteur quantique en Europe, et à quel coût. Ensuite, un poste salarié, selon les résultats et le financement.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
 };
 
-const INTRO = "Repenser le capteur et son usine : une mission de 40 jours, qui a vocation à devenir un poste salarié de responsable de l’industrialisation";
+const INTRO = "Repenser le capteur et imaginer son usine : une mission de 40 jours, qui a vocation à mener à un poste salarié de responsable de l’industrialisation";
 
 const FACTS: [string, string][] = [
   [
@@ -94,7 +94,7 @@ const SECTIONS: JobSection[] = [
         "items": [
           "Interroger chaque pièce, chaque étape et chaque exigence, y compris les nôtres, et supprimer avant d’améliorer.",
           "Réunir des fonctions aujourd’hui séparées : lumière, micro-ondes, détection, électronique, boîtier.",
-          "Dessiner dès le départ un capteur que des robots sauront assembler, régler et contrôler, avec l’aide de l’IA."
+          "Fixer dès le départ les règles de dessin d’un capteur que des robots sauront assembler, régler et contrôler, avec l’aide de l’IA."
         ]
       },
       {
@@ -172,7 +172,7 @@ const SECTIONS: JobSection[] = [
           "Environ trois jours par semaine, et un point hebdomadaire avec le fondateur. Les visites de fabricants ont lieu en semaine. Les déplacements sont remboursés.",
           "Vos autres activités restent possibles, si elles ne créent pas de conflit d’intérêts.",
           "Les résultats de la mission appartiennent à Spectral Flow. Un accord de confidentialité précède tout échange technique ; les volumes et le coût visés sont présentés à ce moment-là.",
-          "La mission sera financée par notre projet européen et commence une fois sa convention signée."
+          "La mission sera financée par notre projet européen et commencera une fois sa convention signée."
         ]
       }
     ]

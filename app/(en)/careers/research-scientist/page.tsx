@@ -71,7 +71,7 @@ const SECTIONS: JobSection[] = [
     "blocks": [
       {
         "kind": "text",
-        "text": "You will join a very young company, as one of its first employees. You will take charge of measurements on the prototype, find out what limits its performance, and use the results to define the next generation of the sensor. You will work directly with the founder and with our partner laboratories."
+        "text": "You will join a very young company, as one of its very first employees. You will take charge of measurements on the prototype, find out what limits its performance, and use the results to define the next generation of the sensor. You will work directly with the founder and with our partner laboratories."
       },
       {
         "kind": "text",
@@ -235,7 +235,7 @@ const JSON_LD = {
 export default function ResearchScientist() {
   return (
     <JobPage
-      eyebrow="Careers · offer dated 24 December 2026"
+      eyebrow="Careers · posted 24 December 2026"
       title={TITLE}
       intro={INTRO}
       facts={FACTS}

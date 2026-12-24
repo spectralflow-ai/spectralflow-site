@@ -8,7 +8,7 @@ import { languages } from "../../../lib/i18n";
 const EN_PATH = "/careers/industrialisation";
 const PAGE_PATH = "/careers/industrialisation";
 const TITLE = "Industrialisation Engineer, Quantum Sensors (F/M)";
-const DESCRIPTION = "A 40-day assignment at Spectral Flow, intended to lead to a salaried position: design a quantum sensor and the factory that makes it.";
+const DESCRIPTION = "A 40-day assignment: choose how to produce our quantum sensor in Europe, and at what cost. Next step: a salaried position, subject to results and funding.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
 };
 
-const INTRO = "Rethink the sensor and its factory: a 40-day assignment, intended to lead to a salaried position as Head of Industrialisation";
+const INTRO = "Rethink the sensor and imagine its factory: a 40-day assignment, intended to lead to a salaried position as Head of Industrialisation";
 
 const FACTS: [string, string][] = [
   [
@@ -67,7 +67,7 @@ const SECTIONS: JobSection[] = [
     "blocks": [
       {
         "kind": "text",
-        "text": "Our prototype is there to prove the concept and to take measurements: it will not go into series production. The industrial version is not fixed yet: it must be much smaller, and the way to produce it has yet to be invented. We are aiming for the standard of the best factories in the world, without copying any of them. You will answer one question: **starting from a blank page, how should we design this sensor together with the factory that will make it, in Europe?** In 40 days, we do not expect the full plans of a factory. We expect one chosen route, its costs, and what must be proven first."
+        "text": "Our prototype is there to prove the concept and to take measurements: it will not go into series production. The industrial version is not fixed yet: it must be much smaller, and the way to produce it has yet to be invented. We are aiming for the standard of the best factories in the world, without copying any of them. You will answer one question: **starting from a blank page, how should we design this sensor and its factory together, in Europe?** In 40 days, we do not expect the full plans of a factory. We expect one chosen route, its costs, and what must be proven first."
       },
       {
         "kind": "text",
@@ -93,7 +93,7 @@ const SECTIONS: JobSection[] = [
         "items": [
           "Challenge every part, every step and every requirement, including ours, and remove before you improve.",
           "Bring together functions that are separate today: light, microwaves, detection, electronics, housing.",
-          "Design, from the first drawing, a sensor that robots can assemble, align and test, with the help of AI."
+          "Set, from the start, the design rules for a sensor that robots can assemble, align and test, with the help of AI."
         ]
       },
       {
@@ -171,7 +171,7 @@ const SECTIONS: JobSection[] = [
           "About three days a week, and a weekly meeting with the founder. Visits to manufacturers take place on weekdays. Travel expenses are reimbursed.",
           "You may keep your other activities, provided they create no conflict of interest.",
           "The results of the assignment belong to Spectral Flow. A confidentiality agreement comes before any technical discussion; target volumes and cost are presented at that point.",
-          "The assignment will be funded by our European project and starts once its grant agreement is signed."
+          "The assignment will be funded by our European project and will start once its grant agreement is signed."
         ]
       }
     ]
@@ -227,7 +227,7 @@ const JSON_LD = {
 export default function Industrialisation() {
   return (
     <JobPage
-      eyebrow="Careers · offer dated 24 December 2026"
+      eyebrow="Careers · posted 24 December 2026"
       title={TITLE}
       intro={INTRO}
       facts={FACTS}
