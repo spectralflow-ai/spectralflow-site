@@ -1,4 +1,4 @@
-// fr-source: app/(en)/careers/research-scientist/page.tsx sha256:0974c5c8d9a3df81
+// fr-source: app/(en)/careers/research-scientist/page.tsx sha256:78d4c0bff2beb3ac
 import type { Metadata } from "next";
 import { JobPage, type JobSection } from "../../../components/JobPage";
 import { BRAND, LEGAL_NAME, SHARE_IMAGE, SITE_URL } from "../../../lib/fr/facts";
@@ -63,7 +63,7 @@ const SECTIONS: JobSection[] = [
       },
       {
         "kind": "text",
-        "text": "Notre premier prototype mobile est conçu et en cours d’assemblage. Nos premiers financements sont acquis, et nous avons remporté un projet européen en décembre 2026. Nous travaillons avec des laboratoires de recherche européens sur la croissance du diamant, la nanofabrication, la photonique et la physique du spin."
+        "text": "Notre premier prototype mobile est conçu et en cours d’assemblage ; ses premières mesures sont prévues au premier semestre 2027. Notre premier financement public est acquis, et notre projet européen a été retenu en décembre 2026. Sa convention est en préparation. Nous travaillons avec des laboratoires de recherche européens sur la croissance du diamant, la nanofabrication, la photonique et la physique du spin."
       }
     ]
   },
@@ -72,7 +72,11 @@ const SECTIONS: JobSection[] = [
     "blocks": [
       {
         "kind": "text",
-        "text": "Vous serez parmi nos premiers scientifiques. Vous prendrez en charge les mesures sur le prototype, vous chercherez ce qui limite ses performances et vous vous appuierez sur ces résultats pour définir la génération suivante du capteur. Vous travaillerez directement avec le fondateur et avec nos laboratoires partenaires."
+        "text": "Vous rejoindrez une très jeune société, parmi ses tout premiers salariés. Vous prendrez en charge les mesures sur le prototype, vous chercherez ce qui limite ses performances et vous vous appuierez sur ces résultats pour définir la génération suivante du capteur. Vous travaillerez directement avec le fondateur et avec nos laboratoires partenaires."
+      },
+      {
+        "kind": "text",
+        "text": "Les six premiers mois seront surtout consacrés à notre projet européen : les mesures sur le prototype, mais aussi les échanges avec les utilisateurs, la feuille de route technique, l’industrialisation et la coordination."
       }
     ]
   },
@@ -102,7 +106,7 @@ const SECTIONS: JobSection[] = [
         "title": "Partager",
         "items": [
           "Rencontrer les futurs utilisateurs et traduire leurs besoins en exigences techniques.",
-          "Présenter vos résultats en conférence, et les publier une fois la propriété intellectuelle protégée."
+          "Présenter vos résultats en conférence et dans des revues, une fois la propriété intellectuelle protégée."
         ]
       }
     ]
@@ -170,14 +174,14 @@ const SECTIONS: JobSection[] = [
         "kind": "list",
         "items": [
           "Un rôle central : vos mesures orienteront la conception de nos capteurs.",
-          "Un CDI, avec une mutuelle d’entreprise et au moins cinq semaines de congés payés par an.",
-          "Une organisation souple : sur place ou dans les laboratoires partenaires pour les expériences, à distance pour l’analyse et la rédaction.",
+          "Un CDI, avec ce que prévoit le droit français : mutuelle d’entreprise et cinq semaines de congés payés par an.",
+          "Une organisation souple : près de Nice ou dans les laboratoires partenaires pour les expériences, à distance pour l’analyse et la rédaction.",
           "Des outils d’IA pour programmer, analyser les données et suivre la littérature."
         ]
       },
       {
         "kind": "text",
-        "text": "Certains laboratoires et projets demandent une autorisation préalable. Nous préparons la demande avec vous."
+        "text": "Certains laboratoires et projets demandent une autorisation d’accès. Nous préparons cette demande avec vous."
       }
     ]
   },
@@ -186,20 +190,20 @@ const SECTIONS: JobSection[] = [
     "blocks": [
       {
         "kind": "text",
-        "text": "Écrivez à **info@spectralflow.ai** avant le **24 janvier 2027**, avec votre CV, une publication ou un rapport dont vous êtes fier ou fière, et quelques lignes sur une expérience difficile que vous avez réussie. Chaque candidature recevra une réponse."
+        "text": "Écrivez à **info@spectralflow.ai** au plus tard le **24 janvier 2027**, avec votre CV, une publication ou un rapport dont vous êtes fier ou fière, et quelques lignes sur une expérience difficile que vous avez réussie. Chaque candidature recevra une réponse."
       },
       {
         "kind": "steps",
         "items": [
           "Un appel vidéo de 20 minutes avec Alexandre Papa, fondateur.",
           "Une discussion technique sur l’une de vos expériences.",
-          "Une visite, pour voir le prototype et parler du travail.",
-          "Notre décision à la mi-février 2027."
+          "Un accord de confidentialité, puis une visite pour voir le prototype et parler du travail.",
+          "Notre décision au plus tard à la mi-février 2027."
         ]
       },
       {
         "kind": "text",
-        "text": "Toutes les candidatures sont les bienvenues, quel que soit le parcours. Si vous ne remplissez pas tous les critères, dites-nous ce que vous apporteriez."
+        "text": "Toutes les candidatures sont les bienvenues, quelles que soient votre origine et votre situation. Si vous ne remplissez pas tous les critères, dites-nous ce que vous apporteriez. Vos données servent uniquement à étudier votre candidature. Vos droits : spectralflow.ai/fr/privacy."
       }
     ]
   }
@@ -211,6 +215,7 @@ const JSON_LD = {
   title: TITLE,
   description: [
     DESCRIPTION,
+    ...FACTS.map((r) => r.join(" : ")),
     ...SECTIONS.flatMap((s) => [
       s.heading,
       ...s.blocks.flatMap((b) =>
@@ -231,7 +236,7 @@ const JSON_LD = {
 export default function ResearchScientist() {
   return (
     <JobPage
-      eyebrow="Carrières"
+      eyebrow="Carrières · publié le 4 janvier 2027"
       title={TITLE}
       intro={INTRO}
       facts={FACTS}

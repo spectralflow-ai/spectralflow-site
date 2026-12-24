@@ -116,7 +116,8 @@ export default function Privacy() {
         <H2 className="max-w-3xl mb-6">How long, and with whom</H2>
         <Body className="max-w-3xl mb-4">
           We keep enquiry data while we handle your request and the relationship that follows,
-          and no longer than three years after our last exchange; then we delete it. We do not
+          and no longer than three years after our last exchange; then we delete it. Job applications are used only to consider your
+          application, and are deleted no later than two years after our last contact. We do not
           sell personal data. It may be processed by our service providers (hosting, compute and
           email delivery, named above) acting on our instructions. Some of them operate outside the
           European Union, in particular in the United States; such transfers rely on the safeguards provided by the GDPR, such as the EU-US

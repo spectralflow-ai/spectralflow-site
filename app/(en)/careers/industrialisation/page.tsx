@@ -7,7 +7,7 @@ import { languages } from "../../../lib/i18n";
 
 const EN_PATH = "/careers/industrialisation";
 const PAGE_PATH = "/careers/industrialisation";
-const TITLE = "Industrialisation of Quantum Sensors: Invent the Product and its Factory (F/M)";
+const TITLE = "Industrialisation Engineer, Quantum Sensors (F/M)";
 const DESCRIPTION = "A 40-day assignment at Spectral Flow, intended to lead to a salaried position: design a quantum sensor and the factory that makes it.";
 
 export const metadata: Metadata = {
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
 };
 
-const INTRO = "A 40-day assignment, intended to lead to a salaried position as Head of Industrialisation";
+const INTRO = "Rethink the sensor and its factory: a 40-day assignment, intended to lead to a salaried position as Head of Industrialisation";
 
 const FACTS: [string, string][] = [
   [
@@ -58,7 +58,7 @@ const SECTIONS: JobSection[] = [
     "blocks": [
       {
         "kind": "text",
-        "text": "Spectral Flow is a French deep-tech company founded in 2026. We are designing quantum sensors that use NV centres in diamond and work at room temperature. Our first application is navigation without GPS, by reading the Earth's magnetic field from a moving vehicle. Our first mobile prototype is being assembled, and we won a European project in December 2026."
+        "text": "Spectral Flow is a French deep-tech company founded in 2026. We are designing quantum sensors that use NV centres in diamond and work at room temperature. Our first application is navigation without GPS, by reading the Earth's magnetic field from a moving vehicle. Our first mobile prototype is being assembled, and our European project was selected in December 2026."
       }
     ]
   },
@@ -67,11 +67,11 @@ const SECTIONS: JobSection[] = [
     "blocks": [
       {
         "kind": "text",
-        "text": "Our prototype is there to prove and to measure: it will not go into series production. The industrial version must be much smaller, and the way to produce it has yet to be invented. We are aiming for the standard of the best factories in the world, without copying any of them. You will answer one question: **starting from a blank page, how should this sensor and the factory that makes it be designed together, in Europe?**"
+        "text": "Our prototype is there to prove the concept and to take measurements: it will not go into series production. The industrial version is not fixed yet: it must be much smaller, and the way to produce it has yet to be invented. We are aiming for the standard of the best factories in the world, without copying any of them. You will answer one question: **starting from a blank page, how should we design this sensor together with the factory that will make it, in Europe?** In 40 days, we do not expect the full plans of a factory. We expect one chosen route, its costs, and what must be proven first."
       },
       {
         "kind": "text",
-        "text": "You will work with the founder and the scientist we are recruiting. Your plan will feed the industrialisation report of our European project, due at the end of the summer, and then our next funding applications. It has to convince our funders and our future customers alike: every idea rests on a calculation, a cost or a manufacturer's opinion."
+        "text": "You will work with the founder and the scientist we are recruiting. Your plan will feed into the industrialisation report of our European project, due at the end of the summer, and then our next funding applications. It has to convince our funders and our future customers alike: every idea rests on a calculation, a cost or a manufacturer's opinion."
       }
     ]
   },
@@ -80,7 +80,7 @@ const SECTIONS: JobSection[] = [
     "blocks": [
       {
         "kind": "text",
-        "text": "We are looking for the person who will build what they have imagined. If the assignment succeeds and our next funding is secured, we want to offer you a **salaried position as Head of Industrialisation**, to put your plan into practice. The assignment lets both sides check that we work well together."
+        "text": "We are looking for the person who will build what they have imagined. If the assignment succeeds and our next funding is secured, we want to offer you a **salaried position as Head of Industrialisation**, to put your plan into practice."
       }
     ]
   },
@@ -93,7 +93,7 @@ const SECTIONS: JobSection[] = [
         "items": [
           "Challenge every part, every step and every requirement, including ours, and remove before you improve.",
           "Bring together functions that are separate today: light, microwaves, detection, electronics, housing.",
-          "Plan production with robots and AI from the first drawing."
+          "Design, from the first drawing, a sensor that robots can assemble, align and test, with the help of AI."
         ]
       },
       {
@@ -101,7 +101,7 @@ const SECTIONS: JobSection[] = [
         "title": "Make it happen",
         "items": [
           "Test your ideas against physics, costs and European manufacturers.",
-          "Check what each manufacturing process can hold, and plan the tests the sensor will have to pass.",
+          "Check what tolerances each manufacturing process can hold, and plan the tests the sensor will have to pass.",
           "Propose what we should make ourselves and what we should buy, with a second source for critical parts.",
           "Write a plan that can be carried out: steps, costs, risks, design rules."
         ]
@@ -166,12 +166,12 @@ const SECTIONS: JobSection[] = [
       {
         "kind": "list",
         "items": [
-          "A contract signed directly with you in April 2027: in your own name, or with a company that you own entirely and that has no employees. The rules of our European project exclude consulting firms, umbrella companies and temporary work agencies. A part-time fixed-term employment contract can also be considered.",
+          "A contract signed directly with you in April 2027: in your own name, or with a company that you own entirely and that has no staff other than you. The rules of our European project exclude consulting firms, umbrella companies and temporary work agencies. A part-time fixed-term employment contract can also be considered: the €550 then covers salary and employer contributions.",
           "The work is done from the European Union, Norway or Iceland, as this project requires.",
-          "About three days a week, including working days for visits, and a weekly meeting with the founder. Travel is reimbursed.",
+          "About three days a week, and a weekly meeting with the founder. Visits to manufacturers take place on weekdays. Travel expenses are reimbursed.",
           "You may keep your other activities, provided they create no conflict of interest.",
-          "The results of the assignment belong to Spectral Flow. A confidentiality agreement comes before any technical discussion.",
-          "The assignment is funded by our European project, whose grant agreement is being prepared."
+          "The results of the assignment belong to Spectral Flow. A confidentiality agreement comes before any technical discussion; target volumes and cost are presented at that point.",
+          "The assignment will be funded by our European project and starts once its grant agreement is signed."
         ]
       }
     ]
@@ -181,7 +181,7 @@ const SECTIONS: JobSection[] = [
     "blocks": [
       {
         "kind": "text",
-        "text": "Write to **info@spectralflow.ai** before **24 January 2027**, with your CV and the answer to one question: what have you done differently from everyone else, and carried through to the end? Tell us the idea, the obstacle and the result. Every message will receive a reply."
+        "text": "Write to **info@spectralflow.ai** by **24 January 2027**, with your CV and the answer to one question: what have you done differently from everyone else, and carried through to the end? Tell us the idea, the obstacle and the result. Every message will receive a reply."
       },
       {
         "kind": "steps",
@@ -190,6 +190,10 @@ const SECTIONS: JobSection[] = [
           "A confidentiality agreement, then a one-hour technical session: we show you the prototype, you tell us what you would remove.",
           "Our decision in early February 2027."
         ]
+      },
+      {
+        "kind": "text",
+        "text": "We use your data only to consider your application. Your rights: spectralflow.ai/privacy."
       }
     ]
   }
@@ -201,6 +205,7 @@ const JSON_LD = {
   title: TITLE,
   description: [
     DESCRIPTION,
+    ...FACTS.map((r) => r.join(" : ")),
     ...SECTIONS.flatMap((s) => [
       s.heading,
       ...s.blocks.flatMap((b) =>
@@ -222,7 +227,7 @@ const JSON_LD = {
 export default function Industrialisation() {
   return (
     <JobPage
-      eyebrow="Careers"
+      eyebrow="Careers · published 4 January 2027"
       title={TITLE}
       intro={INTRO}
       facts={FACTS}

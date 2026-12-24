@@ -62,7 +62,7 @@ const SECTIONS: JobSection[] = [
       },
       {
         "kind": "text",
-        "text": "Our first mobile prototype is designed and being assembled. Our first funding is secured, and we won a European project in December 2026. We work with research laboratories in Europe on diamond growth, nanofabrication, photonics and spin physics."
+        "text": "Our first mobile prototype has been designed and is being assembled; its first measurements are planned for the first half of 2027. Our first public funding is secured, and our European project was selected in December 2026. Its grant agreement is being prepared. We work with research laboratories in Europe on diamond growth, nanofabrication, photonics and spin physics."
       }
     ]
   },
@@ -71,7 +71,11 @@ const SECTIONS: JobSection[] = [
     "blocks": [
       {
         "kind": "text",
-        "text": "You will be one of our first scientists. You will take charge of measurements on the prototype, find out what limits its performance, and use the results to define the next generation of the sensor. You will work directly with the founder and with our partner laboratories."
+        "text": "You will join a very young company, as one of its first employees. You will take charge of measurements on the prototype, find out what limits its performance, and use the results to define the next generation of the sensor. You will work directly with the founder and with our partner laboratories."
+      },
+      {
+        "kind": "text",
+        "text": "For the first six months, you will work mainly on our European project: measurements on the prototype, but also meetings with users, the technical roadmap, industrialisation and coordination."
       }
     ]
   },
@@ -101,7 +105,7 @@ const SECTIONS: JobSection[] = [
         "title": "Share",
         "items": [
           "Meet future users and turn their needs into technical requirements.",
-          "Present your results at conferences, and publish them once the intellectual property is protected."
+          "Present your results at conferences and in journals, once the intellectual property is protected."
         ]
       }
     ]
@@ -114,11 +118,11 @@ const SECTIONS: JobSection[] = [
         "rows": [
           [
             "First 3 months",
-            "You learn the prototype, write the measurement protocol and start the first campaign."
+            "You get to know the prototype, write the measurement protocol and start the first campaign."
           ],
           [
             "By 6 months",
-            "You complete the measurement campaigns of our European project, which is civil, and contribute to its technical roadmap with users and manufacturers."
+            "You complete the measurement campaigns of our European project, which is purely civilian, and contribute to its technical roadmap with users and manufacturers."
           ],
           [
             "By 12 months",
@@ -144,7 +148,7 @@ const SECTIONS: JobSection[] = [
       },
       {
         "kind": "list",
-        "title": "You can learn it here",
+        "title": "What you can learn here",
         "items": [
           "NV centres and diamond, if you come from another field.",
           "Magnetic navigation and the needs of its users.",
@@ -169,14 +173,14 @@ const SECTIONS: JobSection[] = [
         "kind": "list",
         "items": [
           "A central role: your measurements will guide the design of our sensors.",
-          "A permanent contract, with company health insurance and at least five weeks of paid leave per year.",
-          "Flexible work: on site or in partner laboratories for experiments, remote for analysis and writing.",
+          "A permanent contract under French law, which includes company health insurance and five weeks of paid leave per year.",
+          "Flexible work: near Nice or in partner laboratories for experiments, remote for analysis and writing.",
           "AI tools for programming, data analysis and literature review."
         ]
       },
       {
         "kind": "text",
-        "text": "Some laboratories and projects require prior authorisation. We prepare the application with you."
+        "text": "Some laboratories and projects require an access authorisation. We will help you apply for it."
       }
     ]
   },
@@ -185,20 +189,20 @@ const SECTIONS: JobSection[] = [
     "blocks": [
       {
         "kind": "text",
-        "text": "Write to **info@spectralflow.ai** before **24 January 2027**, with your CV, one publication or report you are proud of, and a few lines about a difficult experiment that you made work. Every applicant will receive a reply."
+        "text": "Write to **info@spectralflow.ai** by **24 January 2027**, with your CV, one publication or report you are proud of, and a few lines about a difficult experiment that you made work. Every applicant will receive a reply."
       },
       {
         "kind": "steps",
         "items": [
           "A 20-minute video call with Alexandre Papa, founder.",
           "A technical discussion about one of your experiments.",
-          "A visit, to see the prototype and talk about the work.",
+          "A confidentiality agreement, then a visit to see the prototype and talk about the work.",
           "Our decision by mid-February 2027."
         ]
       },
       {
         "kind": "text",
-        "text": "We welcome applications from people of all backgrounds. If you do not meet every point, tell us what you would bring."
+        "text": "We welcome applications from people of all backgrounds. If you do not meet every point, tell us what you would bring. We use your data only to consider your application. Your rights: spectralflow.ai/privacy."
       }
     ]
   }
@@ -210,6 +214,7 @@ const JSON_LD = {
   title: TITLE,
   description: [
     DESCRIPTION,
+    ...FACTS.map((r) => r.join(" : ")),
     ...SECTIONS.flatMap((s) => [
       s.heading,
       ...s.blocks.flatMap((b) =>
@@ -230,7 +235,7 @@ const JSON_LD = {
 export default function ResearchScientist() {
   return (
     <JobPage
-      eyebrow="Careers"
+      eyebrow="Careers · published 4 January 2027"
       title={TITLE}
       intro={INTRO}
       facts={FACTS}

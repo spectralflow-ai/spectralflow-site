@@ -1,4 +1,4 @@
-// fr-source: app/(en)/careers/industrialisation/page.tsx sha256:e21e852033c66d13
+// fr-source: app/(en)/careers/industrialisation/page.tsx sha256:81f1d31b479bec3d
 import type { Metadata } from "next";
 import { JobPage, type JobSection } from "../../../components/JobPage";
 import { BRAND, LEGAL_NAME, SHARE_IMAGE, SITE_URL } from "../../../lib/fr/facts";
@@ -8,7 +8,7 @@ import { languages } from "../../../lib/i18n";
 
 const EN_PATH = "/careers/industrialisation";
 const PAGE_PATH = "/fr/careers/industrialisation";
-const TITLE = "Industrialisation de capteurs quantiques : inventer le produit et son usine (F/H)";
+const TITLE = "Ingénieure ou ingénieur d’industrialisation, capteurs quantiques (F/H)";
 const DESCRIPTION = "Mission de 40 jours chez Spectral Flow, qui a vocation à devenir un poste salarié : concevoir ensemble un capteur quantique et son usine.";
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
 };
 
-const INTRO = "Une mission de 40 jours, qui a vocation à devenir un poste salarié de responsable de l’industrialisation";
+const INTRO = "Repenser le capteur et son usine : une mission de 40 jours, qui a vocation à devenir un poste salarié de responsable de l’industrialisation";
 
 const FACTS: [string, string][] = [
   [
@@ -59,7 +59,7 @@ const SECTIONS: JobSection[] = [
     "blocks": [
       {
         "kind": "text",
-        "text": "Spectral Flow est une société française de haute technologie créée en 2026. Nous concevons des capteurs quantiques à centres NV dans le diamant, qui fonctionnent à température ambiante. Notre première application est la navigation sans GPS, par la lecture du champ magnétique terrestre depuis un véhicule en mouvement. Notre premier prototype mobile est en cours d’assemblage, et nous avons remporté un projet européen en décembre 2026."
+        "text": "Spectral Flow est une société française de haute technologie créée en 2026. Nous concevons des capteurs quantiques à centres NV dans le diamant, qui fonctionnent à température ambiante. Notre première application est la navigation sans GPS, par la lecture du champ magnétique terrestre depuis un véhicule en mouvement. Notre premier prototype mobile est en cours d’assemblage, et notre projet européen a été retenu en décembre 2026."
       }
     ]
   },
@@ -68,11 +68,11 @@ const SECTIONS: JobSection[] = [
     "blocks": [
       {
         "kind": "text",
-        "text": "Notre prototype sert à prouver et à mesurer : il ne sera pas fabriqué en série. La version industrielle devra être beaucoup plus petite, et la façon de la produire reste à inventer. Nous visons le niveau des meilleures usines du monde, sans chercher à en copier une. Vous répondrez à une question : **en partant d’une feuille blanche, comment dessiner ensemble ce capteur et l’usine qui le fabriquera, en Europe ?**"
+        "text": "Notre prototype sert à prouver le principe et à mesurer : il ne sera pas fabriqué en série. La version industrielle n’est pas figée : elle devra être beaucoup plus petite, et la façon de la produire reste à inventer. Nous visons le niveau des meilleures usines du monde, sans chercher à en copier une. Vous répondrez à une question : **en partant d’une feuille blanche, comment dessiner ensemble ce capteur et l’usine qui le fabriquera, en Europe ?** En 40 jours, nous n’attendons pas les plans complets d’une usine. Nous attendons une voie choisie, ses coûts, et ce qu’il faut prouver en premier."
       },
       {
         "kind": "text",
-        "text": "Vous travaillerez avec le fondateur et le scientifique que nous recrutons. Votre plan servira au rapport d’industrialisation de notre projet européen, attendu à la fin de l’été, puis à nos prochains dossiers de financement. Il doit convaincre nos financeurs comme nos futurs clients : chaque idée s’appuie sur un calcul, un coût ou l’avis d’un fabricant."
+        "text": "Vous travaillerez avec le fondateur et avec la chercheuse ou le chercheur que nous recrutons. Votre plan servira au rapport d’industrialisation de notre projet européen, attendu à la fin de l’été, puis à nos prochains dossiers de financement. Il doit convaincre nos financeurs comme nos futurs clients : chaque idée s’appuie sur un calcul, un coût ou l’avis d’un fabricant."
       }
     ]
   },
@@ -81,7 +81,7 @@ const SECTIONS: JobSection[] = [
     "blocks": [
       {
         "kind": "text",
-        "text": "Nous cherchons la personne qui construira ce qu’elle aura imaginé. Si la mission réussit et si nos prochains financements sont obtenus, nous voulons vous proposer un **poste salarié de responsable de l’industrialisation**, pour mettre votre plan en œuvre. La mission permet à chacun de vérifier que nous travaillons bien ensemble."
+        "text": "Nous cherchons la personne qui construira ce qu’elle aura imaginé. Si la mission réussit et si nos prochains financements sont obtenus, nous voulons vous proposer un **poste salarié de responsable de l’industrialisation**, pour mettre votre plan en œuvre."
       }
     ]
   },
@@ -94,7 +94,7 @@ const SECTIONS: JobSection[] = [
         "items": [
           "Interroger chaque pièce, chaque étape et chaque exigence, y compris les nôtres, et supprimer avant d’améliorer.",
           "Réunir des fonctions aujourd’hui séparées : lumière, micro-ondes, détection, électronique, boîtier.",
-          "Penser la production avec des robots et l’IA dès le premier dessin."
+          "Dessiner dès le départ un capteur que des robots sauront assembler, régler et contrôler, avec l’aide de l’IA."
         ]
       },
       {
@@ -102,7 +102,7 @@ const SECTIONS: JobSection[] = [
         "title": "Faire aboutir",
         "items": [
           "Confronter vos idées à la physique, aux coûts et à des fabricants européens.",
-          "Vérifier ce que chaque procédé de fabrication sait tenir, et prévoir les essais que le capteur devra passer.",
+          "Vérifier les tolérances que chaque procédé de fabrication sait tenir, et prévoir les essais que le capteur devra passer.",
           "Proposer ce que nous ferions nous-mêmes et ce que nous confierions, avec une deuxième source pour les pièces critiques.",
           "Écrire un plan que l’on peut exécuter : étapes, coûts, risques, règles de dessin."
         ]
@@ -167,12 +167,12 @@ const SECTIONS: JobSection[] = [
       {
         "kind": "list",
         "items": [
-          "Un contrat signé directement avec vous en avril 2027 : à votre nom, ou avec une société qui vous appartient entièrement et n’a pas de salarié. Les règles de notre projet européen excluent les cabinets de conseil, le portage et l’intérim. Un CDD à temps partiel peut aussi s’étudier.",
+          "Un contrat signé directement avec vous en avril 2027 : à votre nom, ou avec une société qui vous appartient entièrement et n’a pas d’autre personnel que vous. Les règles de notre projet européen excluent les cabinets de conseil, le portage et l’intérim. Un CDD à temps partiel peut aussi s’étudier : les 550 € couvrent alors salaire et charges.",
           "La mission se fait depuis l’Union européenne, la Norvège ou l’Islande, comme le demande ce projet.",
-          "Environ trois jours par semaine, dont des jours ouvrés pour les visites, et un point hebdomadaire avec le fondateur. Les déplacements sont remboursés.",
+          "Environ trois jours par semaine, et un point hebdomadaire avec le fondateur. Les visites de fabricants ont lieu en semaine. Les déplacements sont remboursés.",
           "Vos autres activités restent possibles, si elles ne créent pas de conflit d’intérêts.",
-          "Les résultats de la mission appartiennent à Spectral Flow. Un accord de confidentialité précède tout échange technique.",
-          "La mission est financée par notre projet européen, dont la convention est en préparation."
+          "Les résultats de la mission appartiennent à Spectral Flow. Un accord de confidentialité précède tout échange technique ; les volumes et le coût visés sont présentés à ce moment-là.",
+          "La mission sera financée par notre projet européen et commence une fois sa convention signée."
         ]
       }
     ]
@@ -182,7 +182,7 @@ const SECTIONS: JobSection[] = [
     "blocks": [
       {
         "kind": "text",
-        "text": "Écrivez à **info@spectralflow.ai** avant le **24 janvier 2027**, avec votre CV et la réponse à une question : qu’avez-vous fait autrement que tout le monde, et mené jusqu’au bout ? Dites-nous l’idée, l’obstacle et le résultat. Chaque message recevra une réponse."
+        "text": "Écrivez à **info@spectralflow.ai** au plus tard le **24 janvier 2027**, avec votre CV et la réponse à une question : qu’avez-vous fait autrement que tout le monde, et mené jusqu’au bout ? Dites-nous l’idée, l’obstacle et le résultat. Chaque message recevra une réponse."
       },
       {
         "kind": "steps",
@@ -191,6 +191,10 @@ const SECTIONS: JobSection[] = [
           "Un accord de confidentialité, puis une séance technique d’une heure : nous vous montrons le prototype, vous nous dites ce que vous supprimeriez.",
           "Notre décision début février 2027."
         ]
+      },
+      {
+        "kind": "text",
+        "text": "Vos données servent uniquement à étudier votre candidature. Vos droits : spectralflow.ai/fr/privacy."
       }
     ]
   }
@@ -202,6 +206,7 @@ const JSON_LD = {
   title: TITLE,
   description: [
     DESCRIPTION,
+    ...FACTS.map((r) => r.join(" : ")),
     ...SECTIONS.flatMap((s) => [
       s.heading,
       ...s.blocks.flatMap((b) =>
@@ -223,7 +228,7 @@ const JSON_LD = {
 export default function Industrialisation() {
   return (
     <JobPage
-      eyebrow="Carrières"
+      eyebrow="Carrières · publié le 4 janvier 2027"
       title={TITLE}
       intro={INTRO}
       facts={FACTS}
