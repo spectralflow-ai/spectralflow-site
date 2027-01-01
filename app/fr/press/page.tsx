@@ -1,4 +1,4 @@
-// fr-source: app/(en)/press/page.tsx sha256:a5866ffa0cefc4f1
+// fr-source: app/(en)/press/page.tsx sha256:46df7a9f99a2e8ec
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -421,7 +421,7 @@ export default function PressPage() {
             <TextBlock label="En une ligne">
               <p>{FOUNDER_ONE_LINE}</p>
             </TextBlock>
-            <TextBlock label="Biographie" note="Environ 90 mots">
+            <TextBlock label="Biographie" note="Environ 100 mots">
               <p>{FOUNDER_BIO}</p>
             </TextBlock>
           </Reveal>

@@ -390,7 +390,7 @@ export default function PressPage() {
             <TextBlock label="In one line">
               <p>{FOUNDER_ONE_LINE}</p>
             </TextBlock>
-            <TextBlock label="Short bio" note="About 80 words">
+            <TextBlock label="Short bio" note="About 100 words">
               <p>{FOUNDER_BIO}</p>
             </TextBlock>
           </Reveal>
