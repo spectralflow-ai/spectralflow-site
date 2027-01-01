@@ -35,12 +35,16 @@ export const FACTS_AS_OF = "January 2027";
 
 /* ----- Patents ------------------------------------------------------- */
 
-export const PATENT_APPLICATIONS = 18;
-/** Undated, number-free line for permanent surfaces. */
-export const PATENT_LINE = "Patent applications filed in 2026";
-/** Dated detail, for Company, Press and the news archive. */
-export const PATENT_DETAIL =
-  "Eighteen patent applications filed in 2026: sixteen UK provisional, two French.";
+/**
+ * Patent applications filed to date. The number is written here and nowhere else:
+ * every page, in both languages, reads it. To update the site, change this line.
+ * Articles say what was filed and when, never a total.
+ */
+export const PATENT_APPLICATIONS = 19;
+/** Number-free line for permanent surfaces, and label of the count. */
+export const PATENT_LINE = "Patent applications filed since 2026";
+/** The count in one sentence, for Press, Navigation and llms.txt. */
+export const PATENT_DETAIL = `${PATENT_APPLICATIONS}\u00a0patent applications filed since 2026, in the United Kingdom and in France.`;
 
 /* ----- Stage --------------------------------------------------------- */
 

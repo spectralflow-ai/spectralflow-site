@@ -129,16 +129,18 @@ const ENTRIES: Post[] = [
     cta: { href: "/contact", label: "Write to us" },
   },
   {
-    slug: "eighteen-patent-applications",
+    slug: "patent-applications-september-2026",
     date: OCTOBER_2026_RELEASE,
     dateLabel: "October 2026",
     tag: "Milestone",
-    title: "Eighteen patent applications filed in 2026",
-    excerpt: "Two further patent applications were filed in France in September 2026.",
+    title: "Two further patent applications, filed in France",
+    excerpt:
+      "Filed in September 2026, they join the applications filed in the United Kingdom earlier in the year.",
     body: [
-      "Two further patent applications were filed in France in September 2026.",
-      "That makes eighteen patent applications filed in 2026: sixteen UK provisional and two French.",
+      "Two further patent applications were filed in France in September 2026. They join the applications filed in the United Kingdom earlier in the year.",
+      "Update, January 2027: one more application was filed in France in December 2026.",
     ],
+    updated: JANUARY_2027_RELEASE,
     cta: { href: "/company#patents", label: "Patent applications" },
   },
   {
@@ -204,15 +206,14 @@ const ENTRIES: Post[] = [
     cta: { href: "/instrument?profile=space", label: "Fly the space profile" },
   },
   {
-    slug: "sixteen-patent-applications",
+    slug: "patent-applications-july-2026",
     date: "2026-07-07",
     dateLabel: "July 2026",
     tag: "Milestone",
-    title: "Sixteen patent applications filed",
-    excerpt:
-      "Three patent applications were filed at the turn of June and July, bringing the total to sixteen UK provisional applications.",
+    title: "Three further patent applications, filed in the United Kingdom",
+    excerpt: "Three provisional applications were filed at the turn of June and July.",
     body: [
-      "Three patent applications were filed at the turn of June and July, bringing the total to sixteen UK provisional applications.",
+      "Three further provisional patent applications were filed in the United Kingdom at the turn of June and July.",
       "Update, October 2026: two further applications, filed in France, followed in September.",
     ],
     updated: OCTOBER_2026_RELEASE,

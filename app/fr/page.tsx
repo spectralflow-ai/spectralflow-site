@@ -1,4 +1,4 @@
-// fr-source: app/(en)/page.tsx sha256:4486a514b106da94
+// fr-source: app/(en)/page.tsx sha256:b4384538c59704d3
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -23,9 +23,9 @@ import {
   BRAND,
   DESCRIPTOR,
   FACTS_AS_OF,
+  PATENT_APPLICATIONS,
   LEGAL_NAME,
   ADDRESS,
-  PATENT_DETAIL,
   REGISTERED_LABEL,
   SHARE_IMAGE,
   STAGE_LINE,
@@ -483,7 +483,7 @@ const MILESTONES: Milestone[] = [
   {
     date: "Septembre 2026",
     title: "Deux nouvelles demandes de brevet",
-    text: PATENT_DETAIL,
+    text: `Déposées en France. Total depuis 2026 : ${PATENT_APPLICATIONS}\u00a0demandes.`,
     state: "done",
   },
   {

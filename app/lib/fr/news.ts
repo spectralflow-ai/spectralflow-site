@@ -1,4 +1,4 @@
-// fr-source: app/lib/news.ts sha256:ff07280b6f01a146
+// fr-source: app/lib/news.ts sha256:72872d29894be75e
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 
 /**
@@ -112,12 +112,13 @@ const TEXT: Record<string, PostText> = {
     ],
     ctaLabel: "Nous écrire",
   },
-  "eighteen-patent-applications": {
-    title: "Dix-huit demandes de brevet déposées en 2026",
-    excerpt: "Deux nouvelles demandes de brevet ont été déposées en France en septembre 2026.",
+  "patent-applications-september-2026": {
+    title: "Deux nouvelles demandes de brevet, déposées en France",
+    excerpt:
+      "Déposées en septembre 2026, elles s’ajoutent aux demandes déposées au Royaume-Uni plus tôt dans l’année.",
     body: [
-      "Deux nouvelles demandes de brevet ont été déposées en France en septembre 2026.",
-      "Cela porte à dix-huit le nombre de demandes de brevet déposées en 2026 : seize demandes provisoires au Royaume-Uni et deux en France.",
+      "Deux nouvelles demandes de brevet ont été déposées en France en septembre 2026. Elles s’ajoutent aux demandes déposées au Royaume-Uni plus tôt dans l’année.",
+      "Mise à jour, janvier 2027 : une autre demande a été déposée en France en décembre 2026.",
     ],
     ctaLabel: "Les demandes de brevet",
   },
@@ -164,12 +165,11 @@ const TEXT: Record<string, PostText> = {
     ],
     ctaLabel: "Piloter le profil spatial",
   },
-  "sixteen-patent-applications": {
-    title: "Seize demandes de brevet déposées",
-    excerpt:
-      "Trois demandes de brevet ont été déposées entre fin juin et début juillet, ce qui porte le total à seize demandes provisoires au Royaume-Uni.",
+  "patent-applications-july-2026": {
+    title: "Trois nouvelles demandes de brevet, déposées au Royaume-Uni",
+    excerpt: "Trois demandes provisoires ont été déposées entre fin juin et début juillet.",
     body: [
-      "Trois demandes de brevet ont été déposées entre fin juin et début juillet, ce qui porte le total à seize demandes provisoires au Royaume-Uni.",
+      "Trois nouvelles demandes provisoires de brevet ont été déposées au Royaume-Uni entre fin juin et début juillet.",
       "Mise à jour, octobre 2026 : deux autres demandes, déposées en France, ont suivi en septembre.",
     ],
   },

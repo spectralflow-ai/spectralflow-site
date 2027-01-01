@@ -22,9 +22,9 @@ import {
   BRAND,
   DESCRIPTOR,
   FACTS_AS_OF,
+  PATENT_APPLICATIONS,
   LEGAL_NAME,
   ADDRESS,
-  PATENT_DETAIL,
   REGISTERED_LABEL,
   SHARE_IMAGE,
   STAGE_LINE,
@@ -479,7 +479,7 @@ const MILESTONES: Milestone[] = [
   {
     date: "September 2026",
     title: "Two further patent applications",
-    text: PATENT_DETAIL,
+    text: `Filed in France. Total since 2026: ${PATENT_APPLICATIONS}\u00a0applications.`,
     state: "done",
   },
   {

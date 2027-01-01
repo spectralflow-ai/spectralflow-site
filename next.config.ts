@@ -94,18 +94,21 @@ const nextConfig: NextConfig = {
       ["/fr/glossaire", "/fr/glossary"],
       ["/fr/outils", "/fr/tools"],
     ];
+    // Articles whose address used to carry a number.
+    const renamedPosts = [
+      ["sixteen-patent-applications", "patent-applications-july-2026"],
+      ["seventeen-patent-applications", "patent-applications-september-2026"],
+      ["eighteen-patent-applications", "patent-applications-september-2026"],
+    ];
     return [
       ...typed.map(([source, destination]) => ({ source, destination, permanent: false })),
-      {
-        source: "/news/seventeen-patent-applications",
-        destination: "/news/eighteen-patent-applications",
-        permanent: true,
-      },
-      {
-        source: "/fr/news/seventeen-patent-applications",
-        destination: "/fr/news/eighteen-patent-applications",
-        permanent: true,
-      },
+      ...renamedPosts.flatMap(([from, to]) =>
+        ["", "/fr"].map((lang) => ({
+          source: `${lang}/news/${from}`,
+          destination: `${lang}/news/${to}`,
+          permanent: true,
+        })),
+      ),
     ];
   },
 };

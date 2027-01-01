@@ -1,4 +1,4 @@
-// fr-source: app/(en)/company/page.tsx sha256:cf38a8f02c4f4f58
+// fr-source: app/(en)/company/page.tsx sha256:826df97007045c1b
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -15,7 +15,7 @@ import {
   FOUNDER,
   LEGAL_NAME,
   PATENT_APPLICATIONS,
-  PATENT_DETAIL,
+  PATENT_LINE,
   RCS,
   REGISTERED_LABEL,
   SITE_URL,
@@ -525,7 +525,7 @@ export default function Company() {
             <Eyebrow>Propriété intellectuelle</Eyebrow>
             <H2 className="mb-6">{fr("Des demandes de brevet en instance.")}</H2>
             <Body className="mb-5 max-w-lg">
-              {fr(PATENT_DETAIL)}
+              {fr("Déposées au Royaume-Uni et en France.")}
             </Body>
             <p className="figure-label is-plain">{fr(`Situation en ${FACTS_AS_OF}`)}</p>
           </Reveal>
@@ -535,7 +535,7 @@ export default function Company() {
               style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
             >
               <div className="flex flex-col-reverse gap-3">
-                <dt className="figure-label is-plain">{fr("Demandes de brevet déposées en 2026")}</dt>
+                <dt className="figure-label is-plain">{fr(PATENT_LINE)}</dt>
                 <dd
                   className="display text-5xl md:text-6xl tabular-nums"
                   style={{ color: "var(--text-primary)" }}

@@ -187,24 +187,11 @@ const SECTIONS = [
   { id: "contact", label: "Contact" },
 ];
 
-/** Counts written out in words in running text, as French style wants. */
-const EN_LETTRES: Record<number, string> = { 16: "seize", 17: "dix-sept", 18: "dix-huit" };
-const enLettres = (n: number) => EN_LETTRES[n] ?? String(n);
-
-/** Split of the patent count, as in PATENT_DETAIL; printed only while it adds up. */
-const PATENTS_UK = 16;
-const PATENTS_FRANCE = 2;
-const PATENT_SPLIT =
-  PATENTS_UK + PATENTS_FRANCE === PATENT_APPLICATIONS
-    ? ` : ${enLettres(PATENTS_UK)} demandes provisoires au Royaume-Uni et deux en France`
-    : "";
-const PATENTS_SENTENCE = `${cap(enLettres(PATENT_APPLICATIONS))} demandes de brevet déposées en 2026${PATENT_SPLIT}.`;
-
 const KEY_FACTS = [
   { k: "Société", v: `${LEGAL_NAME}, immatriculée le ${REGISTERED_FR}` },
   { k: "Siège", v: ADDRESS.locality },
   { k: "Première application", v: "La navigation sans GPS" },
-  { k: "Propriété intellectuelle", v: `${PATENT_APPLICATIONS} demandes de brevet déposées en 2026` },
+  { k: "Propriété intellectuelle", v: `${PATENT_APPLICATIONS} demandes de brevet déposées depuis 2026` },
   { k: "Stade", v: "Prototype mobile en cours d'assemblage" },
 ];
 
@@ -373,7 +360,7 @@ const MILESTONES: Milestone[] = [
     when: "Septembre 2026",
     dateTime: "2026-09",
     title: "Deux nouvelles demandes de brevet, déposées en France",
-    body: PATENTS_SENTENCE,
+    body: `Total depuis 2026 : ${PATENT_APPLICATIONS} demandes.`,
   },
   {
     status: "done",

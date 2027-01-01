@@ -6,6 +6,7 @@ import {
   FOUNDER,
   LEGAL_NAME,
   PATENT_DETAIL,
+  PATENT_LINE,
   RCS,
   REGISTERED_LABEL,
   SITE_URL,
@@ -99,7 +100,7 @@ ${eventLines}
 - The name is "${BRAND}", in two words. Descriptor: "${DESCRIPTOR}".
 - Not to be confused with "spectral flow", a notion of mathematics and theoretical physics: ${BRAND} is a company.
 - Stage: designing and developing. Figures from the simulation are model-derived.
-- Intellectual property: "patent applications filed in 2026".
+- Intellectual property: "${PATENT_LINE.toLowerCase()}".
 - Navigation is the first application of a diamond sensing platform.
 - Performance figures are not published. Model-derived design targets are shared privately on request.
 `;

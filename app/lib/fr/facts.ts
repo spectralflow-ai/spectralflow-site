@@ -1,4 +1,4 @@
-// fr-source: app/lib/facts.ts sha256:acd913ef908bcc4e
+// fr-source: app/lib/facts.ts sha256:1ba12a5dd1ea8c7c
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 
 /**
@@ -14,6 +14,7 @@ import {
   CONTEXT_SOURCES as CONTEXT_SOURCES_EN,
   FACTS_AS_OF as FACTS_AS_OF_EN,
   FOUNDER as FOUNDER_EN,
+  PATENT_APPLICATIONS,
   REGISTERED_LABEL as REGISTERED_LABEL_EN,
   SHARE_IMAGE as SHARE_IMAGE_EN,
   type ContextSource,
@@ -77,11 +78,10 @@ export const FACTS_AS_OF = dateLabelFr(FACTS_AS_OF_EN);
 
 /* ----- Brevets --------------------------------------------------------- */
 
-/** Ligne sans date ni nombre, pour les surfaces permanentes. */
-export const PATENT_LINE = "Demandes de brevet déposées en 2026";
-/** Détail daté, pour la page Société, la presse et les actualités. */
-export const PATENT_DETAIL =
-  "Dix-huit demandes de brevet déposées en 2026 : seize demandes provisoires au Royaume-Uni et deux en France.";
+/** Ligne sans nombre, pour les surfaces permanentes, et libellé du décompte. */
+export const PATENT_LINE = "Demandes de brevet déposées depuis 2026";
+/** Le nombre en une phrase, pour la presse et la page Navigation. Il vient de app/lib/facts.ts. */
+export const PATENT_DETAIL = `${PATENT_APPLICATIONS}\u00a0demandes de brevet déposées depuis 2026, au Royaume-Uni et en France.`;
 
 /* ----- Stade ----------------------------------------------------------- */
 

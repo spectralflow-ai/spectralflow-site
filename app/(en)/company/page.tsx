@@ -15,7 +15,7 @@ import {
   FOUNDER,
   LEGAL_NAME,
   PATENT_APPLICATIONS,
-  PATENT_DETAIL,
+  PATENT_LINE,
   RCS,
   REGISTERED_LABEL,
   SITE_URL,
@@ -482,7 +482,7 @@ export default function Company() {
             <Eyebrow>Intellectual property</Eyebrow>
             <H2 className="mb-6">Patent-pending.</H2>
             <Body className="mb-5 max-w-lg">
-              {PATENT_DETAIL}
+              Applications filed in the United Kingdom and in France.
             </Body>
             <p className="figure-label is-plain">As of {FACTS_AS_OF}</p>
           </Reveal>
@@ -492,7 +492,7 @@ export default function Company() {
               style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
             >
               <div className="flex flex-col-reverse gap-3">
-                <dt className="figure-label is-plain">Patent applications filed in 2026</dt>
+                <dt className="figure-label is-plain">{PATENT_LINE}</dt>
                 <dd
                   className="display text-5xl md:text-6xl tabular-nums"
                   style={{ color: "var(--text-primary)" }}
