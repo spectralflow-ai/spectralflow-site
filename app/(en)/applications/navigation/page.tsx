@@ -141,7 +141,7 @@ const HOW_POINTS = [
   },
   {
     t: "Built on diamond",
-    d: "Room temperature. Survives the platform. Four crystal axes: the vector comes from the lattice.",
+    d: "Room temperature. A hard, stable crystal. Four axes, which give the direction of the field.",
     link: { href: "/technology#diamond", label: "Why diamond" },
   },
 ];
@@ -457,7 +457,7 @@ export default function NavigationPage() {
             className="display text-2xl md:text-3xl font-semibold tracking-tight mt-16 max-w-3xl"
             style={{ color: "var(--text-primary)" }}
           >
-            Where GPS fails, nobody can say how wrong the position is.
+            When GPS fails, how far can you trust your position?
           </p>
           <a href="#bound" className="textlink mt-6">
             The error bound <span aria-hidden>→</span>

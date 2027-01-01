@@ -425,8 +425,8 @@ const DIAMOND_POINTS = [
     d: "No cryogenics, no heating, no consumables.",
   },
   {
-    t: "Survives the platform.",
-    d: "Diamond is a hard, stable crystal. The sensor is designed for the vibration and shock of a moving vehicle.",
+    t: "Hard and stable.",
+    d: "Diamond is a solid crystal, and the sensor is designed for the vibration and shock of a moving vehicle.",
   },
   {
     t: "Four crystal axes.",
@@ -609,7 +609,7 @@ export default function Home() {
       <Cinema id="problem">
         <Reveal>
           <Eyebrow>The problem</Eyebrow>
-          <H2 className="max-w-4xl mb-6">Where GPS fails, nobody can say how wrong the position is.</H2>
+          <H2 className="max-w-4xl mb-6">When GPS fails, how far can you trust your position?</H2>
           <Lead className="max-w-3xl">
             Jamming and spoofing of satellite navigation are on the rise. When the signal is lost, the
             inertial unit carries on alone and drifts. When it is spoofed, the receiver can follow a
@@ -737,7 +737,7 @@ export default function Home() {
               className="display text-2xl md:text-3xl font-semibold tracking-tight"
               style={{ color: "var(--text-primary)" }}
             >
-              They compensate. We measure.
+              Noise cancelling, built into the instrument.
             </p>
             <Body className="max-w-xl">
               Magnetic navigation has long modelled the vehicle&apos;s own field from a calibration

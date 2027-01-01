@@ -733,7 +733,8 @@ export default function EnBref() {
         <Reveal>
           <Eyebrow>{fr("Le problème")}</Eyebrow>
           <H2 className="max-w-4xl mb-6">
-            {fr("Là où le GPS lâche, personne ne sait dire de combien la position est fausse.")}
+            {fr("Quand le GPS fait défaut, jusqu'où")} <span className="whitespace-nowrap">peut-on</span>{" "}
+            {fr("se fier à sa position ?")}
           </H2>
           <Lead className="max-w-3xl">
             {fr(

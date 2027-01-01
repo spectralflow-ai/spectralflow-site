@@ -58,7 +58,7 @@ const ON_A_VEHICLE = [
     d: "The NV centre works at room temperature, with no vacuum and no consumables.",
   },
   {
-    t: "Survives the platform",
+    t: "Hard and stable",
     d: "Shock and vibration: the sensing element is a solid crystal. We design the sensor head around it to ride on the vehicle.",
   },
   {
@@ -171,7 +171,7 @@ export default function Technology() {
         <Reveal>
           <Eyebrow>Why diamond</Eyebrow>
           <H2 className="max-w-3xl mb-14">
-            Room temperature. Survives the platform. Four crystal axes.
+            Room temperature. A hard, stable crystal. Four axes.
           </H2>
         </Reveal>
         <Reveal>

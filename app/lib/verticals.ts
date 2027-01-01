@@ -61,7 +61,7 @@ const NAVIGATION: Vertical = {
   title: "Navigation you can trust without GPS.",
   tagline: "A magnetic reference read from the Earth's own field, with an error bound on every fix.",
   intro:
-    "Where satellite positioning fails, nobody can say how wrong the position is. Our instrument reads the Earth's magnetic field, matches it against a map to correct the inertial unit, and returns each fix with its error bound. Navigation is the first application we are developing.",
+    "When satellite positioning fails, it is hard to know how far to trust a position. Our instrument is designed for that moment: it reads the Earth's magnetic field, matches it against a map to correct the inertial unit, and returns each fix with its error bound. Navigation is the first application we are developing.",
   horizon: {
     label: "First application",
     note: STAGE_LINE,

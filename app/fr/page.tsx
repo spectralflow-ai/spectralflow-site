@@ -1,4 +1,4 @@
-// fr-source: app/(en)/page.tsx sha256:2819eb5c6221335f
+// fr-source: app/(en)/page.tsx sha256:4486a514b106da94
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -429,8 +429,8 @@ const DIAMOND_POINTS = [
     d: "Ni cryogénie, ni chauffage, ni consommable.",
   },
   {
-    t: "Robuste à bord.",
-    d: "Le diamant est un cristal dur et stable. Le capteur est conçu pour les vibrations et les chocs d’un véhicule en mouvement.",
+    t: "Dur et stable.",
+    d: "Le diamant est un cristal solide, et le capteur est conçu pour les vibrations et les chocs d’un véhicule en mouvement.",
   },
   {
     t: "Quatre axes cristallins.",
@@ -641,7 +641,7 @@ export default function Accueil() {
         <Reveal>
           <Eyebrow>Le problème</Eyebrow>
           <H2 className="max-w-4xl mb-6">
-            Là où le GPS lâche, personne ne sait dire de combien la position est fausse.
+            Quand le GPS fait défaut, jusqu’où <span className="whitespace-nowrap">peut-on</span> se fier à sa position&nbsp;?
           </H2>
           <Lead className="max-w-3xl">
             Le brouillage et le leurrage de la navigation par satellite sont en hausse. Quand le signal
@@ -773,7 +773,7 @@ export default function Accueil() {
               className="display text-2xl md:text-3xl font-semibold tracking-tight"
               style={{ color: "var(--text-primary)" }}
             >
-              Ils compensent. Nous mesurons.
+              La réduction de bruit, intégrée à l’instrument.
             </p>
             <Body className="max-w-xl">
               La navigation magnétique modélise depuis longtemps le champ propre du véhicule à partir

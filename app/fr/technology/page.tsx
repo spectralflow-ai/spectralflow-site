@@ -1,4 +1,4 @@
-// fr-source: app/(en)/technology/page.tsx sha256:53919ef6f4d63a76
+// fr-source: app/(en)/technology/page.tsx sha256:b1a34dee38f0fa4b
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -82,7 +82,7 @@ const ON_A_VEHICLE = [
     d: "Le centre NV fonctionne à température ambiante, sans vide ni consommable.",
   },
   {
-    t: "Robuste à bord",
+    t: "Dur et stable",
     d: "Chocs et vibrations : l'élément sensible est un cristal solide. Nous concevons la tête de mesure autour de lui, pour l'embarquer sur le véhicule.",
   },
   {
@@ -199,7 +199,7 @@ export default function Technology() {
         <Reveal>
           <Eyebrow>Pourquoi le diamant</Eyebrow>
           <H2 className="max-w-3xl mb-14">
-            {fr("Température ambiante. Robuste à bord. Quatre axes cristallins.")}
+            {fr("Température ambiante. Un cristal dur et stable. Quatre axes.")}
           </H2>
         </Reveal>
         <Reveal>

@@ -1,4 +1,4 @@
-// fr-source: app/lib/verticals.ts sha256:e248312dffcdfced
+// fr-source: app/lib/verticals.ts sha256:c2efcde2c563305e
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 
 /**
@@ -30,7 +30,7 @@ const NAVIGATION_TEXT: Omit<Vertical, Fixed> = {
   title: "Une navigation fiable sans GPS.",
   tagline: "Une référence magnétique lue dans le champ propre de la Terre, avec une borne d’erreur à chaque recalage.",
   intro:
-    "Là où le positionnement par satellite fait défaut, personne ne sait dire de combien la position est fausse. Notre instrument lit le champ magnétique de la Terre, le compare à une carte pour corriger la centrale inertielle, et donne chaque recalage avec sa borne d’erreur. La navigation est la première application que nous développons.",
+    "Quand le positionnement par satellite fait défaut, il est difficile de savoir jusqu’où se fier à une position. Notre instrument est conçu pour ce moment : il lit le champ magnétique de la Terre, le compare à une carte pour corriger la centrale inertielle, et donne chaque recalage avec sa borne d’erreur. La navigation est la première application que nous développons.",
   horizon: {
     label: "Première application",
     note: STAGE_LINE,

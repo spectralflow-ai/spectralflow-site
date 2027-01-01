@@ -1,4 +1,4 @@
-// fr-source: app/(en)/applications/navigation/page.tsx sha256:5d218d5be4986d8f
+// fr-source: app/(en)/applications/navigation/page.tsx sha256:67c971f6576d1689
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -193,7 +193,7 @@ const HOW_POINTS = [
   {
     t: fr("Fondé sur le diamant"),
     d: fr(
-      "Température ambiante. Robuste à bord. Quatre axes cristallins : le vecteur vient du cristal."
+      "Température ambiante. Un cristal dur et stable. Quatre axes, qui donnent la direction du champ."
     ),
     link: { href: "/fr/technology#diamond", label: "Pourquoi le diamant" },
   },
@@ -543,7 +543,8 @@ export default function NavigationPage() {
             className="display text-2xl md:text-3xl font-semibold tracking-tight mt-16 max-w-3xl"
             style={{ color: "var(--text-primary)" }}
           >
-            {fr("Là où le GPS lâche, personne ne sait dire de combien la position est fausse.")}
+            {fr("Quand le GPS fait défaut, jusqu'où")} <span className="whitespace-nowrap">peut-on</span>{" "}
+            {fr("se fier à sa position ?")}
           </p>
           <a href="#bound" className="textlink mt-6">
             {fr("La borne d'erreur")} <span aria-hidden>→</span>
