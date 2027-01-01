@@ -118,7 +118,7 @@ export default function Footer() {
       </div>
 
       <div className="hairline">
-        <div className="max-w-6xl mx-auto px-6 md:px-8 py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+        <div className="max-w-6xl mx-auto px-6 md:px-8 py-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
           <p className="text-xs" style={{ color: "var(--muted)" }}>
             {LEGAL_NAME} · {RCS} · © {year}
           </p>

@@ -170,7 +170,8 @@ const one = (i: number): Frame["weights"] => [+(i === 0), +(i === 1), +(i === 2)
 
 /** The whole story, p from 0 to 1: one pass of the vehicle, four states that melt into each other. */
 function storyFrame(p: number): Frame {
-  const x = mix(0.1, 0.96, p);
+  // it stops short of the edge: the dashed disc is never cut
+  const x = mix(0.1, 0.9, p);
   const s = p * 4;
   const into = (i: number) => (i === 0 ? 1 : ramp(s, i - 0.1, i + 0.1));
   const out = (i: number) => (i === 3 ? 0 : ramp(s, i + 0.9, i + 1.1));
@@ -183,7 +184,7 @@ const SPANS: [number, number][] = [
   [0.12, 0.44],
   [0.3, 0.56],
   [0.44, 0.74],
-  [0.66, 0.97],
+  [0.6, 0.9],
 ];
 /** One telling moment of each state, for reduced motion. */
 const STILLS = [0.36, 0.41, 0.6, 0.84];

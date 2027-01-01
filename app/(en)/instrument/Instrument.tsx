@@ -81,18 +81,14 @@ function InstrumentBody({ q, live }: Address) {
         </h2>
         <div
           ref={chooserRef}
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))",
-            gap: "1rem",
-          }}
+          className="grid gap-4 lg:grid-cols-3"
         >
           {PROFILE_ORDER.map((k) => {
             const p = PROFILES[k];
             return (
               <button
                 key={k}
-                className="card"
+                className="card flex flex-col items-start"
                 onClick={() => {
                   setChosen(true);
                   const url = new URL(window.location.href);
