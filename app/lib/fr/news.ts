@@ -1,4 +1,4 @@
-// fr-source: app/lib/news.ts sha256:3722ae7e71571944
+// fr-source: app/lib/news.ts sha256:ff07280b6f01a146
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 
 /**
@@ -86,7 +86,7 @@ const TEXT: Record<string, PostText> = {
       "Spectral Flow est désormais membre de QuIC, le consortium européen de l’industrie quantique (European Quantum Industry Consortium). QuIC réunit les entreprises et les organismes de recherche qui construisent l’industrie européenne des technologies quantiques.",
       "Cette adhésion nous donne une place dans ses groupes de travail, où l’industrie débat des normes, des feuilles de route et des usages des capteurs quantiques.",
     ],
-    ctaLabel: "Reconnaissance et adhésions",
+    ctaLabel: "Soutiens et adhésions",
   },
   "first-mobile-prototype-designed": {
     title: "Notre premier prototype mobile est conçu",

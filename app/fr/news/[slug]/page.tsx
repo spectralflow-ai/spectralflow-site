@@ -268,7 +268,7 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
                       hrefLang={ctaInEnglish ? "en" : undefined}
                       className="btn-ghost"
                     >
-                      {post.cta.label} <span aria-hidden>→</span>
+                      {post.cta.label}
                       {ctaInstrument && " (en anglais)"}
                       {ctaEnglishHint && <span className="sr-only"> (en anglais)</span>}{" "}
                       <span aria-hidden>→</span>

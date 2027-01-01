@@ -93,7 +93,7 @@ const ENTRIES: Post[] = [
       "Spectral Flow is now a member of QuIC, the European Quantum Industry Consortium. QuIC brings together the companies and research organisations that build Europe's quantum technology industry.",
       "Membership gives us a seat in its working groups, where the industry discusses standards, roadmaps and the uses of quantum sensing.",
     ],
-    cta: { href: "/company#support", label: "Recognitions and memberships" },
+    cta: { href: "/company#support", label: "Support and memberships" },
   },
   {
     slug: "first-mobile-prototype-designed",
