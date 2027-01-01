@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import Instrument, { InstrumentStatic } from "./Instrument";
+import Instrument from "./Instrument";
 import { CTA_SIMULATION } from "../../lib/contact";
 import { BRAND, FACTS_AS_OF, LEGAL_NAME, SITE_URL, STAGE_LINE } from "../../lib/facts";
 
@@ -117,9 +116,7 @@ export default function InstrumentPage() {
       </section>
       <section>
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-3">
-          <Suspense fallback={<InstrumentStatic />}>
-            <Instrument />
-          </Suspense>
+          <Instrument />
         </div>
       </section>
       <section className="hairline">

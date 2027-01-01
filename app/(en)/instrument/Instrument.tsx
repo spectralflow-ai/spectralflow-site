@@ -4,7 +4,7 @@
  * Instrument: the mission chooser plus the flight deck. Reads ?profile=
  * for deep-linked audience sends; otherwise shows the neutral chooser.
  */
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { PROFILES, PROFILE_ORDER, type ProfileKey } from "./profiles";
@@ -26,20 +26,36 @@ const FlightDeck = dynamic(() => import("./FlightDeck"), {
   ),
 });
 
-/** The chooser or the deck, with the mission read from ?profile= in the URL. */
-export default function Instrument() {
+type Address = { q: string | null; live: boolean };
+
+/**
+ * Reads ?profile= and ?live=, and draws nothing. useSearchParams leaves out of
+ * the served HTML whatever is rendered with it: kept apart, it leaves the
+ * chooser in the page, which then neither jumps nor is drawn twice.
+ */
+function ReadAddress({ onRead }: { onRead: (a: Address) => void }) {
   const sp = useSearchParams();
+  const q = sp.get("profile");
   // expert sessions: the mission is computed by the API instead of the files
-  return <InstrumentBody q={sp.get("profile")} live={sp.get("live") === "1"} />;
+  const live = sp.get("live") === "1";
+  useEffect(() => onRead({ q, live }), [q, live, onRead]);
+  return null;
 }
 
-/** The same chooser with no mission selected: the server-rendered fallback
- *  while the URL is read, so the page does not shift when it hydrates. */
-export function InstrumentStatic() {
-  return <InstrumentBody q={null} live={false} />;
+/** The chooser, as served; a deep link opens its mission once the page is live. */
+export default function Instrument() {
+  const [address, setAddress] = useState<Address>({ q: null, live: false });
+  return (
+    <>
+      <Suspense fallback={null}>
+        <ReadAddress onRead={setAddress} />
+      </Suspense>
+      <InstrumentBody {...address} />
+    </>
+  );
 }
 
-function InstrumentBody({ q, live }: { q: string | null; live: boolean }) {
+function InstrumentBody({ q, live }: Address) {
   // the address is the state: back and forward move between missions
   const profile: ProfileKey | null =
     q === "defence" || q === "space" || q === "geo" ? q : null;
