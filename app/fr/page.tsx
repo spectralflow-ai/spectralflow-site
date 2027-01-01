@@ -1,4 +1,4 @@
-// fr-source: app/(en)/page.tsx sha256:ceecd1710feaaeb8
+// fr-source: app/(en)/page.tsx sha256:3e54777d9f570188
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -476,12 +476,6 @@ const MILESTONES: Milestone[] = [
   },
   {
     date: "Juillet 2026",
-    title: "Missions de démonstration ouvertes à tous",
-    text: "Une mission complète dans le navigateur, chaque chiffre issu du modèle.",
-    state: "done",
-  },
-  {
-    date: "Juillet 2026",
     title: "Qualification Deeptech",
     text: "Qualifiée Deeptech par Bpifrance.",
     state: "done",
@@ -490,6 +484,12 @@ const MILESTONES: Milestone[] = [
     date: "Septembre 2026",
     title: "Deux nouvelles demandes de brevet",
     text: PATENT_DETAIL,
+    state: "done",
+  },
+  {
+    date: "Décembre 2026",
+    title: "Projet européen retenu",
+    text: "Des mesures, une feuille de route technique et un plan pour produire le capteur en Europe.",
     state: "done",
   },
   {
@@ -956,7 +956,8 @@ export default function Accueil() {
           ))}
         </div>
 
-        <div className="mt-20">
+        {events.length > 0 && (
+          <div className="mt-20">
           <Reveal>
             <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 mb-8">
               <div>
@@ -973,23 +974,15 @@ export default function Accueil() {
               </Link>
             </div>
           </Reveal>
-          {events.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {events.map((e, i) => (
                 <Reveal key={e.slug} delay={i * 80} className="h-full">
                   <EventCard event={e} today={today} contactHref="/fr/contact" lang="fr" />
                 </Reveal>
               ))}
             </div>
-          ) : (
-            <Body>
-              Aucune date publique pour le moment.{" "}
-              <Link href="/fr/contact" className="textlink">
-                Nous écrire <span aria-hidden>→</span>
-              </Link>
-            </Body>
-          )}
-        </div>
+          </div>
+        )}
       </Prose>
 
       {/* ============ RECOGNITIONS, MEMBERSHIPS AND SELECTIONS ============ */}

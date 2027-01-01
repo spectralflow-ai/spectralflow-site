@@ -1,4 +1,4 @@
-// fr-source: app/(en)/careers/research-scientist/page.tsx sha256:dea27251bb114c82
+// fr-source: app/(en)/careers/research-scientist/page.tsx sha256:0eeb56a0318ae20a
 import type { Metadata } from "next";
 import { JobPage, type JobSection } from "../../../components/JobPage";
 import { BRAND, LEGAL_NAME, SHARE_IMAGE, SITE_URL } from "../../../lib/fr/facts";
@@ -37,7 +37,7 @@ const INTRO = "Physique expérimentale, magnétométrie et mesure à bas bruit";
 const FACTS: [string, string][] = [
   [
     "Lieu",
-    "Côte d’Azur, télétravail partiel"
+    "Côte d’Azur ou, pour commencer, un laboratoire près de chez vous ; télétravail partiel"
   ],
   [
     "Contrat",
@@ -175,7 +175,7 @@ const SECTIONS: JobSection[] = [
         "items": [
           "Un rôle central : vos mesures orienteront la conception de nos capteurs.",
           "Un CDI, avec ce que prévoit le droit français : mutuelle d’entreprise et cinq semaines de congés payés par an.",
-          "Une organisation souple : près de Nice ou dans les laboratoires partenaires pour les expériences, à distance pour l’analyse et la rédaction.",
+          "Une organisation souple : près de Nice, dans les laboratoires partenaires ou, pour commencer, dans un laboratoire d’accueil près de chez vous pour les expériences ; à distance pour l’analyse et la rédaction.",
           "Des outils d’IA pour programmer, analyser les données et suivre la littérature."
         ]
       },

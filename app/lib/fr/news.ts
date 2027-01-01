@@ -1,4 +1,4 @@
-// fr-source: app/lib/news.ts sha256:cb143a77dc3b6937
+// fr-source: app/lib/news.ts sha256:6ac91a83582a03c9
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 
 /**
@@ -53,6 +53,30 @@ type PostText = {
 };
 
 const TEXT: Record<string, PostText> = {
+  /* ----- Janvier 2027 ---------------------------------------------- */
+  "two-roles-open-2027": {
+    title: "En 2027, nous construisons l’équipe : deux postes sont ouverts",
+    excerpt:
+      "Une chercheuse ou un chercheur pour mener les mesures sur notre premier prototype, et une ingénieure ou un ingénieur d’industrialisation pour imaginer la fabrication du capteur en Europe.",
+    body: [
+      "En 2027, Spectral Flow construit son équipe. Deux postes sont ouverts, avec des candidatures jusqu’au 24 janvier 2027.",
+      "La chercheuse ou le chercheur nous rejoint en CDI à partir d’avril. Son travail : mener les mesures sur notre premier prototype mobile, trouver ce qui le limite, et s’appuyer sur ces résultats pour définir la prochaine génération du capteur. Le poste est basé près de Nice ou, pour commencer, dans un laboratoire près de chez vous.",
+      "L’ingénieure ou l’ingénieur d’industrialisation commence par une mission de 40 jours, de mai à juillet, qui a vocation à mener à un poste salarié. La question : en partant d’une feuille blanche, comment dessiner ensemble ce capteur et l’usine qui le fabriquera, en Europe ?",
+      "Chaque candidature recevra une réponse.",
+    ],
+    ctaLabel: "Voir les deux postes",
+  },
+  "european-project-selected": {
+    title: "Notre projet européen est retenu",
+    excerpt:
+      "Retenu en décembre 2026, le projet couvre les mesures sur notre premier prototype, une feuille de route technique et un plan pour produire le capteur en Europe.",
+    body: [
+      "Notre projet européen a été retenu en décembre 2026. Sa convention est en préparation.",
+      "Le projet est civil. Il couvre les campagnes de mesure sur notre premier prototype mobile, une feuille de route technique établie avec de futurs utilisateurs et des fabricants, et un plan pour produire le capteur en Europe.",
+      "Il fait suite à notre premier financement public, acquis en 2026. L’assemblage du prototype est en cours.",
+    ],
+    ctaLabel: "Où nous en sommes",
+  },
   /* ----- Octobre 2026 ---------------------------------------------- */
   "member-of-quic": {
     title: "Spectral Flow rejoint QuIC, le consortium européen de l’industrie quantique",

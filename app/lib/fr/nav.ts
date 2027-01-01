@@ -1,4 +1,4 @@
-// fr-source: app/lib/nav.ts sha256:075edc09e6bcff2e
+// fr-source: app/lib/nav.ts sha256:f2a44f873ea93ef8
 // Traduit à la main (menu court) : corriger l’anglais, puis reporter ici et mettre à jour l’empreinte.
 // Les liens vont vers la page française quand elle existe, vers l’anglaise sinon (signalée « en anglais »).
 
@@ -113,7 +113,7 @@ export const NAV: NavSection[] = [
         href: frHref("/company#support"),
         blurb: "Reconnaissances, adhésions et sélections.",
       },
-      { label: "Carrières", href: frHref("/company#careers"), blurb: "Stages et postes à partir de 2027." },
+      { label: "Carrières", href: frHref("/company#careers"), blurb: "Deux postes ouverts jusqu'au 24 janvier 2027." },
       { label: "Contact", href: frHref("/contact"), blurb: "Programmes, laboratoires, presse." },
       { label: "En bref", href: "/fr/en-bref", blurb: "Spectral Flow sur une page." },
       { label: "In English", href: "/", blurb: "The site in English." },

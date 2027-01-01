@@ -43,7 +43,43 @@ export type Post = {
  */
 const OCTOBER_2026_RELEASE = "2026-10-01";
 
+/** Day the January 2027 entries go online, ISO yyyy-mm-dd. */
+const JANUARY_2027_RELEASE = "2027-01-01";
+
 const ENTRIES: Post[] = [
+  /* ----- January 2027 ---------------------------------------------- */
+  {
+    slug: "two-roles-open-2027",
+    date: JANUARY_2027_RELEASE,
+    dateLabel: "January 2027",
+    tag: "Milestone",
+    title: "In 2027, we build the team: two roles are open",
+    excerpt:
+      "A research scientist to lead the measurements on our first prototype, and an industrialisation engineer to work out how the sensor will be made in Europe.",
+    body: [
+      "In 2027, Spectral Flow builds its team. Two roles are open, with applications until 24 January 2027.",
+      "The research scientist joins on a permanent contract from April. The work: lead the measurements on our first mobile prototype, find out what limits it, and use the results to define the next generation of the sensor. The position is based near Nice or, to begin with, in a laboratory near you.",
+      "The industrialisation engineer starts with a 40-day assignment, from May to July, intended to lead to a salaried position. The question: starting from a blank page, how should we design this sensor and its factory together, in Europe?",
+      "Every applicant will receive a reply.",
+    ],
+    cta: { href: "/company#careers", label: "See the two roles" },
+  },
+  {
+    slug: "european-project-selected",
+    date: JANUARY_2027_RELEASE,
+    dateLabel: "January 2027",
+    tag: "Milestone",
+    title: "Our European project is selected",
+    excerpt:
+      "Selected in December 2026, the project covers the measurements on our first prototype, a technical roadmap and a plan to produce the sensor in Europe.",
+    body: [
+      "Our European project was selected in December 2026. Its grant agreement is being prepared.",
+      "The project is purely civilian. It covers the measurement campaigns on our first mobile prototype, a technical roadmap drawn up with future users and manufacturers, and a plan to produce the sensor in Europe.",
+      "It comes after our first public funding, secured in 2026. The assembly of the prototype is under way.",
+    ],
+    cta: { href: "/company#where-we-stand", label: "Where we stand" },
+  },
+
   /* ----- October 2026 ---------------------------------------------- */
   {
     slug: "member-of-quic",

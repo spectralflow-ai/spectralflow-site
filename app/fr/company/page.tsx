@@ -1,4 +1,4 @@
-// fr-source: app/(en)/company/page.tsx sha256:7c107ba93bc71f65
+// fr-source: app/(en)/company/page.tsx sha256:736afdffdd5f679a
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -198,6 +198,20 @@ const MILESTONES: Milestone[] = [
     title: "Premier prototype mobile conçu",
     body: "Le capteur, l'électronique qui le pilote et le lit, et la mécanique qui les porte sur un véhicule en mouvement.",
     link: newsLink("first-mobile-prototype-designed", "À propos du prototype"),
+  },
+  {
+    status: "done",
+    when: "Octobre 2026",
+    dateTime: "2026-10",
+    title: "Premier financement public acquis",
+  },
+  {
+    status: "done",
+    when: "Décembre 2026",
+    dateTime: "2026-12",
+    title: "Projet européen retenu",
+    body: "Des mesures sur le premier prototype, une feuille de route technique avec des utilisateurs et des fabricants, et un plan pour produire le capteur en Europe. Sa convention est en préparation.",
+    link: newsLink("european-project-selected", "À propos du projet"),
   },
   {
     status: "now",
@@ -423,9 +437,12 @@ export default function Company() {
       <Prose id="team">
         <Reveal>
           <Eyebrow>Équipe</Eyebrow>
-          <H2 className="max-w-3xl mb-12">
-            {fr("Un fondateur venu de l'entreprise, qui travaille avec des laboratoires de recherche.")}
-          </H2>
+          <H2 className="max-w-3xl mb-6">{fr("En 2027, nous construisons l'équipe.")}</H2>
+          <Lead className="max-w-2xl mb-12">
+            {fr(
+              `${BRAND} travaille avec des laboratoires de recherche européens sur le diamant, la photonique et la physique du spin. Cette année, ses premiers postes scientifiques et d'ingénierie sont ouverts.`
+            )}
+          </Lead>
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-8 md:gap-12 items-start">
@@ -553,12 +570,45 @@ export default function Company() {
       <Prose id="careers">
         <Reveal>
           <Eyebrow>{fr("Carrières")}</Eyebrow>
-          <H2 className="max-w-3xl mb-6">
-            {fr("Stages et postes d'ingénieur, à partir de 2027.")}
-          </H2>
-          <Lead className="max-w-2xl">
+          <H2 className="max-w-3xl mb-6">{fr("Deux postes sont ouverts.")}</H2>
+          <Lead className="max-w-2xl mb-10">
             {fr(
-              "Nous sommes une jeune société. En 2027, nous ouvrirons des stages en nanofabrication du diamant et en capteurs quantiques, ainsi que des postes d'ingénieur. Nous accueillons aussi les candidatures spontanées de chercheurs et de postdoctorants dont les travaux sont proches des nôtres : croissance et nanofabrication du diamant, physique du spin, photonique et navigation magnétique."
+              "En 2027, nous construisons l'équipe qui mènera notre capteur du premier prototype au produit. Les candidatures sont ouvertes jusqu'au 24 janvier 2027."
+            )}
+          </Lead>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl">
+            <li>
+              <Link href={frHref("/careers/research-scientist")} className="card p-6 md:p-7 h-full flex flex-col gap-3">
+                <span className="figure-label is-plain">{fr("CDI, à partir d'avril 2027")}</span>
+                <h3 className="font-semibold text-lg display" style={{ color: "var(--text-primary)" }}>
+                  Chercheuse ou chercheur, capteurs quantiques à diamant
+                </h3>
+                <span className="text-[15px] leading-7 flex-1" style={{ color: "var(--muted)" }}>
+                  {fr("Mener les mesures sur notre premier prototype, trouver ce qui le limite, et définir la prochaine génération.")}
+                </span>
+                <span className="textlink mt-2">
+                  {fr("Lire l'offre")} <span aria-hidden>→</span>
+                </span>
+              </Link>
+            </li>
+            <li>
+              <Link href={frHref("/careers/industrialisation")} className="card p-6 md:p-7 h-full flex flex-col gap-3">
+                <span className="figure-label is-plain">Mission de 40 jours, qui a vocation à mener à un poste salarié</span>
+                <h3 className="font-semibold text-lg display" style={{ color: "var(--text-primary)" }}>
+                  {fr("Ingénieure ou ingénieur d'industrialisation, capteurs quantiques")}
+                </h3>
+                <span className="text-[15px] leading-7 flex-1" style={{ color: "var(--muted)" }}>
+                  {fr("Imaginer comment dessiner ensemble le capteur et l'usine qui le fabriquera, en Europe.")}
+                </span>
+                <span className="textlink mt-2">
+                  {fr("Lire l'offre")} <span aria-hidden>→</span>
+                </span>
+              </Link>
+            </li>
+          </ul>
+          <Body className="mt-10 max-w-2xl">
+            {fr(
+              "Nous accueillons aussi les demandes de stage et les candidatures de chercheurs et de postdoctorants dont les travaux sont proches des nôtres : croissance et nanofabrication du diamant, physique du spin, photonique et navigation magnétique."
             )}{" "}
             <Link
               href={frHref("/contact")}
@@ -568,19 +618,6 @@ export default function Company() {
               {fr("Écrivez-nous")}
             </Link>
             .
-          </Lead>
-          <Body className="mt-8">
-            {fr("Postes ouverts :")}
-            <br />
-            <Link href={frHref("/careers/research-scientist")} className="textlink" style={{ color: "var(--text-primary)" }}>
-              Chercheuse ou chercheur, capteurs quantiques à diamant{" "}
-              <span style={{ color: "var(--accent)" }}>→</span>
-            </Link>
-            <br />
-            <Link href={frHref("/careers/industrialisation")} className="textlink" style={{ color: "var(--text-primary)" }}>
-              {fr("Industrialisation de capteurs quantiques, mission de 40 jours qui a vocation à devenir un poste salarié")}{" "}
-              <span style={{ color: "var(--accent)" }}>→</span>
-            </Link>
           </Body>
         </Reveal>
       </Prose>

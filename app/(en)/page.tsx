@@ -472,12 +472,6 @@ const MILESTONES: Milestone[] = [
   },
   {
     date: "July 2026",
-    title: "Mission demos open to all",
-    text: "A full mission in the browser, every figure model-derived.",
-    state: "done",
-  },
-  {
-    date: "July 2026",
     title: "Deeptech qualification",
     text: "Qualified as a deeptech company by Bpifrance.",
     state: "done",
@@ -486,6 +480,12 @@ const MILESTONES: Milestone[] = [
     date: "September 2026",
     title: "Two further patent applications",
     text: PATENT_DETAIL,
+    state: "done",
+  },
+  {
+    date: "December 2026",
+    title: "European project selected",
+    text: "Measurements, a technical roadmap and a plan to produce the sensor in Europe.",
     state: "done",
   },
   {
@@ -904,7 +904,8 @@ export default function Home() {
           ))}
         </div>
 
-        <div className="mt-20">
+        {events.length > 0 && (
+          <div className="mt-20">
           <Reveal>
             <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 mb-8">
               <div>
@@ -921,23 +922,15 @@ export default function Home() {
               </Link>
             </div>
           </Reveal>
-          {events.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {events.map((e, i) => (
                 <Reveal key={e.slug} delay={i * 80} className="h-full">
                   <EventCard event={e} today={today} />
                 </Reveal>
               ))}
             </div>
-          ) : (
-            <Body>
-              No public dates right now.{" "}
-              <Link href="/contact" className="textlink">
-                Write to us <span aria-hidden>→</span>
-              </Link>
-            </Body>
-          )}
-        </div>
+          </div>
+        )}
       </Prose>
 
       {/* ============ RECOGNITIONS, MEMBERSHIPS AND SELECTIONS ============ */}

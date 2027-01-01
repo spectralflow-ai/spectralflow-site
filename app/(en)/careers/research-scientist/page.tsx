@@ -36,7 +36,7 @@ const INTRO = "Experimental physics, magnetometry and low-noise measurement";
 const FACTS: [string, string][] = [
   [
     "Location",
-    "French Riviera, France, partly remote"
+    "French Riviera or, to begin with, a laboratory near you; partly remote"
   ],
   [
     "Contract",
@@ -174,7 +174,7 @@ const SECTIONS: JobSection[] = [
         "items": [
           "A central role: your measurements will guide the design of our sensors.",
           "A permanent contract under French law, which includes company health insurance and five weeks of paid leave per year.",
-          "Flexible work: near Nice or in partner laboratories for experiments, remote for analysis and writing.",
+          "Flexible work: near Nice, in partner laboratories or, to begin with, in a host laboratory near you for experiments; remote for analysis and writing.",
           "AI tools for programming, data analysis and literature review."
         ]
       },

@@ -158,6 +158,20 @@ const MILESTONES: Milestone[] = [
     link: newsLink("first-mobile-prototype-designed", "About the prototype"),
   },
   {
+    status: "done",
+    when: "October 2026",
+    dateTime: "2026-10",
+    title: "First public funding secured",
+  },
+  {
+    status: "done",
+    when: "December 2026",
+    dateTime: "2026-12",
+    title: "European project selected",
+    body: "Measurements on the first prototype, a technical roadmap with users and manufacturers, and a plan to produce the sensor in Europe. Its grant agreement is being prepared.",
+    link: newsLink("european-project-selected", "About the project"),
+  },
+  {
     status: "now",
     when: FACTS_AS_OF,
     /** The same month as FACTS_AS_OF: update both together. */
@@ -364,7 +378,11 @@ export default function Company() {
       <Prose id="team">
         <Reveal>
           <Eyebrow>Team</Eyebrow>
-          <H2 className="max-w-3xl mb-12">A founder from business, working with research laboratories.</H2>
+          <H2 className="max-w-3xl mb-6">In 2027, we build the team.</H2>
+          <Lead className="max-w-2xl mb-12">
+            {BRAND} works with European research laboratories on diamond, photonics and spin physics.
+            This year, its first scientific and engineering roles open.
+          </Lead>
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-8 md:gap-12 items-start">
@@ -489,32 +507,54 @@ export default function Company() {
       <Prose id="careers">
         <Reveal>
           <Eyebrow>Careers</Eyebrow>
-          <H2 className="max-w-3xl mb-6">Internships and engineering roles, from 2027.</H2>
-          <Lead className="max-w-2xl">
-            We are a young company. In 2027 we will open internships in diamond nanofabrication and
-            quantum sensing, and engineering roles. We also welcome spontaneous applications from
-            researchers and postdocs whose work is closely aligned with ours: diamond growth and
-            nanofabrication, spin physics, photonics and magnetic navigation.{" "}
+          <H2 className="max-w-3xl mb-6">Two roles are open.</H2>
+          <Lead className="max-w-2xl mb-10">
+            In 2027 we build the team that will take our sensor from a first prototype to a product.
+            Applications are open until 24 January 2027.
+          </Lead>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl">
+            <li>
+              <Link href={"/careers/research-scientist"} className="card p-6 md:p-7 h-full flex flex-col gap-3">
+                <span className="figure-label is-plain">Permanent position, from April 2027</span>
+                <h3 className="font-semibold text-lg display" style={{ color: "var(--text-primary)" }}>
+                  Research Scientist, Diamond Quantum Sensors
+                </h3>
+                <span className="text-[15px] leading-7 flex-1" style={{ color: "var(--muted)" }}>
+                  Lead the measurements on our first prototype, find out what limits it, and define the next
+                  generation.
+                </span>
+                <span className="textlink mt-2">
+                  Read the offer <span aria-hidden>→</span>
+                </span>
+              </Link>
+            </li>
+            <li>
+              <Link href={"/careers/industrialisation"} className="card p-6 md:p-7 h-full flex flex-col gap-3">
+                <span className="figure-label is-plain">40-day assignment, intended to lead to a salaried position</span>
+                <h3 className="font-semibold text-lg display" style={{ color: "var(--text-primary)" }}>
+                  Industrialisation Engineer, Quantum Sensors
+                </h3>
+                <span className="text-[15px] leading-7 flex-1" style={{ color: "var(--muted)" }}>
+                  Work out how to design the sensor and its factory together, in Europe.
+                </span>
+                <span className="textlink mt-2">
+                  Read the offer <span aria-hidden>→</span>
+                </span>
+              </Link>
+            </li>
+          </ul>
+          <Body className="mt-10 max-w-2xl">
+            We also welcome applications for internships, and from researchers and postdocs whose work is
+            close to ours: diamond growth and nanofabrication, spin physics, photonics and magnetic
+            navigation.{" "}
             <Link
-              href="/contact"
+              href={"/contact"}
               className="underline underline-offset-4 decoration-[var(--border-strong)] hover:decoration-current"
               style={{ color: "var(--accent)" }}
             >
               Write to us
             </Link>
             .
-          </Lead>
-          <Body className="mt-8">
-            Open positions:
-            <br />
-            <Link href="/careers/research-scientist" className="textlink" style={{ color: "var(--text-primary)" }}>
-              Research scientist, diamond quantum sensors <span style={{ color: "var(--accent)" }}>→</span>
-            </Link>
-            <br />
-            <Link href="/careers/industrialisation" className="textlink" style={{ color: "var(--text-primary)" }}>
-              Industrialisation of quantum sensors, a 40-day assignment intended to lead to a salaried position{" "}
-              <span style={{ color: "var(--accent)" }}>→</span>
-            </Link>
           </Body>
         </Reveal>
       </Prose>

@@ -125,7 +125,7 @@ export const NAV: NavSection[] = [
         href: "/company#support",
         blurb: "Recognitions, memberships and selections.",
       },
-      { label: "Careers", href: "/company#careers", blurb: "Internships and roles from 2027." },
+      { label: "Careers", href: "/company#careers", blurb: "Two roles open until 24 January 2027." },
       { label: "Contact", href: "/contact", blurb: "Programmes, laboratories, press." },
       { label: "En français", href: "/fr", blurb: "Le site en français." },
     ],
