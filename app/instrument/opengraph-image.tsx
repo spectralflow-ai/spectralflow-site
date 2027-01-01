@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
+import { geist } from "../lib/share-fonts";
 
-export const alt = "The Instrument · fly a simulated diamond quantum sensor through live mission demos";
+export const alt = "The Instrument · fly a simulated diamond quantum sensor through mission demos";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -19,7 +20,7 @@ const pill = (text: string) => (
   </div>
 );
 
-export default function Og() {
+export default async function Og() {
   return new ImageResponse(
     (
       <div
@@ -32,7 +33,7 @@ export default function Og() {
           padding: "72px",
           backgroundColor: "#0B0F1A",
           color: "#F4F5F2",
-          fontFamily: "sans-serif",
+          fontFamily: "Geist",
         }}
       >
         {/* Brand row */}
@@ -73,7 +74,7 @@ export default function Og() {
             style={{
               display: "flex",
               fontSize: 78,
-              fontWeight: 700,
+              fontWeight: 600,
               letterSpacing: "-2px",
               lineHeight: 1.05,
             }}
@@ -89,7 +90,7 @@ export default function Og() {
             }}
           >
             Fly a simulated diamond quantum sensor through a full mission,
-            attack it, and watch it hold. Live mission demos, in your browser.
+            attack it, and see how it responds. Mission demos, in your browser.
           </div>
         </div>
 
@@ -101,6 +102,6 @@ export default function Og() {
         </div>
       </div>
     ),
-    { ...size }
+    { ...size, fonts: await geist() }
   );
 }

@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
 import { getVertical } from "../../lib/verticals";
 import { BRAND, DESCRIPTOR } from "../../lib/facts";
+import { geist } from "../../lib/share-fonts";
 
 export const alt = `${BRAND} · Applications of ${DESCRIPTOR.toLowerCase()}`;
 export const size = { width: 1200, height: 630 };
@@ -31,7 +32,8 @@ export default async function Og({
   const v = getVertical(vertical);
   if (!v) notFound();
 
-  const headline = v.title.replace(/\.$/, "");
+  // One span per word, so that the blue full stop wraps with the last word.
+  const words = v.title.replace(/\.$/, "").split(" ");
 
   return new ImageResponse(
     (
@@ -45,7 +47,7 @@ export default async function Og({
           padding: "72px",
           backgroundColor: "#FAFAF8",
           color: "#0B0F1A",
-          fontFamily: "sans-serif",
+          fontFamily: "Geist",
         }}
       >
         {/* Brand row: the mark (ink diamond, blue point), the name and the descriptor */}
@@ -76,16 +78,21 @@ export default async function Og({
           <div
             style={{
               display: "flex",
+              flexWrap: "wrap",
               fontSize: 68,
-              fontWeight: 700,
+              fontWeight: 600,
               lineHeight: 1.06,
               letterSpacing: -2,
               maxWidth: 1000,
               color: "#0B0F1A",
             }}
           >
-            {headline}
-            <span style={{ color: "#0B5FFF" }}>.</span>
+            {words.map((w, i) => (
+              <span key={i} style={{ display: "flex", marginRight: i < words.length - 1 ? 17 : 0 }}>
+                {w}
+                {i === words.length - 1 && <span style={{ color: "#0B5FFF" }}>.</span>}
+              </span>
+            ))}
           </div>
           <div
             style={{
@@ -108,6 +115,6 @@ export default async function Og({
         </div>
       </div>
     ),
-    { ...size }
+    { ...size, fonts: await geist() }
   );
 }
