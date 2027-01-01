@@ -1,4 +1,4 @@
-// fr-source: app/(en)/company/page.tsx sha256:3c41df6f3710b3a4
+// fr-source: app/(en)/company/page.tsx sha256:cf38a8f02c4f4f58
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -455,7 +455,7 @@ export default function Company() {
               </Body>
               <Body className="mb-4">
                 {fr(
-                  "En novembre 2025, il lit ses premiers articles sur les capteurs quantiques à diamant. Il ne se demande pas ce que ces capteurs savent faire, mais où ils valent le plus. La réponse est la navigation."
+                  "Au départ, une question simple : que peut-on faire avec le quantique sans avoir à tout refroidir près du zéro absolu ? En novembre 2025, il lit ses premiers articles sur les capteurs quantiques à diamant, qui fonctionnent à température ambiante. Les progrès publiés ne s'attaquent pas tous aux mêmes sources de perturbation. Son pari : les combiner, en concevant ensemble le matériau, le capteur et le logiciel. Comme premier usage, nous avons choisi la navigation."
                 )}
               </Body>
               <Body>

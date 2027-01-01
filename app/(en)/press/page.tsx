@@ -74,7 +74,7 @@ const BOILERPLATE_LONG = [
 
 const FOUNDER_ONE_LINE = `${FOUNDER.name} is the founder and president of ${BRAND}, which designs diamond quantum sensors for navigation without GPS.`;
 
-const FOUNDER_BIO = `${FOUNDER.name} is the founder and president of ${BRAND}. He spent twenty-five years in finance and operations: deputy to the chief financial officer of an 11,000-person group, then interim chief financial officer of smaller companies. In November 2025 he read his first papers on diamond quantum sensing. He did not ask what the sensor could do, but where it would be worth the most. The answer was navigation. He founded ${BRAND} in ${ADDRESS.locality}, and the company was registered on ${REGISTERED_LABEL}.`;
+const FOUNDER_BIO = `${FOUNDER.name} is the founder and president of ${BRAND}. He spent twenty-five years in finance and operations: deputy to the chief financial officer of an 11,000-person group, then interim chief financial officer of smaller companies. He started from a question: what can quantum physics do without cooling everything close to absolute zero? In November 2025 he read his first papers on diamond quantum sensing, which works at room temperature. Navigation is the first use his company chose. He founded ${BRAND} in ${ADDRESS.locality}, and the company was registered on ${REGISTERED_LABEL}.`;
 
 /* ----- Facts --------------------------------------------------------- */
 

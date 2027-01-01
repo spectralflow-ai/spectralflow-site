@@ -1,4 +1,4 @@
-// fr-source: app/(en)/press/page.tsx sha256:0026aeb86e88f50e
+// fr-source: app/(en)/press/page.tsx sha256:a5866ffa0cefc4f1
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -107,7 +107,7 @@ const FOUNDER_ONE_LINE = fr(
 );
 
 const FOUNDER_BIO = fr(
-  `${FOUNDER.name} est fondateur et président de ${BRAND}. Il a passé vingt-cinq ans dans la finance et les opérations : adjoint au directeur financier d'un groupe de 11 000 personnes, puis directeur financier de transition de sociétés plus petites. En novembre 2025, il lit ses premiers articles sur les capteurs quantiques à diamant. Il ne se demande pas ce que ces capteurs savent faire, mais où ils valent le plus. La réponse est la navigation. Il fonde ${BRAND} à ${ADDRESS.locality}, et la société est immatriculée le ${REGISTERED_LABEL}.`
+  `${FOUNDER.name} est fondateur et président de ${BRAND}. Il a passé vingt-cinq ans dans la finance et les opérations : adjoint au directeur financier d'un groupe de 11 000 personnes, puis directeur financier de transition de sociétés plus petites. Il part d'une question : que peut-on faire avec le quantique sans avoir à tout refroidir près du zéro absolu ? En novembre 2025, il lit ses premiers articles sur les capteurs quantiques à diamant, qui fonctionnent à température ambiante. La navigation est le premier usage choisi. Il fonde ${BRAND} à ${ADDRESS.locality}, et la société est immatriculée le ${REGISTERED_LABEL}.`
 );
 
 /* ----- Facts --------------------------------------------------------- */

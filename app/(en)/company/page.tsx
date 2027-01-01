@@ -413,9 +413,11 @@ export default function Company() {
                 disciplines.
               </Body>
               <Body className="mb-4">
-                In November 2025 he read his first papers on diamond quantum sensing. He did not ask
-                what the sensor could do, but where it would be worth the most. The answer was
-                navigation.
+                It began with a simple question: what can quantum physics do without cooling
+                everything close to absolute zero? In November 2025 he read his first papers on
+                quantum sensors in diamond, which work at room temperature. Published advances do
+                not all deal with the same sources of noise. His bet: combine them, by designing the
+                material, the sensor and the software together. As a first use, we chose navigation.
               </Body>
               <Body>
                 His operating rule: every instrument must also make commercial sense.

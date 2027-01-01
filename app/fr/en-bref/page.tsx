@@ -703,7 +703,7 @@ export default function EnBref() {
               </Body>
               <Body className="mb-4">
                 {fr(
-                  `En novembre 2025, il lit ses premiers articles sur les capteurs quantiques à diamant. Il ne se demande pas ce que ces capteurs savent faire, mais où ils valent le plus. La réponse est la navigation. ${LEGAL_NAME} est immatriculée le ${REGISTERED_FR}.`
+                  `Il part d'une question : que peut-on faire avec le quantique sans avoir à tout refroidir près du zéro absolu ? En novembre 2025, il lit ses premiers articles sur les capteurs quantiques à diamant, qui fonctionnent à température ambiante. La navigation est le premier usage choisi. ${LEGAL_NAME} est immatriculée le ${REGISTERED_FR}.`
                 )}
               </Body>
               <Body>
