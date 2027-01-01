@@ -1,4 +1,4 @@
-// fr-source: app/(en)/events/page.tsx sha256:0ead4e25d66d49ac
+// fr-source: app/(en)/events/page.tsx sha256:c3e92c15739198ea
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -15,7 +15,7 @@ import { POSTS } from "../../lib/fr/news";
 
 const PAGE_PATH = "/fr/events";
 const DESCRIPTION =
-  "Où rencontrer Spectral Flow, et comment prendre rendez-vous pour piloter avec nous une mission de démonstration.";
+  "Où rencontrer Spectral Flow : les événements où nous intervenons ou participons, et comment prendre rendez-vous.";
 
 export const metadata: Metadata = {
   title: "Événements",
@@ -100,8 +100,8 @@ const PAGE_JSONLD = {
 
 const MEET_POINTS = [
   {
-    t: "Piloter une mission avec nous",
-    d: "Nous apportons la mission de démonstration sur un ordinateur portable : une chaîne de navigation complète sans satellites, jouée en simulation, chaque chiffre issu du modèle. Choisissez une situation et voyez chaque position avec sa borne d’erreur.",
+    t: "Piloter une mission avant de nous voir",
+    d: "Les missions de démonstration tournent dans votre navigateur : une chaîne de navigation complète sans satellites, jouée en simulation, chaque chiffre issu du modèle. Choisissez une situation et voyez chaque position avec sa borne d’erreur.",
   },
   {
     t: "Parler d’un programme",
@@ -109,7 +109,7 @@ const MEET_POINTS = [
   },
   {
     t: "Invitez-nous",
-    d: "Si vous organisez un événement sur la navigation, les capteurs quantiques ou l’espace, nous présenterons volontiers notre travail ou apporterons la démonstration.",
+    d: "Si vous organisez un événement sur la navigation, les capteurs quantiques ou l’espace, nous présenterons volontiers notre travail.",
   },
 ];
 
@@ -129,7 +129,7 @@ export default function EventsPage() {
       <PageHeader
         eyebrow="Événements"
         title="Où nous rencontrer."
-        intro="Nous emmenons notre mission de démonstration aux rencontres de l’industrie et de la recherche. Pour piloter une mission ensemble, ou pour parler d’un programme, écrivez-nous."
+        intro="Nous intervenons et participons à des rencontres de l’industrie et de la recherche. Pour nous y retrouver, ou pour parler d’un programme, écrivez-nous."
       />
 
       {/* Upcoming */}
@@ -165,7 +165,7 @@ export default function EventsPage() {
             <H2 className="mb-6">Prenons rendez-vous.</H2>
             <Lead className="mb-8">
               Présentez-nous votre organisation et ce sur quoi vous travaillez. Nous vous proposerons
-              un créneau et apporterons la démonstration.
+              un créneau.
             </Lead>
             <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-4 sm:gap-x-6">
               <Link href="/fr/contact" className="btn-primary self-start whitespace-nowrap">

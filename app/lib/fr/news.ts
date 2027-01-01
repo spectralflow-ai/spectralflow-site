@@ -1,4 +1,4 @@
-// fr-source: app/lib/news.ts sha256:72872d29894be75e
+// fr-source: app/lib/news.ts sha256:d350bbe5835d6cd5
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 
 /**
@@ -108,7 +108,7 @@ const TEXT: Record<string, PostText> = {
     body: [
       "Spectral Flow a été sélectionnée pour présenter son projet au Tech Tour Quantum & Defence 2026, qui se tient à Berlin les 8 et 9 octobre.",
       "Le Tech Tour met en relation des jeunes entreprises sélectionnées avec des investisseurs et des groupes industriels. Nous y présenterons une navigation fiable sans GPS : un instrument conçu pour lire le champ magnétique de la Terre et donner chaque position avec sa borne d’erreur.",
-      "Nous cherchons des partenaires de programme : intégrateurs de navigation, laboratoires de recherche et investisseurs qui apportent un programme. Si vous êtes à Berlin, demandez-nous la mission de démonstration en direct.",
+      "Nous cherchons des partenaires de programme : intégrateurs de navigation, laboratoires de recherche et investisseurs qui apportent un programme. Si vous êtes à Berlin, venez nous parler.",
     ],
     ctaLabel: "Nous écrire",
   },
@@ -159,8 +159,7 @@ const TEXT: Record<string, PostText> = {
       "Nous avons participé à l’atelier Quantum Technologies for Space Exploration de l’ESA, à l’ESTEC à Noordwijk, avec la communauté européenne des capteurs quantiques.",
     body: [
       "Nous avons participé à l’atelier Quantum Technologies for Space Exploration de l’ESA, à l’ESTEC à Noordwijk, aux côtés de la communauté européenne des capteurs quantiques.",
-      "Entre les sessions, notre mission de démonstration tournait en direct sur des ordinateurs portables dans la salle : une mission complète sans navigation par satellite, recalculée dans le navigateur, chaque chiffre portant la mention « issu du modèle ».",
-      "Notre message, lors des échanges sur la feuille de route, était simple : pour l’autonomie de l’exploration, l’intégrité compte autant que la sensibilité. Un instrument doit savoir quand se méfier de lui-même.",
+      "Après l’atelier, nous avons envoyé une contribution écrite à la feuille de route préliminaire. Son message était simple : pour l’autonomie de l’exploration, l’intégrité compte autant que la sensibilité. Un instrument doit savoir quand se méfier de lui-même.",
       "Un capteur compact, conçu pour rejeter à bord le champ magnétique propre de l’engin spatial, pourrait réduire la longueur du mât et l’effort de propreté magnétique que les missions paient encore aujourd’hui.",
     ],
     ctaLabel: "Piloter le profil spatial",

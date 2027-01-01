@@ -13,7 +13,7 @@ import { POSTS } from "../../lib/news";
 
 const PAGE_PATH = "/events";
 const DESCRIPTION =
-  "Where to meet Spectral Flow in person: the events we pitch at and attend, and how to book a time to fly our mission demo with us.";
+  "Where to meet Spectral Flow in person: the events where we pitch, speak or listen, and how to arrange a meeting.";
 
 export const metadata: Metadata = {
   title: "Events",
@@ -96,8 +96,8 @@ const PAGE_JSONLD = {
 
 const MEET_POINTS = [
   {
-    t: "Fly a mission with us",
-    d: "We bring the mission demo on a laptop: a full navigation chain without satellites, flown in simulation, every figure model-derived. Choose a situation and see each position with its error bound.",
+    t: "Fly a mission before we meet",
+    d: "The mission demos run in your browser: a full navigation chain without satellites, flown in simulation, every figure model-derived. Choose a situation and see each position with its error bound.",
   },
   {
     t: "Talk about a programme",
@@ -105,7 +105,7 @@ const MEET_POINTS = [
   },
   {
     t: "Invite us",
-    d: "If you organise an event on navigation, quantum sensing or space, we are glad to present our work or to bring the demo.",
+    d: "If you organise an event on navigation, quantum sensing or space, we are glad to present our work.",
   },
 ];
 
@@ -125,7 +125,7 @@ export default function EventsPage() {
       <PageHeader
         eyebrow="Events"
         title="Where to meet us."
-        intro="We take our mission demo to industry and research events. To fly a mission together, or to talk about a programme, write to us."
+        intro="We pitch, speak and listen at industry and research events. To meet us there, or to talk about a programme, write to us."
       />
 
       {/* Upcoming */}
@@ -160,8 +160,7 @@ export default function EventsPage() {
             <Eyebrow>Meet us</Eyebrow>
             <H2 className="mb-6">Arrange a meeting.</H2>
             <Lead className="mb-8">
-              Tell us about your organisation and what you work on. We will propose a time and bring
-              the demo.
+              Tell us about your organisation and what you work on. We will propose a time.
             </Lead>
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
               <Link href="/contact" className="btn-primary self-start">

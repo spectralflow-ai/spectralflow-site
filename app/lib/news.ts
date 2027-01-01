@@ -124,7 +124,7 @@ const ENTRIES: Post[] = [
     body: [
       "Spectral Flow has been selected to pitch at Tech Tour Quantum & Defence 2026, held in Berlin on 8 and 9 October.",
       "Tech Tour brings selected start-ups together with investors and industrial groups. We will present navigation you can trust without GPS: an instrument designed to read the Earth's magnetic field and return each position with its error bound.",
-      "We are looking for programme partners: navigation integrators, research laboratories and investors who bring a programme. If you are in Berlin, ask us for the live mission demo.",
+      "We are looking for programme partners: navigation integrators, research laboratories and investors who bring a programme. If you are in Berlin, come and talk to us.",
     ],
     cta: { href: "/contact", label: "Write to us" },
   },
@@ -199,10 +199,10 @@ const ENTRIES: Post[] = [
       "We joined ESA's Quantum Technologies for Space Exploration workshop at ESTEC in Noordwijk, with the European quantum sensing community.",
     body: [
       "We joined ESA's Quantum Technologies for Space Exploration workshop at ESTEC in Noordwijk, alongside the European quantum sensing community.",
-      "Between sessions, our mission demo ran live on laptops around the room: a full mission without satellite navigation, recomputed in the browser, every figure labelled model-derived.",
-      "Our message to the roadmap discussion was simple: for exploration autonomy, integrity matters as much as sensitivity. An instrument must know when to distrust itself.",
+      "After the workshop, we sent a written contribution to the preliminary roadmap. Its message was simple: for exploration autonomy, integrity matters as much as sensitivity. An instrument must know when to distrust itself.",
       "A compact sensor designed to reject the spacecraft's own magnetic field on board could reduce the boom length and the magnetic-cleanliness effort that missions still pay for today.",
     ],
+    updated: JANUARY_2027_RELEASE,
     cta: { href: "/instrument?profile=space", label: "Fly the space profile" },
   },
   {
