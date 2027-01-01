@@ -1,4 +1,4 @@
-// fr-source: app/lib/verticals.ts sha256:b6f6ad3f2446c08d
+// fr-source: app/lib/verticals.ts sha256:e248312dffcdfced
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 
 /**
@@ -8,8 +8,7 @@
  * anglais empêche la compilation tant qu'il n'est pas traduit. Une
  * application sans traduction ici n'est pas affichée en français.
  *
- * Seule la navigation a une page française ; verticalHref renvoie vers la
- * page anglaise pour les autres applications.
+ * verticalHref renvoie vers la page française de chaque application.
  */
 
 import { frHref } from "../i18n";
@@ -31,7 +30,7 @@ const NAVIGATION_TEXT: Omit<Vertical, Fixed> = {
   title: "Une navigation fiable sans GPS.",
   tagline: "Une référence magnétique lue dans le champ propre de la Terre, avec une borne d’erreur à chaque recalage.",
   intro:
-    "Là où le positionnement par satellite fait défaut, personne ne sait dire de combien la position est fausse. Notre instrument lit le champ magnétique de la Terre, le compare à une carte pour corriger la centrale inertielle, et rend chaque recalage avec sa borne d’erreur. La navigation est la première application que nous développons.",
+    "Là où le positionnement par satellite fait défaut, personne ne sait dire de combien la position est fausse. Notre instrument lit le champ magnétique de la Terre, le compare à une carte pour corriger la centrale inertielle, et donne chaque recalage avec sa borne d’erreur. La navigation est la première application que nous développons.",
   horizon: {
     label: "Première application",
     note: STAGE_LINE,
@@ -46,7 +45,7 @@ const APPLICATION_TEXT: Record<string, Omit<ApplicationPage, Fixed>> = {
     title: "Des capteurs à diamant pour les molécules et les cellules vivantes.",
     tagline: "La RMN de molécules à l’échelle d’une puce, et le bruit magnétique des radicaux libres dans les cellules vivantes.",
     intro:
-      "Les centres NV que nous développons pour la navigation peuvent aussi lire le vivant, de deux façons : la résonance magnétique nucléaire de molécules posées à la surface d’un diamant, et la relaxométrie, qui suit l’activité des radicaux libres à l’intérieur de cellules vivantes.",
+      "Les centres NV, ces défauts du diamant que nous utilisons pour la navigation, peuvent aussi lire le vivant, de deux façons : la résonance magnétique nucléaire de molécules posées à la surface d’un diamant, et la relaxométrie, qui suit l’activité des radicaux libres à l’intérieur de cellules vivantes.",
     horizon: {
       label: "Axe de recherche",
       note: "Aucun produit aujourd’hui. Les travaux commenceraient ici avec des partenaires de recherche, après la navigation.",
@@ -55,12 +54,12 @@ const APPLICATION_TEXT: Record<string, Omit<ApplicationPage, Fixed>> = {
     metaDescription:
       "Les centres NV du diamant pour les sciences du vivant : RMN sur puce de molécules en surface, et relaxométrie dans les cellules vivantes. Un axe de recherche de Spectral Flow.",
     glyphCaption:
-      "Un même capteur NV, deux lectures : une molécule à la surface du diamant, et le bruit des radicaux dans une cellule.",
+      "Deux lectures avec des centres NV : une molécule à la surface du diamant, et le bruit des radicaux dans une cellule.",
     teach: {
       eyebrow: "Le domaine",
       h: "Des molécules en surface, et le bruit magnétique d’une cellule vivante.",
       lead:
-        "Deux mesures différentes partagent un même capteur à diamant. L’une lit la chimie d’une surface. L’autre suit l’activité des radicaux libres dans une cellule.",
+        "Deux mesures différentes reposent sur le même défaut du diamant. L’une lit la chimie à la surface d’une plaque de diamant. L’autre suit l’activité des radicaux libres dans une cellule, avec un nanodiamant.",
       body:
         "La RMN sur puce ramène la résonance magnétique nucléaire à la taille d’un capteur sur une puce. Des centres NV proches de la surface du diamant captent les spins nucléaires des molécules qui y sont posées, dans des échantillons trop petits pour une bobine classique. La relaxométrie fonctionne autrement. Un nanodiamant fluorescent placé dans une cellule vivante perd plus vite sa polarisation de spin quand des radicaux libres voisins ajoutent du bruit magnétique. Suivre ce changement dans le temps donne une image de l’activité radicalaire sans consommer de sonde chimique.",
     },

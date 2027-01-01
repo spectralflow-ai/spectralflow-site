@@ -68,6 +68,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Anchors and keyboard focus clear the sticky header. */
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -118,7 +120,7 @@ body::after {
 
 /* Figure captions and data labels : same voice, smaller. */
 .figure-label {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -128,9 +130,17 @@ body::after {
 .display {
   letter-spacing: -0.035em;
   line-height: 1.03;
+  overflow-wrap: break-word;
   text-wrap: balance;
   font-weight: 600;
 }
+
+/* Small display titles run on two lines in cards: they need more leading. */
+.display.text-lg, .display.text-xl { line-height: 1.25; }
+.display.text-2xl { line-height: 1.15; }
+/* No lone last word, in titles or in paragraphs. */
+main h3, main h4 { text-wrap: balance; }
+main p, main li, main figcaption { text-wrap: pretty; }
 
 /* ----- Components ------------------------------------------- */
 .card {
@@ -157,6 +167,8 @@ body::after {
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) + 8px);
 }
+/* On the grey ground the muted tone is under 4.5:1: labels take the next one. */
+.plate .figure-label { color: var(--text-secondary); }
 
 .btn-primary {
   display: inline-flex;
@@ -243,7 +255,7 @@ body::after {
 }
 
 .pill {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--text-secondary);
@@ -266,6 +278,13 @@ body::after {
 @keyframes rise {
   from { opacity: 0; transform: translateY(18px); }
   to   { opacity: 1; transform: none; }
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+.page-in {
+  animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .hero-rise {
   animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -294,9 +313,10 @@ body::after {
 /* Everything settles : no motion, no shadows, no grain. Cinema
    flattens to paper by resetting the tokens it redefines. */
 @media print {
+  /* The rotations inside a drawing are part of it. */
+  *:not(svg *) { transform: none !important; }
   * {
     opacity: 1 !important;
-    transform: none !important;
     filter: none !important;
     animation: none !important;
     transition: none !important;
@@ -459,11 +479,9 @@ body::after {
   text-decoration-color: currentColor;
 }
 
-/* Anchored sections clear the sticky header. */
-section[id],
-div[id] {
-  scroll-margin-top: 5rem;
-}
+
+/* Keyboard focus inside a block not revealed yet shows the block. */
+[data-reveal]:focus-within { opacity: 1 !important; transform: none !important; }
 
 /* Revealed blocks print and render without JS. */
 @media print {
@@ -472,3 +490,32 @@ div[id] {
 
 /* Third-party logos are shown in their official colours. */
 .logo-mono { filter: none; }
+
+/* ----- The film, in its dialog ------------------------------ */
+.film {
+  margin: auto;
+  width: min(74rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 4px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.film::backdrop {
+  background: rgba(8, 11, 19, 0.72);
+}
+.film-inner {
+  padding: clamp(1rem, 2.4vw, 1.75rem);
+}
+.film-video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 15rem);
+  margin-inline: auto;
+  border-radius: 10px;
+  background: #0B0F1A;
+}

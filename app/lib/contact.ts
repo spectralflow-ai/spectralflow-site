@@ -7,9 +7,7 @@
  * the enquiry was lost. The form falls back to mailto when the server
  * side is unavailable, so no path is a dead end.
  *
- * Intent values are part of shared links: existing values never change.
- * "twin" is the stable value behind the expert simulation session; new
- * links use the "simulation" alias, which resolves to it.
+ * Intent values are part of shared links: an old value keeps an alias.
  */
 export const CONTACT_EMAIL = "info@spectralflow.ai";
 
@@ -18,7 +16,7 @@ export type Intent =
   | "programme"
   | "lab"
   | "datasheet"
-  | "twin"
+  | "simulation"
   | "press"
   | "careers";
 
@@ -44,7 +42,7 @@ export const INTENTS: { value: Intent; label: string; subject: string }[] = [
     subject: "Model-derived datasheet request",
   },
   {
-    value: "twin",
+    value: "simulation",
     label: "Expert simulation session",
     subject: "Expert simulation session request",
   },
@@ -66,7 +64,7 @@ export const isIntent = (v: string | null | undefined): v is Intent =>
 /** Reads an intent from a URL value, accepting the public aliases. */
 export function toIntent(v: string | null | undefined): Intent | null {
   if (isIntent(v)) return v;
-  if (v === "simulation") return "twin";
+  if (v === "twin") return "simulation";
   return null;
 }
 

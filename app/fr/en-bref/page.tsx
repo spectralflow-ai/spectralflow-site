@@ -20,7 +20,9 @@ import {
   REGISTERED,
   SITE_URL,
   getSource,
-  type ContextSource, SHARE_IMAGE } from "../../lib/facts";
+  type ContextSource,
+} from "../../lib/facts";
+import { SHARE_IMAGE } from "../../lib/fr/facts";
 import {
   SUPPORTER_KINDS,
   supportersByKind,
@@ -246,24 +248,24 @@ const STEPS = [
   {
     n: "02",
     t: "Rejeter",
-    d: "Le véhicule porte son propre champ magnétique : moteurs, courants, acier. L'instrument le rejette à bord.",
+    d: "Le véhicule porte son propre champ magnétique : moteurs, courants, acier. L'instrument est conçu pour le rejeter à bord.",
   },
   {
     n: "03",
     t: "Recaler",
-    d: "La mesure ainsi nettoyée est comparée à une carte des anomalies magnétiques. Ce recalage corrige la dérive de la centrale inertielle.",
+    d: "Les mesures nettoyées, prises le long de la trajectoire, sont comparées à une carte des anomalies magnétiques. Ce recalage corrige la dérive de la centrale inertielle.",
   },
   {
     n: "04",
     t: "Borner",
-    d: "Chaque position vient avec sa borne d'erreur. Entre deux recalages, la centrale porte la position et la borne s'élargit.",
+    d: "Chaque position s'accompagne de sa borne d'erreur. Entre deux recalages, la centrale porte la position et la borne s'élargit.",
   },
 ];
 
 const POINTS = [
   {
     t: "Il complète la centrale inertielle",
-    d: "Il ne la remplace pas. La centrale donne une estimation continue ; chaque recalage magnétique ramène sa dérive.",
+    d: "Il ne la remplace pas. La centrale donne une estimation continue ; chaque recalage magnétique corrige sa dérive.",
   },
   {
     t: "Passif",
@@ -271,7 +273,7 @@ const POINTS = [
   },
   {
     t: "Une borne déclarée",
-    d: "La borne est déclarée par l'instrument lui-même. La certification viendra avec un programme, sur la plateforme qui le porte.",
+    d: "La borne est déclarée par l'instrument lui-même. La certifier est l'affaire d'un programme, avec ses utilisateurs et l'autorité dont il relève.",
   },
 ];
 
@@ -286,7 +288,7 @@ const OFFERS = [
   },
   {
     t: "Des sessions de simulation expertes",
-    d: "Votre mission jouée de bout en bout dans notre simulation. Celle-ci est encore en cours de calibration : elle sert à comparer des options, pas à promettre un chiffre.",
+    d: "Votre mission jouée de bout en bout dans notre simulation. Celle-ci reste à calibrer sur le matériel : elle sert à comparer des options, pas à promettre un chiffre.",
   },
 ];
 
@@ -310,7 +312,7 @@ const PRINCIPLE = [
 
 const WHY_DIAMOND = [
   "Température ambiante, sans refroidissement ni consommable.",
-  "Un cristal solide, qui tient sur le véhicule.",
+  "Un cristal solide.",
   "Quatre axes cristallins : le vecteur vient du réseau.",
 ];
 
@@ -371,7 +373,26 @@ const MILESTONES: Milestone[] = [
     when: "Septembre 2026",
     dateTime: "2026-09",
     title: "Deux nouvelles demandes de brevet, déposées en France",
-    body: `${PATENTS_SENTENCE} Leur contenu n'est pas public.`,
+    body: PATENTS_SENTENCE,
+  },
+  {
+    status: "done",
+    when: "Octobre 2026",
+    dateTime: "2026-10",
+    title: "Premier prototype mobile conçu",
+  },
+  {
+    status: "done",
+    when: "Octobre 2026",
+    dateTime: "2026-10",
+    title: "Premier financement public acquis",
+  },
+  {
+    status: "done",
+    when: "Décembre 2026",
+    dateTime: "2026-12",
+    title: "Projet européen retenu",
+    body: "Des mesures sur le premier prototype, une feuille de route technique avec des utilisateurs et des fabricants, et un plan pour produire le capteur en Europe. Sa convention est en préparation.",
   },
   {
     status: "now",
@@ -548,7 +569,7 @@ export default function EnBref() {
                 </Lead>
                 <Body className="max-w-xl mt-4">
                   {fr(
-                    `${BRAND} est une société française, installée à ${ADDRESS.locality}. Cette page résume qui nous sommes, le problème que nous traitons et où nous en sommes. Le reste du site est en anglais.`
+                    `${BRAND} est une société française, installée à ${ADDRESS.locality}. Cette page résume qui nous sommes, le problème que nous traitons et où nous en sommes.`
                   )}
                 </Body>
               </div>
@@ -561,7 +582,7 @@ export default function EnBref() {
                 </a>
                 <Link href="/instrument" hrefLang="en" className="btn-ghost">
                   Essayer une mission
-                  <span className="sr-only">{fr(" (en anglais)")}</span>
+                  <span className="sr-only">{fr(" (en anglais)")}</span> <span aria-hidden>→</span>
                 </Link>
               </div>
             </div>
@@ -752,7 +773,7 @@ export default function EnBref() {
         <Reveal>
           <div className="hairline mt-14 pt-10 max-w-3xl">
             <h3 className="font-semibold text-lg mb-2.5" style={{ color: "var(--text-primary)" }}>
-              {fr("Les interférences du jour")}
+              {fr("Les interférences, jour après jour")}
             </h3>
             <Body>
               {fr(
@@ -812,7 +833,7 @@ export default function EnBref() {
               className="display text-2xl md:text-3xl font-semibold tracking-tight max-w-3xl mb-8"
               style={{ color: "var(--text-primary)" }}
             >
-              {fr("D'abord un marché de programmes, ensuite des unités.")}
+              {fr("Des programmes d'abord, des appareils ensuite.")}
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-6">
               {OFFERS.map((o) => (
@@ -851,7 +872,9 @@ export default function EnBref() {
               <h3 className="font-semibold text-lg mt-3 mb-2" style={{ color: "var(--text-primary)" }}>
                 {fr(p.t)}
               </h3>
-              <Body>{fr(p.d)}</Body>
+              <p className="text-[15px] leading-7" style={{ color: "var(--text-secondary)" }}>
+                {fr(p.d)}
+              </p>
             </Reveal>
           ))}
         </ol>
@@ -1023,10 +1046,10 @@ export default function EnBref() {
             </Lead>
             <div className="flex flex-wrap gap-3">
               <a href={`mailto:${CONTACT_EMAIL}`} className="btn-primary">
-                {fr(`Écrire à ${CONTACT_EMAIL}`)}
+                {fr(`Écrire à ${CONTACT_EMAIL}`)} <span aria-hidden>→</span>
               </a>
               <Link href="/fr/contact" className="btn-ghost">
-                {fr("Formulaire de contact")}
+                {fr("Formulaire de contact")} <span aria-hidden>→</span>
               </Link>
             </div>
             <p className="text-sm leading-6 mt-10" style={{ color: "var(--muted)" }}>

@@ -56,7 +56,7 @@ export function Plate({
   return (
     <figure className={className}>
       <div className="plate p-6 md:p-10 flex items-center justify-center">{children}</div>
-      {caption && <figcaption className="figure-label mt-4">{caption}</figcaption>}
+      {caption && <figcaption className="figure-label is-plain mt-4">{caption}</figcaption>}
     </figure>
   );
 }
@@ -117,27 +117,42 @@ export function PageHeader({
   eyebrow,
   title,
   intro,
+  figure,
 }: {
   eyebrow: string;
   title: ReactNode;
   intro?: ReactNode;
+  /** Set beside the title on wide screens, under the introduction on narrow ones. */
+  figure?: ReactNode;
 }) {
+  const text = (
+    <>
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h1
+        className={`display text-4xl md:text-6xl font-semibold tracking-tight mb-6 ${figure ? "lg:text-[3.3rem]" : ""}`}
+        style={{ color: "var(--text-primary)" }}
+      >
+        {title}
+      </h1>
+      {intro && (
+        <div className="max-w-2xl">
+          <Lead>{intro}</Lead>
+        </div>
+      )}
+    </>
+  );
   return (
     <div className="hairline">
-      <div className={`${CONTAINER} pt-20 md:pt-28 pb-16`}>
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h1
-          className="display text-4xl md:text-6xl font-semibold tracking-tight mb-6"
-          style={{ color: "var(--text-primary)" }}
+      {figure ? (
+        <div
+          className={`${CONTAINER} pt-20 md:pt-24 pb-16 md:pb-20 grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-16 items-center`}
         >
-          {title}
-        </h1>
-        {intro && (
-          <div className="max-w-2xl">
-            <Lead>{intro}</Lead>
-          </div>
-        )}
-      </div>
+          <div>{text}</div>
+          {figure}
+        </div>
+      ) : (
+        <div className={`${CONTAINER} pt-20 md:pt-28 pb-16`}>{text}</div>
+      )}
     </div>
   );
 }

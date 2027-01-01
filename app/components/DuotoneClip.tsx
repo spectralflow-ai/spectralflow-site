@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import MotionToggle from "./MotionToggle";
 
 /**
  * A short illustrative clip in ink duotone, on the frame of a DuotonePhoto.
@@ -48,6 +49,7 @@ export default function DuotoneClip({
   const videoRef = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
   const [shown, setShown] = useState(false);
+  const [paused, setPaused] = useState(false);
 
   // fetch the clip only when the frame comes near the screen
   useEffect(() => {
@@ -72,6 +74,10 @@ export default function DuotoneClip({
     const el = frameRef.current;
     if (!near || !v || !el) return;
     v.muted = true;
+    if (paused) {
+      v.pause();
+      return;
+    }
     let visible = false;
     const play = () => {
       if (visible && !document.hidden) v.play().catch(() => undefined);
@@ -94,10 +100,10 @@ export default function DuotoneClip({
       v.removeEventListener("playing", onPlaying);
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [near]);
+  }, [near, paused]);
 
   return (
-    <figure className={className}>
+    <figure className={`relative ${className}`}>
       <div
         ref={frameRef}
         className="duotone rounded-[var(--radius)]"
@@ -116,7 +122,6 @@ export default function DuotoneClip({
             loop
             playsInline
             preload="auto"
-            poster={poster}
             aria-hidden
             tabIndex={-1}
             disablePictureInPicture
@@ -127,6 +132,14 @@ export default function DuotoneClip({
           </video>
         )}
       </div>
+      {motionOk && shown && (
+        <MotionToggle
+          paused={paused}
+          onToggle={() => setPaused((p) => !p)}
+          subject={alt}
+          className="absolute bottom-3 right-3 z-10 border-white/30 bg-[#0B0F1A]/70 text-[#F4F5F2] hover:border-white"
+        />
+      )}
     </figure>
   );
 }

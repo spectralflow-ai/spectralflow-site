@@ -53,23 +53,23 @@ const ENTRIES: Post[] = [
     date: JANUARY_2027_RELEASE,
     dateLabel: "January 2027",
     tag: "Milestone",
-    title: "In 2027, we build the team: two roles are open",
+    title: "In 2027, we are building the team: two roles are open",
     excerpt:
       "A research scientist to lead the measurements on our first prototype, and an industrialisation engineer to work out how the sensor will be made in Europe.",
     body: [
-      "In 2027, Spectral Flow builds its team. Two roles are open, with applications until 24 January 2027.",
+      "Spectral Flow is building its team. Two roles are open, and applications close on 24 January 2027.",
       "The research scientist joins on a permanent contract from April. The work: lead the measurements on our first mobile prototype, find out what limits it, and use the results to define the next generation of the sensor. The position is based near Nice or, to begin with, in a laboratory near you.",
       "The industrialisation engineer starts with a 40-day assignment, from May to July, intended to lead to a salaried position. The question: starting from a blank page, how should we design this sensor and its factory together, in Europe?",
       "Every applicant will receive a reply.",
     ],
-    cta: { href: "/company#careers", label: "See the two roles" },
+    cta: { href: "/careers", label: "See the two roles" },
   },
   {
     slug: "european-project-selected",
     date: JANUARY_2027_RELEASE,
     dateLabel: "January 2027",
     tag: "Milestone",
-    title: "Our European project is selected",
+    title: "Our European project has been selected",
     excerpt:
       "Selected in December 2026, the project covers the measurements on our first prototype, a technical roadmap and a plan to produce the sensor in Europe.",
     body: [
@@ -108,7 +108,9 @@ const ENTRIES: Post[] = [
       "Its first job is to check, under the constraints of an instrument that moves, that nothing has been forgotten on the way from simulation to hardware.",
       "The navigation software has already flown complete missions in simulation. Here the software waits for the hardware, not the other way round.",
       "Its parts are on order and assembly starts in December. Then come the first measurements, and tests on the move.",
+      "Update, January 2027: the prototype is being assembled. First measurements are planned for the first half of 2027.",
     ],
+    updated: JANUARY_2027_RELEASE,
     cta: { href: "/company#where-we-stand", label: "Where we stand" },
   },
   {
@@ -124,7 +126,7 @@ const ENTRIES: Post[] = [
       "Tech Tour brings selected start-ups together with investors and industrial groups. We will present navigation you can trust without GPS: an instrument designed to read the Earth's magnetic field and return each position with its error bound.",
       "We are looking for programme partners: navigation integrators, research laboratories and investors who bring a programme. If you are in Berlin, ask us for the live mission demo.",
     ],
-    cta: { href: "/contact", label: "Meet us in Berlin" },
+    cta: { href: "/contact", label: "Write to us" },
   },
   {
     slug: "eighteen-patent-applications",
@@ -132,12 +134,12 @@ const ENTRIES: Post[] = [
     dateLabel: "October 2026",
     tag: "Milestone",
     title: "Eighteen patent applications filed in 2026",
-    excerpt: "In September 2026 we filed two further patent applications, in France.",
+    excerpt: "Two further patent applications were filed in France in September 2026.",
     body: [
-      "In September 2026 we filed two further patent applications, in France.",
-      "That makes eighteen patent applications filed in 2026: sixteen UK provisional and two French. Their content stays confidential until publication.",
+      "Two further patent applications were filed in France in September 2026.",
+      "That makes eighteen patent applications filed in 2026: sixteen UK provisional and two French.",
     ],
-    cta: { href: "/company#patents", label: "Our patent applications" },
+    cta: { href: "/company#patents", label: "Patent applications" },
   },
   {
     slug: "position-and-its-error-bound",
@@ -150,9 +152,9 @@ const ENTRIES: Post[] = [
     body: [
       "Magnetic navigation has already flown. Several teams have shown that reading the Earth's magnetic field can correct a vehicle's position without satellites. The question is no longer whether it works.",
       "The open question is trust. A position on its own leaves the pilot, or the autopilot, to guess how far to rely on it. What matters is not how accurate the system was on a good day. It is how wrong the position can be right now.",
-      "Civil aviation already works this way with satellite navigation. For an instrument approach, the receiver computes a protection level: a bound that its position error should exceed only with a very small, specified probability. The approach is available only when that bound fits the operation. Magnetic navigation needs the same discipline.",
+      "Civil aviation already works this way with satellite navigation. For a satellite-guided approach, the receiver computes a protection level: a bound that its position error should exceed only with a very small, specified probability. The approach is available only when that bound fits the operation. Magnetic navigation needs the same discipline.",
       "We design our instrument around that idea. Every fix comes with its error bound, computed at every instant. Integrity: the instrument says when not to trust it.",
-      "It completes the inertial unit, it does not replace it. Between fixes, the inertial unit carries the position; each magnetic fix corrects it and comes with its bound.",
+      "It complements the inertial unit; it does not replace it. Between fixes, the inertial unit carries the position; each magnetic fix corrects it and comes with its bound.",
       "The bound is declared by the instrument itself. Certifying it is the work of a programme, with its users and its authority. Until our first prototype is assembled and tested, what we show is model-derived, from simulation.",
     ],
     cta: { href: "/instrument", label: "Fly a mission" },
@@ -176,7 +178,7 @@ const ENTRIES: Post[] = [
       "Two forms dominate. Jamming drowns the signal, so the receiver loses its position. Spoofing replaces the signal with a false one, so the receiver keeps a position that is wrong.",
       "Reports come in every day, and European aviation treats the problem as lasting rather than passing. The figures below come from aviation's own publications, each with its source.",
       "Satellite navigation will remain essential. What changes is that a vehicle can no longer take its position for granted. Spoofing is the harder case: the receiver does not always know it is being deceived.",
-      "That is the problem we work on. Our instrument is designed to correct a vehicle's position without satellites, using the Earth's magnetic field. Passive: it reads the Earth's own field and needs no external signal. It completes the inertial unit, it does not replace it.",
+      "That is the problem we work on. Our instrument is designed to correct a vehicle's position without satellites, using the Earth's magnetic field. Passive: it reads the Earth's own field and needs no external signal. It complements the inertial unit; it does not replace it.",
       "Every fix comes with its error bound: not how accurate the position was on a good day, but how wrong it can be right now.",
       "A magnetic source placed nearby can disturb a magnetometer. The instrument is designed to detect that and say so.",
     ],
@@ -208,10 +210,9 @@ const ENTRIES: Post[] = [
     tag: "Milestone",
     title: "Sixteen patent applications filed",
     excerpt:
-      "Three patent applications were filed in ten days at the turn of June and July, bringing the total to sixteen UK provisional applications.",
+      "Three patent applications were filed at the turn of June and July, bringing the total to sixteen UK provisional applications.",
     body: [
-      "Three patent applications were filed in ten days at the turn of June and July, bringing the total to sixteen UK provisional applications.",
-      "Among them, one covers how the sensing architecture rejects the host platform's own magnetic interference on board. Another covers the onboard layer that turns the cleaned signal into navigation data the system can vouch for. The details are not public.",
+      "Three patent applications were filed at the turn of June and July, bringing the total to sixteen UK provisional applications.",
       "Update, October 2026: two further applications, filed in France, followed in September.",
     ],
     updated: OCTOBER_2026_RELEASE,
@@ -240,7 +241,9 @@ const ENTRIES: Post[] = [
     body: [
       "Our mission demos are now open to everyone, in the browser, with no account needed. Fly a full mission where satellites cannot help, inject attacks on your own instrument and see how it flags them.",
       "Every figure is recomputed live, the debrief shows what each layer contributes, and the science behind each panel is one click away. Every number is labelled model-derived: this is a simulation, still to be calibrated against hardware, and useful in relative terms.",
+      "Update, January 2027: the public missions are now computed in advance, so that they open at once.",
     ],
+    updated: JANUARY_2027_RELEASE,
     cta: { href: "/instrument", label: "Fly the Instrument" },
   },
   {
@@ -248,12 +251,12 @@ const ENTRIES: Post[] = [
     date: "2026-07-02",
     dateLabel: "July 2026",
     tag: "Research",
-    title: "More than a hundred published experiments keep our simulation honest",
+    title: "More than a hundred published experiments to test our simulation",
     excerpt:
       "Our simulation is checked against a register of more than a hundred published experimental results.",
     body: [
-      "A simulation is only as good as its confrontation with the literature. Ours is checked against a register of more than a hundred published experimental results, curated one by one and re-checked as the model evolves.",
-      "Quantitative validation covers the subset whose experimental conditions are documented well enough, and the list is available on request. When the model and an experiment disagree, the experiment wins and the model changes.",
+      "A simulation is only as good as the evidence it is checked against. Ours is checked against a register of more than a hundred published experimental results, curated one by one and re-checked as the model evolves.",
+      "Quantitative validation covers the subset whose experimental conditions are documented well enough, and the list is available on request. When our simulation and a published result disagree, we look at both: how the experiment was done, and what the model leaves out. That is how the simulation improves.",
     ],
   },
 
@@ -279,7 +282,7 @@ const ENTRIES: Post[] = [
     tag: "Insight",
     title: "Rejecting the vehicle's own field, on board",
     excerpt:
-      "Magnetometers flying today are corrected by compensation models fitted to each vehicle. We design our sensor to reject the platform's own field on board as well.",
+      "Magnetometers flying today are usually corrected by compensation models fitted to each vehicle. We design our sensor to reject the platform's own field on board as well.",
     body: [
       "Magnetometers flying today are usually corrected by compensation models fitted to each vehicle, a method with a long record in airborne survey.",
       "We add a second line of defence: a sensor designed to reject the platform's own magnetic field on board, so that less is left for the model to correct.",

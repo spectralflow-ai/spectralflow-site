@@ -1,4 +1,4 @@
-// fr-source: app/(en)/technology/page.tsx sha256:73b4598e655bc765
+// fr-source: app/(en)/technology/page.tsx sha256:53919ef6f4d63a76
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -39,7 +39,7 @@ const PAGE_PATH = "/fr/technology";
 const META_TITLE = fr("Technologie : les centres NV du diamant");
 const SHARE_TITLE = `${META_TITLE} · ${BRAND}`;
 const DESCRIPTION = fr(
-  "Comment un capteur quantique à diamant lit un champ magnétique : le principe du centre NV en trois temps, pourquoi le diamant, et pourquoi chaque conception passe d'abord par la simulation."
+  "Comment un capteur quantique à diamant lit un champ magnétique : le principe du centre NV en trois temps, les atouts du diamant et la simulation d'abord."
 );
 
 export const metadata: Metadata = {
@@ -82,8 +82,8 @@ const ON_A_VEHICLE = [
     d: "Le centre NV fonctionne à température ambiante, sans vide ni consommable.",
   },
   {
-    t: "Tient sur la plateforme",
-    d: "Chocs, vibrations, rayonnements : l'élément sensible est un cristal solide. Nous concevons la tête de mesure autour de lui, pour l'embarquer sur le véhicule.",
+    t: "Robuste à bord",
+    d: "Chocs et vibrations : l'élément sensible est un cristal solide. Nous concevons la tête de mesure autour de lui, pour l'embarquer sur le véhicule.",
   },
   {
     t: "Aucun signal extérieur",
@@ -104,7 +104,7 @@ const ORIGIN_LABEL: Record<Origin, string> = {
 const REQUIREMENTS: { need: string; answer: string; origin: Origin }[] = [
   {
     need: "Fonctionner sans cryogénie",
-    answer: "Température ambiante, rien à remplir.",
+    answer: "Température ambiante, aucun fluide à recharger.",
     origin: "material",
   },
   {
@@ -114,17 +114,17 @@ const REQUIREMENTS: { need: string; answer: string; origin: Origin }[] = [
   },
   {
     need: "Mesurer le champ comme un vecteur",
-    answer: "Quatre axes cristallins : le vecteur vient du réseau.",
+    answer: "Quatre axes cristallins : le vecteur vient du cristal.",
     origin: "material",
   },
   {
     need: "Écarter le champ propre du véhicule",
-    answer: "L'instrument rejette à bord le champ magnétique propre de la plateforme.",
+    answer: "L'instrument est conçu pour rejeter à bord le champ magnétique propre du véhicule.",
     origin: "design",
   },
   {
     need: "Dire jusqu'où chaque position est fiable",
-    answer: "Chaque recalage vient avec sa borne d'erreur.",
+    answer: "Chaque recalage s'accompagne de sa borne d'erreur.",
     origin: "design",
   },
 ];
@@ -151,11 +151,11 @@ export default function Technology() {
                 className="display text-4xl md:text-6xl font-semibold tracking-tight mb-6"
                 style={{ color: "var(--text-primary)" }}
               >
-                {fr("Un capteur quantique dans le diamant, lu à la lumière.")}
+                {fr("Un capteur quantique dans le diamant, lu par la lumière.")}
               </h1>
               <Lead className="max-w-xl">
                 {fr(
-                  "Un centre azote-lacune (NV) est un défaut du diamant qui se comporte comme une minuscule boussole que l'on lit à la lumière. Il fonctionne à température ambiante, et le réseau cristallin lui donne le sens de l'orientation. Nous concevons des instruments autour de lui, en commençant par la navigation."
+                  "Un centre azote-lacune (NV) est un défaut du diamant qui se comporte comme une minuscule boussole que l'on lit avec de la lumière. Il fonctionne à température ambiante, et le réseau cristallin lui donne le sens de l'orientation. Nous concevons des instruments autour de lui, en commençant par la navigation."
                 )}
               </Lead>
             </div>
@@ -163,7 +163,7 @@ export default function Technology() {
               <div className="plate p-6 md:p-10 flex items-center justify-center">
                 <NVDiagram lang="fr" />
               </div>
-              <figcaption className="mt-4 text-sm" style={{ color: "var(--muted)" }}>
+              <figcaption className="figure-label is-plain mt-4">
                 {fr(
                   "Schéma du centre NV : un atome d'azote à côté d'un atome de carbone manquant dans le cristal."
                 )}
@@ -189,7 +189,7 @@ export default function Technology() {
         </Reveal>
         <Reveal delay={120}>
           <Link href={frHref("/applications/navigation#how")} className="textlink mt-10">
-            {fr("Comment le principe devient navigation")} <span>→</span>
+            {fr("Du principe à la navigation")} <span>→</span>
           </Link>
         </Reveal>
       </Prose>
@@ -199,7 +199,7 @@ export default function Technology() {
         <Reveal>
           <Eyebrow>Pourquoi le diamant</Eyebrow>
           <H2 className="max-w-3xl mb-14">
-            {fr("Température ambiante. Tient sur la plateforme. Quatre axes cristallins.")}
+            {fr("Température ambiante. Robuste à bord. Quatre axes cristallins.")}
           </H2>
         </Reveal>
         <Reveal>
@@ -235,7 +235,7 @@ export default function Technology() {
         <div className="mt-20 md:mt-24 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <Reveal>
             <h3 className={`${H3} mb-5`} style={{ color: "var(--text-primary)" }}>
-              {fr("Quatre axes cristallins : le vecteur vient du réseau.")}
+              {fr("Quatre axes cristallins : le vecteur vient du cristal.")}
             </h3>
             <Body className="mb-4">
               {fr(
@@ -253,7 +253,7 @@ export default function Technology() {
                   <NVAxes lang="fr" />
                 </div>
               </div>
-              <figcaption className="mt-4 text-sm" style={{ color: "var(--muted)" }}>
+              <figcaption className="figure-label is-plain mt-4">
                 {fr(
                   "Un centre NV : une lacune (en pointillés), avec l'azote (en bleu) sur l'une de ses quatre liaisons. Les centres NV pointent selon ces quatre directions."
                 )}
@@ -272,7 +272,7 @@ export default function Technology() {
           </H2>
           <Lead className="max-w-2xl mb-12">
             {fr(
-              "D'autres ont fait voler des capteurs NV avant nous. Le diamant apporte les trois premières réponses, et leur qualité dépend du matériau, qui fait partie de notre travail. Les deux dernières dépendent de la conception de l'instrument."
+              "D'autres ont déjà fait voler des capteurs NV. Le diamant apporte les trois premières réponses, et leur qualité dépend du matériau, qui fait partie de notre travail. Les deux dernières dépendent de la conception de l'instrument."
             )}
           </Lead>
         </Reveal>
@@ -307,7 +307,7 @@ export default function Technology() {
           <div className="hairline pt-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <p className="text-sm leading-6" style={{ color: "var(--muted)" }}>
               {fr(
-                "Qualitatif. Tout ce qui dépend de notre conception, tête de mesure comprise, reste une intention de conception tant qu'il n'est pas démontré sur le matériel."
+                "Tableau qualitatif. Tout ce qui dépend de notre conception, tête de mesure comprise, reste une intention de conception tant qu'il n'est pas démontré sur le matériel."
               )}
             </p>
             <Link href={frHref("/company#where-we-stand")} className="textlink shrink-0">
@@ -329,7 +329,7 @@ export default function Technology() {
               )}
             </Lead>
             <p className="font-semibold mb-2" style={{ color: "var(--text-primary)" }}>
-              {fr("À calibrer, utile en relatif.")}
+              {fr("À calibrer, utile en valeurs relatives.")}
             </p>
             <Body>
               {fr(
@@ -344,7 +344,7 @@ export default function Technology() {
                 className="display text-6xl md:text-7xl font-semibold"
                 style={{ color: "var(--text-primary)" }}
               >
-                100+
+                {fr("Plus de 100")}
               </p>
               <p className="mt-3 mb-6 font-semibold" style={{ color: "var(--text-primary)" }}>
                 {fr("expériences publiées dans notre registre de validation")}
@@ -356,7 +356,7 @@ export default function Technology() {
               </p>
               <p className="text-[15px] leading-7" style={{ color: "var(--text-secondary)" }}>
                 {fr(
-                  "Quand le modèle et une expérience divergent, l'expérience l'emporte et le modèle change."
+                  "Le modèle repose sur la physique et les mathématiques. Nous l'améliorons sans cesse avec ce que les expériences publiées nous apprennent."
                 )}
               </p>
               {REGISTER_POST && (
@@ -382,10 +382,10 @@ export default function Technology() {
             </h2>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/instrument" hrefLang="en" className="btn-primary">
-                {fr("Piloter une mission (en anglais)")}
+                {fr("Piloter une mission (en anglais)")} <span aria-hidden>→</span>
               </Link>
               <Link href={CTA_SIMULATION} className="btn-ghost">
-                {fr("Demander une session experte")}
+                {fr("Demander une session experte")} <span aria-hidden>→</span>
               </Link>
             </div>
           </Reveal>

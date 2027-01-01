@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { rolesOpen } from "../../lib/careers";
 import { languages } from "../../lib/i18n";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -26,6 +27,9 @@ import { RESEARCH_PARTNERS_LINE } from "../../lib/supporters";
 const PAGE_PATH = "/company";
 const DESCRIPTION =
   "Spectral Flow designs diamond quantum sensors, navigation first. Where we stand, the founder, support and memberships, patent applications and careers.";
+
+// The open roles follow their closing date (app/lib/careers.ts).
+export const revalidate = 21600;
 
 export const metadata: Metadata = {
   title: "Company",
@@ -67,7 +71,7 @@ const SECTIONS = [
   { id: "where-we-stand", label: "Where we stand" },
   { id: "team", label: "Team" },
   { id: "support", label: "Support and memberships" },
-  { id: "patents", label: "Patents" },
+  { id: "patents", label: "Patent applications" },
   { id: "careers", label: "Careers" },
 ];
 
@@ -181,7 +185,7 @@ const MILESTONES: Milestone[] = [
   {
     status: "next",
     title: "First measurements",
-    body: "First measurements on the assembled prototype, then tests on the move.",
+    body: "Planned for the first half of 2027, on the assembled prototype. Tests on the move will follow.",
   },
 ];
 
@@ -232,6 +236,7 @@ const ON_PAPER: { k: string; v: ReactNode }[] = [
 ];
 
 export default function Company() {
+  const open = rolesOpen();
   return (
     <main>
       <script
@@ -280,8 +285,8 @@ export default function Company() {
               very different instruments.
             </Lead>
             <Body className="mb-4">
-              We start with navigation: an instrument that reads the Earth&rsquo;s magnetic field
-              and returns each position with its error bound. The same diamond can also serve life
+              We start with navigation: an instrument designed to read the Earth&rsquo;s magnetic
+              field and return each position with its error bound. The same diamond can also serve life
               sciences, semiconductors and industry, and quantum computing. Those applications
               follow navigation, each at its own pace.
             </Body>
@@ -324,18 +329,13 @@ export default function Company() {
           </Reveal>
 
           <div className="relative">
-            <span
-              aria-hidden
-              className="absolute left-[5px] top-2 bottom-2 w-px"
-              style={{ background: "var(--border-strong)" }}
-            />
             <ol className="relative" aria-label={`Milestones, as of ${FACTS_AS_OF}`}>
               {MILESTONES.map((m, i) => (
                 <Reveal
                   as="li"
                   key={`${m.when ?? m.status}-${m.title}`}
                   delay={i * 50}
-                  className="relative pl-9 pb-9 last:pb-0"
+                  className="relative pl-9 pb-9 last:pb-0 before:absolute before:left-[5px] before:top-2 before:-bottom-2 before:w-px before:bg-[var(--border-strong)] last:before:hidden"
                 >
                   <Dot status={m.status} />
                   <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -378,7 +378,7 @@ export default function Company() {
       <Prose id="team">
         <Reveal>
           <Eyebrow>Team</Eyebrow>
-          <H2 className="max-w-3xl mb-6">In 2027, we build the team.</H2>
+          <H2 className="max-w-3xl mb-6">In 2027, we are building the team.</H2>
           <Lead className="max-w-2xl mb-12">
             {BRAND} works with European research laboratories on diamond, photonics and spin physics.
             This year, its first scientific and engineering roles open.
@@ -477,10 +477,10 @@ export default function Company() {
       <Prose id="patents">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <Reveal>
-            <Eyebrow>Patents</Eyebrow>
+            <Eyebrow>Intellectual property</Eyebrow>
             <H2 className="mb-6">Patent-pending.</H2>
             <Body className="mb-5 max-w-lg">
-              {PATENT_DETAIL} Their content is not public.
+              {PATENT_DETAIL}
             </Body>
             <p className="figure-label is-plain">As of {FACTS_AS_OF}</p>
           </Reveal>
@@ -507,42 +507,48 @@ export default function Company() {
       <Prose id="careers">
         <Reveal>
           <Eyebrow>Careers</Eyebrow>
-          <H2 className="max-w-3xl mb-6">Two roles are open.</H2>
-          <Lead className="max-w-2xl mb-10">
-            In 2027 we build the team that will take our sensor from a first prototype to a product.
-            Applications are open until 24 January 2027.
-          </Lead>
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl">
-            <li>
-              <Link href={"/careers/research-scientist"} className="card p-6 md:p-7 h-full flex flex-col gap-3">
-                <span className="figure-label is-plain">Permanent position, from April 2027</span>
-                <h3 className="font-semibold text-lg display" style={{ color: "var(--text-primary)" }}>
-                  Research Scientist, Diamond Quantum Sensors
-                </h3>
-                <span className="text-[15px] leading-7 flex-1" style={{ color: "var(--muted)" }}>
-                  Lead the measurements on our first prototype, find out what limits it, and define the next
-                  generation.
-                </span>
-                <span className="textlink mt-2">
-                  Read the offer <span aria-hidden>→</span>
-                </span>
-              </Link>
-            </li>
-            <li>
-              <Link href={"/careers/industrialisation"} className="card p-6 md:p-7 h-full flex flex-col gap-3">
-                <span className="figure-label is-plain">40-day assignment, intended to lead to a salaried position</span>
-                <h3 className="font-semibold text-lg display" style={{ color: "var(--text-primary)" }}>
-                  Industrialisation Engineer, Quantum Sensors
-                </h3>
-                <span className="text-[15px] leading-7 flex-1" style={{ color: "var(--muted)" }}>
-                  Work out how to design the sensor and its factory together, in Europe.
-                </span>
-                <span className="textlink mt-2">
-                  Read the offer <span aria-hidden>→</span>
-                </span>
-              </Link>
-            </li>
-          </ul>
+          {open ? (
+            <>
+              <H2 className="max-w-3xl mb-6">Two roles are open.</H2>
+              <Lead className="max-w-2xl mb-10">
+                We are building the team that will take our sensor from a first prototype to a product.
+                Applications are open until 24 January 2027.
+              </Lead>
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <li>
+                  <Link href={"/careers/research-scientist"} className="card p-6 md:p-7 h-full flex flex-col gap-3">
+                    <span className="figure-label is-plain">Permanent position, from April 2027</span>
+                    <h3 className="font-semibold text-lg display" style={{ color: "var(--text-primary)" }}>
+                      Research Scientist, Diamond Quantum Sensors
+                    </h3>
+                    <span className="text-[15px] leading-7 flex-1" style={{ color: "var(--muted)" }}>
+                      Lead the measurements on our first prototype, find out what limits it, and define the next
+                      generation.
+                    </span>
+                    <span className="textlink mt-2">
+                      Read the offer <span aria-hidden>→</span>
+                    </span>
+                  </Link>
+                </li>
+                <li>
+                  <Link href={"/careers/industrialisation"} className="card p-6 md:p-7 h-full flex flex-col gap-3">
+                    <span className="figure-label is-plain">40-day assignment, intended to lead to a salaried position</span>
+                    <h3 className="font-semibold text-lg display" style={{ color: "var(--text-primary)" }}>
+                      Industrialisation Engineer, Quantum Sensors
+                    </h3>
+                    <span className="text-[15px] leading-7 flex-1" style={{ color: "var(--muted)" }}>
+                      Work out how to design the sensor and its factory together, in Europe.
+                    </span>
+                    <span className="textlink mt-2">
+                      Read the offer <span aria-hidden>→</span>
+                    </span>
+                  </Link>
+                </li>
+              </ul>
+            </>
+          ) : (
+            <H2 className="max-w-3xl mb-6">No role is open at the moment.</H2>
+          )}
           <Body className="mt-10 max-w-2xl">
             We also welcome applications for internships, and from researchers and postdocs whose work is
             close to ours: diamond growth and nanofabrication, spin physics, photonics and magnetic
@@ -556,6 +562,9 @@ export default function Company() {
             </Link>
             .
           </Body>
+          <Link href={"/careers"} className="textlink mt-6">
+            How we recruit, and how to write to us <span aria-hidden>→</span>
+          </Link>
         </Reveal>
       </Prose>
 

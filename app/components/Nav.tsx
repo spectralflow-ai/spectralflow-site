@@ -10,7 +10,7 @@ import { counterpart, langOf, type Lang } from "../lib/i18n";
 /** The header's own words, in each language. */
 const UI = {
   en: { main: "Main", home: "home", open: "Open menu", close: "Close menu", overview: (l: string) => `${l} overview`, other: "fr", switchLabel: "FR", switchAria: "Version française" },
-  fr: { main: "Principal", home: "accueil", open: "Ouvrir le menu", close: "Fermer le menu", overview: (l: string) => `${l} : vue d'ensemble`, other: "en", switchLabel: "EN", switchAria: "English version" },
+  fr: { main: "Principal", home: "accueil", open: "Ouvrir le menu", close: "Fermer le menu", overview: (l: string) => `${l} : vue d’ensemble`, other: "en", switchLabel: "EN", switchAria: "English version" },
 } as const;
 import { BRAND } from "../lib/facts";
 
@@ -40,6 +40,10 @@ function Chevron() {
   );
 }
 
+/** aria-current for the link of the page on screen; a link to a part of a page is not one. */
+const currentPage = (href: string, pathname: string) =>
+  href === pathname ? ("page" as const) : undefined;
+
 /* ----- Desktop: one disclosure per section ---------------------------- */
 
 function DesktopSection({
@@ -49,6 +53,7 @@ function DesktopSection({
   active,
   onOpen,
   onClose,
+  onLeave,
   onToggle,
   count,
   overview,
@@ -61,9 +66,12 @@ function DesktopSection({
   active: boolean;
   onOpen: (i: number) => void;
   onClose: () => void;
+  /** Closes this section only: a late timer must not shut the one just opened. */
+  onLeave: (i: number) => void;
   onToggle: (i: number) => void;
 }) {
   const panelId = useId();
+  const pathname = usePathname();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<number | null>(null);
@@ -79,7 +87,7 @@ function DesktopSection({
   };
   const scheduleClose = () => {
     cancelClose();
-    closeTimer.current = window.setTimeout(onClose, 140);
+    closeTimer.current = window.setTimeout(() => onLeave(index), 140);
   };
   useEffect(() => cancelClose, []);
 
@@ -125,7 +133,7 @@ function DesktopSection({
 
   // Leaving the section with Tab closes its panel.
   const onBlurWithin = (e: React.FocusEvent<HTMLLIElement>) => {
-    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) onClose();
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) onLeave(index);
   };
 
   return (
@@ -146,6 +154,7 @@ function DesktopSection({
         aria-expanded={open}
         aria-controls={panelId}
         data-active={active ? "true" : undefined}
+        aria-current={active ? "true" : undefined}
         onClick={() => {
           if (open && Date.now() - hoverOpenedAt.current < 600) return;
           onToggle(index);
@@ -174,6 +183,7 @@ function DesktopSection({
           {section.href && (
             <Link
               href={section.href}
+              aria-current={currentPage(section.href, pathname)}
               className="textlink px-3 pt-2 pb-3"
               onClick={onClose}
             >
@@ -183,7 +193,12 @@ function DesktopSection({
           <ul className="grid grid-cols-2 gap-1">
             {section.links.map((l) => (
               <li key={`${l.label}-${l.href}`}>
-                <Link href={l.href} className="nav-panel-link" onClick={onClose}>
+                <Link
+                  href={l.href}
+                  aria-current={currentPage(l.href, pathname)}
+                  className="nav-panel-link"
+                  onClick={onClose}
+                >
                   <span className="nav-link-label">{l.label}</span>
                   {l.blurb && <span className="nav-link-blurb">{l.blurb}</span>}
                 </Link>
@@ -222,6 +237,7 @@ export default function Nav() {
   }
 
   const closeDesktop = useCallback(() => setOpenIndex(null), []);
+  const leaveDesktop = useCallback((i: number) => setOpenIndex((o) => (o === i ? null : o)), []);
   const openDesktop = useCallback((i: number) => setOpenIndex(i), []);
   const toggleDesktop = useCallback((i: number) => setOpenIndex((o) => (o === i ? null : i)), []);
 
@@ -314,6 +330,7 @@ export default function Nav() {
 
   return (
     <header
+      lang={lang}
       className={`sticky top-0 z-50 transition-[background-color,border-color] duration-300 ${blur ? "backdrop-blur-md" : ""}`}
       style={{
         background: mobileOpen ? "var(--background)" : solid ? "rgba(250, 250, 248, 0.94)" : "transparent",
@@ -328,6 +345,8 @@ export default function Nav() {
         {/* Brand */}
         <Link
           href={lang === "fr" ? "/fr" : "/"}
+          // Prefetching the home page would preload its hero photograph on every page.
+          prefetch={false}
           className="flex items-center gap-2.5 shrink-0"
           onClick={() => setMobileOpen(false)}
           aria-label={`${BRAND}, ${ui.home}`}
@@ -351,6 +370,7 @@ export default function Nav() {
               active={current === s.label}
               onOpen={openDesktop}
               onClose={closeDesktop}
+              onLeave={leaveDesktop}
               onToggle={toggleDesktop}
             />
           ))}
@@ -359,9 +379,10 @@ export default function Nav() {
         <div className="hidden lg:flex items-center gap-4 shrink-0">
           <Link
             href={counterpart(pathname)}
+            prefetch={false}
             hrefLang={ui.other}
             lang={ui.other}
-            aria-label={ui.switchAria}
+            aria-label={`${ui.switchLabel}, ${ui.switchAria}`}
             className="text-sm font-medium"
             style={{ color: "var(--text-secondary)" }}
           >
@@ -416,10 +437,11 @@ export default function Nav() {
           </Link>
           <Link
             href={counterpart(pathname)}
+            prefetch={false}
             hrefLang={ui.other}
             lang={ui.other}
             onClick={() => setMobileOpen(false)}
-            className="block text-center text-sm font-medium mb-6"
+            className="block text-center text-sm font-medium py-2.5 mb-3.5"
             style={{ color: "var(--text-secondary)" }}
           >
             {ui.switchAria}
@@ -452,6 +474,7 @@ export default function Nav() {
                       <li>
                         <Link
                           href={s.href}
+                          aria-current={currentPage(s.href, pathname)}
                           onClick={() => setMobileOpen(false)}
                           className="block py-2 text-sm font-medium"
                           style={{ color: "var(--accent)" }}
@@ -464,6 +487,7 @@ export default function Nav() {
                       <li key={`${l.label}-${l.href}`}>
                         <Link
                           href={l.href}
+                          aria-current={currentPage(l.href, pathname)}
                           onClick={() => setMobileOpen(false)}
                           className="block py-2"
                         >

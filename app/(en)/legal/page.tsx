@@ -107,10 +107,10 @@ export default function Legal() {
             </a>
           </Row>
           <Row label="Compute service">
-            The compute service behind the mission demos is hosted by Google Cloud
+            The compute service used in expert simulation sessions is hosted by Google Cloud
             France SARL, 8 rue de Londres, 75009 Paris, France, telephone +33 1 42 68
             53 00, on servers in the European Union:{" "}
-            <a href="https://cloud.google.com" style={{ color: "var(--accent)" }} target="_blank" rel="noopener noreferrer">
+            <a href="https://cloud.google.com" className="underline underline-offset-4" style={{ color: "var(--accent)" }} target="_blank" rel="noopener noreferrer">
               cloud.google.com
             </a>
           </Row>
@@ -144,7 +144,7 @@ export default function Legal() {
         <Eyebrow>Disclaimer</Eyebrow>
         <H2 className="max-w-3xl mb-6">Forward-looking and model-derived information</H2>
         <Body className="max-w-3xl mb-4">
-          {BRAND} is at the design stage. {STAGE_DATED} Figures shown on this site, including in
+          {STAGE_DATED} Figures shown on this site, including in
           the mission demos, are{" "}
           <strong style={{ color: "var(--text-primary)" }}>model-derived</strong>: they come from
           simulation, not from measurements on a manufactured device. The simulation is still to
@@ -154,7 +154,7 @@ export default function Legal() {
         <Body className="max-w-3xl">
           Nothing on this site constitutes an offer of securities, investment advice, or a
           solicitation to invest. See our{" "}
-          <Link href="/privacy" style={{ color: "var(--accent)" }}>
+          <Link href="/privacy" className="underline underline-offset-4" style={{ color: "var(--accent)" }}>
             privacy policy
           </Link>{" "}
           for how we handle personal data.

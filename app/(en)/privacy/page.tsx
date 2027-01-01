@@ -46,7 +46,7 @@ export default function Privacy() {
           The data controller is <strong style={strong}>{LEGAL_NAME}</strong>, {ADDRESS.street},{" "}
           {ADDRESS.postalCode} {ADDRESS.locality}, {ADDRESS.country}. For any question about your
           data, contact{" "}
-          <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: "var(--accent)" }}>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4" style={{ color: "var(--accent)" }}>
             {CONTACT_EMAIL}
           </a>
           .
@@ -74,7 +74,8 @@ export default function Privacy() {
         <Body className="max-w-3xl mb-4">
           <strong style={strong}>Technical logs.</strong> Our host, Vercel Inc. (United States),
           may process standard technical data (for example IP address, browser and timestamps)
-          to deliver and secure the site.
+          to deliver and secure the site. When you send the form, your IP address is also held
+          briefly in server memory, to limit repeated sending; we do not record it.
           Legal basis: our legitimate interest in the security and proper operation of the site.
         </Body>
         <Body className="max-w-3xl mb-4">
@@ -87,7 +88,7 @@ export default function Privacy() {
           identify visitors.
         </Body>
         <Body className="max-w-3xl mb-4">
-          <strong style={strong}>Live GNSS interference map.</strong> Some pages show a live map
+          <strong style={strong}>Daily GNSS interference map.</strong> Some pages show a daily map
           from gpsjam.org, a third-party site run by John Wiseman. The map loads automatically
           when you come close to that part of the page: your browser then connects to gpsjam.org,
           which receives your IP address and standard technical data. Inside the map, gpsjam.org
@@ -133,7 +134,7 @@ export default function Privacy() {
           Under the GDPR you have the right to access, rectify, erase, restrict or object to the
           processing of your personal data, and the right to data portability. To exercise these
           rights, contact{" "}
-          <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: "var(--accent)" }}>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4" style={{ color: "var(--accent)" }}>
             {CONTACT_EMAIL}
           </a>
           .
@@ -141,7 +142,7 @@ export default function Privacy() {
         <Body className="max-w-3xl">
           If you believe your rights are not respected, you may lodge a complaint with the French
           data-protection authority, the CNIL (
-          <a href="https://www.cnil.fr" style={{ color: "var(--accent)" }} target="_blank" rel="noopener noreferrer">
+          <a href="https://www.cnil.fr" className="underline underline-offset-4" style={{ color: "var(--accent)" }} target="_blank" rel="noopener noreferrer">
             cnil.fr
           </a>
           ).
@@ -151,7 +152,7 @@ export default function Privacy() {
       <Prose>
         <Body className="max-w-3xl">
           See also our{" "}
-          <Link href="/legal" style={{ color: "var(--accent)" }}>
+          <Link href="/legal" className="underline underline-offset-4" style={{ color: "var(--accent)" }}>
             legal notice
           </Link>
           . This policy may be updated; the current version governs.

@@ -41,7 +41,7 @@ export const EVENTS: SiteEvent[] = [
     dateLabel: "8 and 9 October 2026",
     role: "Pitching",
     blurb:
-      "We were selected to pitch to investors and experts in quantum and defence technologies. Ask us for the live mission demo.",
+      "We pitched to investors and experts in quantum and defence technologies.",
     ask: "Meet us in Berlin",
     href: "https://techtour.com/ttqd26/",
     logo: { src: "/logos/tech-tour.svg", alt: "Tech Tour", width: 577.5, height: 101.6 },
@@ -57,7 +57,7 @@ export const EVENTS: SiteEvent[] = [
     dateLabel: "13 October 2026",
     role: "Speaking",
     blurb:
-      "A day on space for the maritime world, organised by CNES, GICAN, GIFAS, the SAFE cluster and Pôle Mer Bretagne Atlantique. We speak about quantum magnetic navigation at sea and in space.",
+      "A day on space for the maritime world, organised by Pôle Mer Bretagne Atlantique with CNES, GICAN and the SAFE cluster. We spoke about quantum magnetic navigation at sea and in space.",
     ask: "Meet us in Paris",
     href: "https://www.pole-mer-bretagne-atlantique.com/agenda-actualites/blue-day-maritime-spatial",
     logo: {
@@ -78,7 +78,7 @@ export const EVENTS: SiteEvent[] = [
     dateLabel: "19 November 2026",
     role: "Attending",
     blurb:
-      "The space community of the Région Sud meets in Cannes. Ask us to fly the space profile of our mission demo with you.",
+      "We joined the space community of the Région Sud in Cannes.",
     ask: "Meet us in Cannes",
     logo: { src: "/logos/safe-cluster.png", alt: "SAFE cluster", width: 1001, height: 348 },
   },

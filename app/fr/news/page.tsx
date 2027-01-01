@@ -1,4 +1,4 @@
-// fr-source: app/(en)/news/page.tsx sha256:1a1c5d980dbe6f8a
+// fr-source: app/(en)/news/page.tsx sha256:32c7ad90394f2289
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -6,16 +6,12 @@ import NewsCard from "../../components/NewsCard";
 import { Prose, Body, PageHeader } from "../../components/kit";
 import { BRAND, LINKEDIN_URL } from "../../lib/facts";
 import { POSTS, POST_TAGS, getPost, type Post, type PostTag } from "../../lib/fr/news";
+import { shareImage } from "../../lib/share-image";
 
 const DESCRIPTION =
   "Étapes, événements et analyses de Spectral Flow : capteurs quantiques à diamant, et une navigation fiable sans GPS.";
 
-const OG_IMAGE = {
-  url: "/opengraph-image",
-  width: 1200,
-  height: 630,
-  alt: `${BRAND} · Capteurs quantiques à diamant`,
-};
+const OG_IMAGE = shareImage("fr", "news", `${BRAND} · Actualités`);
 
 export const metadata: Metadata = {
   title: "Actualités",
@@ -71,7 +67,7 @@ const MOIS: Record<string, string> = {
 const moisFr = (label: string) => label.replace(/\b[A-Z][a-z]+\b/g, (m) => MOIS[m] ?? m);
 
 /* Featured entries, shown as cards above the full list. */
-const FEATURED_SLUGS = ["first-mobile-prototype-designed", "contested-satellite-navigation"];
+const FEATURED_SLUGS = ["two-roles-open-2027", "european-project-selected"];
 const FEATURED = FEATURED_SLUGS.map((slug) => getPost(slug)).filter((p): p is Post => Boolean(p));
 
 /* The full list, grouped by month. POSTS is sorted newest first, so each
@@ -84,7 +80,7 @@ const MONTHS: Month[] = POSTS.reduce<Month[]>((acc, p) => {
     last.posts.push(p);
     if (!last.tags.includes(p.tag)) last.tags.push(p.tag);
   } else {
-    acc.push({ key, label: moisFr(p.dateLabel), posts: [p], tags: [p.tag] });
+    acc.push({ key, label: moisFr(p.dateLabel).replace(/^./, (c) => c.toUpperCase()), posts: [p], tags: [p.tag] });
   }
   return acc;
 }, []);
@@ -211,9 +207,8 @@ export default function News() {
             <Link href="/fr/events" className="textlink">
               Où nous rencontrer <span>→</span>
             </Link>
-            <Link href="/press" hrefLang="en" className="textlink">
-              Dossier de presse
-              <span className="sr-only"> (en anglais)</span> <span>→</span>
+            <Link href="/fr/press" className="textlink">
+              Dossier de presse <span aria-hidden>→</span>
             </Link>
             <Link href="/fr/contact" className="btn-ghost">
               Nous contacter <span>→</span>

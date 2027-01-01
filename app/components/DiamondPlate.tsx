@@ -14,7 +14,7 @@ const CY = 522;
 
 export default function DiamondPlate({
   aspect = "16/10",
-  sizes = "(min-width: 768px) 50vw, 100vw",
+  sizes = "(min-width: 1024px) 50vw, 100vw",
   caption,
   className = "",
   lang = "en",

@@ -1,4 +1,4 @@
-// fr-source: app/lib/events.ts sha256:e8c0a33022de4748
+// fr-source: app/lib/events.ts sha256:af94ec6f8219340f
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 
 /**
@@ -49,18 +49,18 @@ const COUNTRY: Record<string, string> = {
 const TEXT: Record<string, { blurb: string; ask?: string; name?: string; logoAlt?: string }> = {
   "tech-tour-quantum-defence-2026": {
     blurb:
-      "Nous avons été sélectionnés pour présenter notre projet à des investisseurs et à des experts des technologies quantiques et de défense. Demandez-nous la mission de démonstration en direct.",
+      "Nous avons présenté notre projet à des investisseurs et à des experts des technologies quantiques et de défense.",
     ask: "Retrouvez-nous à Berlin",
   },
   "blue-day-maritime-spatial-2026": {
     name: "Blue Day Maritime & Spatial",
     blurb:
-      "Une journée consacrée au spatial pour le monde maritime, organisée par le CNES, le GICAN, le GIFAS, le pôle SAFE et le Pôle Mer Bretagne Atlantique. Nous y parlons de navigation magnétique quantique en mer et dans l’espace.",
+      "Une journée consacrée au spatial pour le monde maritime, organisée par le Pôle Mer Bretagne Atlantique avec le CNES, le GICAN et le pôle SAFE. Nous y avons parlé de navigation magnétique quantique en mer et dans l’espace.",
     ask: "Retrouvez-nous à Paris",
   },
   "rencontres-du-spatial-region-sud-2026": {
     blurb:
-      "La communauté spatiale de la Région Sud se retrouve à Cannes. Demandez-nous de piloter avec vous le profil spatial de notre mission de démonstration.",
+      "Nous avons retrouvé la communauté spatiale de la Région Sud à Cannes.",
     ask: "Retrouvez-nous à Cannes",
     logoAlt: "Pôle SAFE",
   },

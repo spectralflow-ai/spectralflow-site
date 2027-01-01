@@ -26,10 +26,10 @@ const WORDS = {
     step: "Step",
   },
   fr: {
-    resAria: "La lumière verte entre dans un diamant et la lumière rouge en sort, pendant que des micro-ondes excitent le défaut. En dessous, la lueur rouge en fonction de la fréquence micro-onde montre deux creux. La courbe en tirets correspond à un champ plus faible ; dans un champ plus fort, les creux s’écartent.",
+    resAria: "La lumière verte entre dans un diamant et la lumière rouge en sort, pendant que des micro-ondes agissent sur le spin du défaut. En dessous, la lueur rouge en fonction de la fréquence micro-onde montre deux creux. La courbe en tirets correspond à un champ plus faible ; dans un champ plus fort, les creux s’écartent.",
     cohAria: "Un spin dessiné comme une flèche qui tourne autour de la direction du champ magnétique, comme une toupie. En dessous, son oscillation dans le temps reste régulière au début, puis s’atténue : cette atténuation est la perte de cohérence.",
-    reliefAlt: "Lignes de niveau d’un relief magnétique, traversé par une route bleue.",
-    reliefCap: "Illustration : un relief magnétique, et une route qui le traverse.",
+    reliefAlt: "Lignes de niveau d’un relief magnétique, traversé par une trajectoire bleue.",
+    reliefCap: "Illustration : un relief magnétique, et une trajectoire qui le traverse.",
     microwaves: "micro-ondes",
     green: "lumière verte",
     red: "lueur rouge",
@@ -156,14 +156,14 @@ function Resonance({ t }: { t: Words }) {
           key={dy}
           x1={cx + d + 6}
           y1={cy + dy * 0.3}
-          x2={cx + d + 62}
+          x2={cx + d + 50}
           y2={cy + dy}
           stroke={GLOW}
           strokeWidth="1.8"
           strokeLinecap="round"
         />
       ))}
-      <text x={cx + d + 68} y={cy + 4} fontSize="13" fontWeight="600" fill={GLOW} fontFamily={FONT}>
+      <text x={cx + d + 56} y={cy + 4} fontSize="13" fontWeight="600" fill={GLOW} fontFamily={FONT}>
         {t.red}
       </text>
 
@@ -183,8 +183,8 @@ function Resonance({ t }: { t: Words }) {
 
       {/* reference: a weaker field, with its legend */}
       <path d={GLOW_REF} fill="none" stroke={MUT} strokeWidth="1.2" strokeDasharray="3 4" />
-      <line x1={44} y1={190.5} x2={62} y2={190.5} stroke={MUT} strokeWidth="1.2" strokeDasharray="3 4" />
-      <text x={68} y={195} fontSize="13" fontWeight="500" fill={MUT} fontFamily={FONT}>
+      <line x1={14} y1={190.5} x2={32} y2={190.5} stroke={MUT} strokeWidth="1.2" strokeDasharray="3 4" />
+      <text x={38} y={195} fontSize="13" fontWeight="500" fill={MUT} fontFamily={FONT}>
         {t.weaker}
       </text>
 
@@ -432,13 +432,15 @@ export default function Principle({
             {s.n}
           </p>
           <div className="md:grid md:grid-cols-2 md:gap-8 md:items-start lg:block">
-            <div className="max-w-[420px] mb-6 md:mb-0 lg:mb-7">{s.media}</div>
+            {/* The first picture has a two-line caption: the two drawings keep the same
+                room under them, so the three titles sit on one line. */}
+            <div className={`max-w-[420px] mb-6 md:mb-0 lg:mb-7 ${s.n === "01" ? "" : "lg:pb-12"}`}>{s.media}</div>
             <div>
               <Heading
                 className="display text-2xl font-semibold tracking-tight mb-3"
                 style={{ color: "var(--text-primary)" }}
               >
-                <span className="sr-only">{`${t.step} ${Number(s.n)}${lang === "fr" ? " : " : ": "}`}</span>
+                <span className="sr-only">{`${t.step} ${Number(s.n)}${lang === "fr" ? " : " : ": "}`}</span>
                 {s.title}
               </Heading>
               <p className="text-[15px] leading-7" style={{ color: "var(--text-secondary)" }}>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Prose, Eyebrow, H2, Body, PageHeader } from "../../components/kit";
 import { BRAND, SITE_URL, SHARE_IMAGE } from "../../lib/facts";
+import { languages } from "../../lib/i18n";
 
 /* ----- Metadata ------------------------------------------------------ */
 
@@ -12,7 +13,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: "Glossary",
   description: DESCRIPTION,
-  alternates: { canonical: PAGE_PATH },
+  alternates: { canonical: PAGE_PATH, languages: languages(PAGE_PATH) },
   openGraph: {
     images: [SHARE_IMAGE],
     title: `Glossary · ${BRAND}`,
@@ -71,7 +72,7 @@ const GROUPS: Group[] = [
       {
         id: "jamming",
         term: "Jamming",
-        def: "Radio noise transmitted on satellite navigation frequencies, deliberately or not. It drowns the satellite signal: the receiver loses its position and, in general, knows that it has lost it.",
+        def: "Radio noise transmitted on purpose on satellite navigation frequencies. It drowns the satellite signal: the receiver loses its position and, in general, knows that it has lost it. The same effect without intent is called interference.",
         see: ["spoofing", "gnss"],
         more: { href: "/applications/navigation#problem", label: "The problem" },
       },
@@ -92,7 +93,7 @@ const GROUPS: Group[] = [
       {
         id: "drift",
         term: "Drift",
-        def: "The error an inertial unit accumulates when nothing outside corrects it. A fix from another source, satellite or magnetic, pulls the estimate back. Our instrument completes the inertial unit, it does not replace it.",
+        def: "The error an inertial unit accumulates when nothing outside corrects it. A fix from another source, satellite or magnetic, pulls the estimate back. Our instrument is designed to complement the inertial unit, not to replace it.",
         see: ["inertial-navigation", "magnetic-navigation"],
       },
     ],
@@ -195,7 +196,7 @@ const GROUPS: Group[] = [
       {
         id: "spin-coherence",
         term: "Spin coherence",
-        def: "How long a spin keeps a well-defined rhythm, like a spinning top before it starts to wobble. The longer the coherence, the finer the field a sensor can resolve. It is limited by everything around the spin: other spins, impurities, strain in the crystal and its surface.",
+        def: "The ability of a spin to keep a well-defined rhythm, like a spinning top before it starts to wobble. The longer it lasts, the finer the field a sensor can resolve. It is limited mainly by the magnetic noise of other spins, in the crystal and at its surface.",
         see: ["nv-centre", "diamond-lattice"],
       },
       {
@@ -222,7 +223,7 @@ const GROUPS: Group[] = [
       {
         id: "integrity",
         term: "Integrity",
-        def: "The ability of a navigation system to warn in time when its output should not be trusted. In aviation it is a requirement in its own right, next to accuracy, continuity and availability. Our instrument is designed to say when not to trust it.",
+        def: "The ability of a navigation system to warn in time when its output should not be trusted. In aviation it is a requirement in its own right, alongside accuracy, continuity and availability. Our instrument is designed to say when not to trust it.",
         see: ["error-bound", "spoofing"],
         more: { href: "/applications/navigation#bound", label: "The error bound" },
       },
@@ -350,7 +351,7 @@ export default function GlossaryPage() {
       <PageHeader
         eyebrow="Glossary"
         title="The terms of quantum navigation."
-        intro="From satellite jamming to the spin of a defect in diamond: the words we use, defined in plain terms. Each entry links to related terms and to the page where we use it."
+        intro="From satellite jamming to the spin of a defect in diamond: the words we use, defined in plain terms. Each entry links to related terms and, where there is one, to the page that explains it."
       />
 
       {/* Index */}

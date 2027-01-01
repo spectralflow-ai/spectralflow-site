@@ -1,4 +1,4 @@
-// fr-source: app/lib/facts.ts sha256:b0e74a9eac369160
+// fr-source: app/lib/facts.ts sha256:acd913ef908bcc4e
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 
 /**
@@ -27,7 +27,6 @@ export {
   LEGAL_NAME,
   LINKEDIN_URL,
   PATENT_APPLICATIONS,
-  PATENT_FAMILIES,
   RCS,
   REGISTERED,
   SIREN,
@@ -69,6 +68,7 @@ export const BRAND_LINE = `${BRAND} · ${DESCRIPTOR}`;
 /** L'image de partage du site, avec son texte alternatif en français. */
 export const SHARE_IMAGE = {
   ...SHARE_IMAGE_EN,
+  url: "/og/fr/home",
   alt: `${BRAND_LINE}. D’abord, une navigation fiable sans GPS.`,
 };
 
@@ -82,9 +82,6 @@ export const PATENT_LINE = "Demandes de brevet déposées en 2026";
 /** Détail daté, pour la page Société, la presse et les actualités. */
 export const PATENT_DETAIL =
   "Dix-huit demandes de brevet déposées en 2026 : seize demandes provisoires au Royaume-Uni et deux en France.";
-
-/** @deprecated conservé tant que toutes les pages n'ont pas migré. Utiliser PATENT_LINE. */
-export const PATENT_FAMILIES_LABEL = PATENT_LINE;
 
 /* ----- Stade ----------------------------------------------------------- */
 

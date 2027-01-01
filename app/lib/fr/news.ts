@@ -1,4 +1,4 @@
-// fr-source: app/lib/news.ts sha256:6ac91a83582a03c9
+// fr-source: app/lib/news.ts sha256:3722ae7e71571944
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 
 /**
@@ -72,7 +72,7 @@ const TEXT: Record<string, PostText> = {
       "Retenu en décembre 2026, le projet couvre les mesures sur notre premier prototype, une feuille de route technique et un plan pour produire le capteur en Europe.",
     body: [
       "Notre projet européen a été retenu en décembre 2026. Sa convention est en préparation.",
-      "Le projet est civil. Il couvre les campagnes de mesure sur notre premier prototype mobile, une feuille de route technique établie avec de futurs utilisateurs et des fabricants, et un plan pour produire le capteur en Europe.",
+      "Le projet est purement civil. Il couvre les campagnes de mesure sur notre premier prototype mobile, une feuille de route technique établie avec de futurs utilisateurs et des fabricants, et un plan pour produire le capteur en Europe.",
       "Il fait suite à notre premier financement public, acquis en 2026. L’assemblage du prototype est en cours.",
     ],
     ctaLabel: "Où nous en sommes",
@@ -97,6 +97,7 @@ const TEXT: Record<string, PostText> = {
       "Son premier rôle est de vérifier, sous les contraintes d’un instrument qui se déplace, que rien n’a été oublié entre la simulation et le matériel.",
       "Le logiciel de navigation a déjà effectué des missions complètes en simulation. Ici, c’est le logiciel qui attend le matériel, et non l’inverse.",
       "Ses pièces sont en commande et son assemblage commence en décembre. Viendront ensuite les premières mesures, puis les essais en mouvement.",
+      "Mise à jour, janvier 2027 : le prototype est en cours d’assemblage. Les premières mesures sont prévues au premier semestre 2027.",
     ],
     ctaLabel: "Où nous en sommes",
   },
@@ -106,19 +107,19 @@ const TEXT: Record<string, PostText> = {
       "Spectral Flow a été sélectionnée pour présenter son projet au Tech Tour Quantum & Defence 2026, à Berlin les 8 et 9 octobre.",
     body: [
       "Spectral Flow a été sélectionnée pour présenter son projet au Tech Tour Quantum & Defence 2026, qui se tient à Berlin les 8 et 9 octobre.",
-      "Le Tech Tour met en relation des jeunes entreprises sélectionnées avec des investisseurs et des groupes industriels. Nous y présenterons une navigation fiable sans GPS : un instrument conçu pour lire le champ magnétique de la Terre et rendre chaque position avec sa borne d’erreur.",
+      "Le Tech Tour met en relation des jeunes entreprises sélectionnées avec des investisseurs et des groupes industriels. Nous y présenterons une navigation fiable sans GPS : un instrument conçu pour lire le champ magnétique de la Terre et donner chaque position avec sa borne d’erreur.",
       "Nous cherchons des partenaires de programme : intégrateurs de navigation, laboratoires de recherche et investisseurs qui apportent un programme. Si vous êtes à Berlin, demandez-nous la mission de démonstration en direct.",
     ],
-    ctaLabel: "Retrouvez-nous à Berlin",
+    ctaLabel: "Nous écrire",
   },
   "eighteen-patent-applications": {
     title: "Dix-huit demandes de brevet déposées en 2026",
-    excerpt: "En septembre 2026, nous avons déposé deux nouvelles demandes de brevet, en France.",
+    excerpt: "Deux nouvelles demandes de brevet ont été déposées en France en septembre 2026.",
     body: [
-      "En septembre 2026, nous avons déposé deux nouvelles demandes de brevet, en France.",
-      "Cela porte à dix-huit le nombre de demandes de brevet déposées en 2026 : seize demandes provisoires au Royaume-Uni et deux en France. Leur contenu reste confidentiel jusqu’à leur publication.",
+      "Deux nouvelles demandes de brevet ont été déposées en France en septembre 2026.",
+      "Cela porte à dix-huit le nombre de demandes de brevet déposées en 2026 : seize demandes provisoires au Royaume-Uni et deux en France.",
     ],
-    ctaLabel: "Nos demandes de brevet",
+    ctaLabel: "Les demandes de brevet",
   },
   "position-and-its-error-bound": {
     title: "Une position ne vaut que par sa borne d’erreur",
@@ -127,7 +128,7 @@ const TEXT: Record<string, PostText> = {
     body: [
       "La navigation magnétique a déjà été essayée en vol. Plusieurs équipes ont montré que la lecture du champ magnétique de la Terre peut corriger la position d’un véhicule sans satellites. La question n’est plus de savoir si cela fonctionne.",
       "La question ouverte est celle de la confiance. Une position seule laisse le pilote, ou le pilote automatique, deviner jusqu’à quel point s’y fier. Ce qui compte n’est pas la précision du système un bon jour. C’est de combien la position peut être fausse, à l’instant.",
-      "L’aviation civile fonctionne déjà ainsi avec la navigation par satellite. Pour une approche aux instruments, le récepteur calcule un niveau de protection : une borne que l’erreur de sa position ne devrait dépasser qu’avec une probabilité très faible et spécifiée. L’approche n’est disponible que si cette borne convient à l’opération. La navigation magnétique a besoin de la même discipline.",
+      "L’aviation civile fonctionne déjà ainsi avec la navigation par satellite. Pour une approche guidée par satellite, le récepteur calcule un niveau de protection : une borne que l’erreur de sa position ne devrait dépasser qu’avec une probabilité très faible et spécifiée. L’approche n’est disponible que si cette borne convient à l’opération. La navigation magnétique a besoin de la même discipline.",
       "Nous concevons notre instrument autour de cette idée. Chaque recalage s’accompagne de sa borne d’erreur, calculée à chaque instant. Intégrité : l’instrument dit quand il ne faut pas s’y fier.",
       "Il complète la centrale inertielle, il ne la remplace pas. Entre deux recalages, la centrale inertielle porte la position ; chaque recalage magnétique la corrige et s’accompagne de sa borne.",
       "La borne est déclarée par l’instrument lui-même. La certifier est le travail d’un programme, avec ses utilisateurs et son autorité. Tant que notre premier prototype n’est pas assemblé et essayé, ce que nous montrons est issu du modèle, calculé en simulation.",
@@ -158,7 +159,7 @@ const TEXT: Record<string, PostText> = {
     body: [
       "Nous avons participé à l’atelier Quantum Technologies for Space Exploration de l’ESA, à l’ESTEC à Noordwijk, aux côtés de la communauté européenne des capteurs quantiques.",
       "Entre les sessions, notre mission de démonstration tournait en direct sur des ordinateurs portables dans la salle : une mission complète sans navigation par satellite, recalculée dans le navigateur, chaque chiffre portant la mention « issu du modèle ».",
-      "Notre message aux échanges sur la feuille de route était simple : pour l’autonomie de l’exploration, l’intégrité compte autant que la sensibilité. Un instrument doit savoir quand se méfier de lui-même.",
+      "Notre message, lors des échanges sur la feuille de route, était simple : pour l’autonomie de l’exploration, l’intégrité compte autant que la sensibilité. Un instrument doit savoir quand se méfier de lui-même.",
       "Un capteur compact, conçu pour rejeter à bord le champ magnétique propre de l’engin spatial, pourrait réduire la longueur du mât et l’effort de propreté magnétique que les missions paient encore aujourd’hui.",
     ],
     ctaLabel: "Piloter le profil spatial",
@@ -166,10 +167,9 @@ const TEXT: Record<string, PostText> = {
   "sixteen-patent-applications": {
     title: "Seize demandes de brevet déposées",
     excerpt:
-      "Trois demandes de brevet ont été déposées en dix jours, entre fin juin et début juillet, ce qui porte le total à seize demandes provisoires au Royaume-Uni.",
+      "Trois demandes de brevet ont été déposées entre fin juin et début juillet, ce qui porte le total à seize demandes provisoires au Royaume-Uni.",
     body: [
-      "Trois demandes de brevet ont été déposées en dix jours, entre fin juin et début juillet, ce qui porte le total à seize demandes provisoires au Royaume-Uni.",
-      "Parmi elles, l’une porte sur la façon dont l’architecture de mesure rejette à bord les interférences magnétiques propres à la plateforme porteuse. Une autre porte sur la couche embarquée qui transforme le signal nettoyé en données de navigation dont le système peut se porter garant. Leur détail n’est pas public.",
+      "Trois demandes de brevet ont été déposées entre fin juin et début juillet, ce qui porte le total à seize demandes provisoires au Royaume-Uni.",
       "Mise à jour, octobre 2026 : deux autres demandes, déposées en France, ont suivi en septembre.",
     ],
   },
@@ -187,18 +187,19 @@ const TEXT: Record<string, PostText> = {
     title: "L’Instrument est public : pilotez une mission dans votre navigateur",
     excerpt: "Nos missions de démonstration sont désormais ouvertes à tous, dans le navigateur, sans créer de compte.",
     body: [
-      "Nos missions de démonstration sont désormais ouvertes à tous, dans le navigateur, sans créer de compte. Pilotez une mission complète là où les satellites ne peuvent pas aider, injectez des attaques contre votre propre instrument et voyez comment il les signale.",
-      "Chaque chiffre est recalculé en direct, le bilan de mission montre l’apport de chaque couche, et la science derrière chaque panneau est à un clic. Chaque chiffre porte la mention « issu du modèle » : c’est une simulation, encore à calibrer sur le matériel, et utile en relatif.",
+      "Nos missions de démonstration sont désormais ouvertes à tous, dans le navigateur, sans créer de compte. Pilotez une mission complète là où les satellites ne sont d’aucun secours, injectez des attaques contre votre propre instrument et voyez comment il les signale.",
+      "Chaque chiffre est recalculé en direct, le bilan de mission montre l’apport de chaque couche, et la science derrière chaque panneau est à un clic. Chaque chiffre porte la mention « issu du modèle » : c’est une simulation, encore à calibrer sur le matériel, et utile en valeurs relatives.",
+      "Mise à jour, janvier 2027 : les missions publiques sont désormais calculées à l’avance, pour s’ouvrir aussitôt.",
     ],
     ctaLabel: "Piloter l’Instrument",
   },
   "register-of-published-experiments": {
-    title: "Plus d’une centaine d’expériences publiées gardent notre simulation honnête",
+    title: "Plus de cent expériences publiées pour éprouver notre simulation",
     excerpt:
       "Notre simulation est confrontée à un registre de plus d’une centaine de résultats expérimentaux publiés.",
     body: [
       "Une simulation ne vaut que par sa confrontation avec la littérature. La nôtre est confrontée à un registre de plus d’une centaine de résultats expérimentaux publiés, choisis un à un et revérifiés à mesure que le modèle évolue.",
-      "La validation quantitative porte sur le sous-ensemble dont les conditions expérimentales sont assez bien documentées, et la liste est disponible sur demande. Quand le modèle et une expérience divergent, l’expérience l’emporte et le modèle change.",
+      "La validation quantitative porte sur le sous-ensemble dont les conditions expérimentales sont assez bien documentées, et la liste est disponible sur demande. Quand notre simulation et un résultat publié divergent, nous regardons les deux : comment l’expérience a été menée, et ce que le modèle laisse de côté. C’est ainsi que la simulation progresse.",
     ],
   },
 
@@ -209,14 +210,14 @@ const TEXT: Record<string, PostText> = {
       "Avant l’assemblage de notre premier prototype, notre capteur, tel que conçu, effectue des missions complètes en simulation.",
     body: [
       "Avant l’assemblage de notre premier prototype, notre capteur, tel que conçu, effectue des missions complètes en simulation : relief magnétique, véhicule avec ses propres interférences, modèle du capteur et filtre de navigation, de bout en bout.",
-      "Chaque chiffre porte la mention « issu du modèle ». La simulation reste à calibrer sur le matériel et elle est utile en relatif : elle fixe les objectifs de conception que vise notre programme matériel. Des sessions de simulation expertes sont proposées sur demande.",
+      "Chaque chiffre porte la mention « issu du modèle ». La simulation reste à calibrer sur le matériel et elle est utile en valeurs relatives : elle fixe les objectifs de conception que vise notre programme matériel. Des sessions de simulation expertes sont proposées sur demande.",
     ],
     ctaLabel: "Piloter une mission",
   },
   "they-compensate-we-measure": {
     title: "Rejeter le champ propre du véhicule, à bord",
     excerpt:
-      "Les magnétomètres embarqués aujourd’hui sont corrigés par des modèles de compensation ajustés à chaque véhicule. Nous concevons notre capteur pour rejeter aussi, à bord, le champ propre de la plateforme.",
+      "Les magnétomètres embarqués aujourd’hui sont le plus souvent corrigés par des modèles de compensation ajustés à chaque véhicule. Nous concevons notre capteur pour rejeter aussi, à bord, le champ propre de la plateforme.",
     body: [
       "Les magnétomètres embarqués aujourd’hui sont le plus souvent corrigés par des modèles de compensation ajustés à chaque véhicule, une méthode éprouvée de longue date dans les levés aéroportés.",
       "Nous ajoutons une seconde ligne de défense : un capteur conçu pour rejeter à bord le champ magnétique propre de la plateforme, afin qu’il reste moins à corriger pour le modèle.",

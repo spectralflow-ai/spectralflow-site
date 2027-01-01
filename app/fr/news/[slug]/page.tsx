@@ -1,4 +1,4 @@
-// fr-source: app/(en)/news/[slug]/page.tsx sha256:b25bbafaaf14e39f
+// fr-source: app/(en)/news/[slug]/page.tsx sha256:9634dfd6ac23a55a
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -12,15 +12,12 @@ import { getSource, type ContextSource } from "../../../lib/fr/facts";
 import { POST_SLUGS } from "../../../lib/news";
 import { getPost, relatedPosts, type Post, type PostTag } from "../../../lib/fr/news";
 import { frHref } from "../../../lib/i18n";
+import { shareImage } from "../../../lib/share-image";
 
 const CONTAINER = "max-w-6xl mx-auto px-6 md:px-8";
 
-const OG_IMAGE = {
-  url: "/opengraph-image",
-  width: 1200,
-  height: 630,
-  alt: `${BRAND} · Capteurs quantiques à diamant`,
-};
+/** Each article has its own share card: its title on the house layout (app/lib/share-cards.ts). */
+const ogImage = (post: Post) => shareImage("fr", post.slug, `${BRAND} · ${post.title}`);
 
 /** The tag of one entry, as printed. */
 const TAG_FR: Record<PostTag, string> = {
@@ -86,13 +83,13 @@ export async function generateMetadata({
       publishedTime: post.date,
       modifiedTime: post.updated ?? post.date,
       section: TAG_FR[post.tag],
-      images: [OG_IMAGE],
+      images: [ogImage(post)],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.excerpt,
-      images: [OG_IMAGE.url],
+      images: [ogImage(post).url],
     },
   };
 }
@@ -120,13 +117,13 @@ function articleJsonLd(post: Post) {
         inLanguage: "fr",
         url,
         mainEntityOfPage: url,
-        image: [abs(OG_IMAGE.url)],
+        image: [abs(ogImage(post).url)],
         author: { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: BRAND, url: SITE_URL },
         publisher: {
           "@type": "Organization",
           "@id": `${SITE_URL}/#org`,
           name: BRAND,
-          logo: { "@type": "ImageObject", url: abs("/icon.svg") },
+          logo: { "@type": "ImageObject", url: abs("/press/spectral-flow-mark-1024.png") },
         },
         isPartOf: { "@id": `${SITE_URL}/#website` },
       },
@@ -252,7 +249,7 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
               {post.visual === "gnss-map" && (
                 <section aria-labelledby="map-heading">
                   <h2 id="map-heading" className="eyebrow mb-5">
-                    Carte en direct des interférences probables
+                    Carte quotidienne des interférences probables
                   </h2>
                   <GnssMap locale="fr" />
                 </section>
@@ -271,7 +268,7 @@ export default async function Article({ params }: { params: Promise<{ slug: stri
                       hrefLang={ctaInEnglish ? "en" : undefined}
                       className="btn-ghost"
                     >
-                      {post.cta.label}
+                      {post.cta.label} <span aria-hidden>→</span>
                       {ctaInstrument && " (en anglais)"}
                       {ctaEnglishHint && <span className="sr-only"> (en anglais)</span>}{" "}
                       <span aria-hidden>→</span>

@@ -4,15 +4,16 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "../../../components/Reveal";
-import Steps from "../../../components/Steps";
+import Film from "../../../components/Film";
+import FieldImage from "../../../components/FieldImage";
+import { StoryPlates } from "../../../components/NavStory";
 import GnssMap from "../../../components/GnssMap";
 import ErrorBound from "../../../components/ErrorBound";
 import SourceNote from "../../../components/SourceNote";
 import DuotonePhoto from "../../../components/DuotonePhoto";
 import DuotoneClip from "../../../components/DuotoneClip";
 import NewsCard from "../../../components/NewsCard";
-import VerticalGlyph from "../../../components/VerticalGlyph";
-import { Prose, Cinema, Plate, Eyebrow, H2, Lead, Body } from "../../../components/kit";
+import { Prose, Cinema, Eyebrow, H2, Lead, Body } from "../../../components/kit";
 import {
   BRAND,
   FACTS_AS_OF,
@@ -23,6 +24,7 @@ import {
   type ContextSource,
 } from "../../../lib/facts";
 import { getPost, type Post } from "../../../lib/news";
+import { shareImage } from "../../../lib/share-image";
 
 /* ----- Metadata ------------------------------------------------------ */
 
@@ -36,14 +38,8 @@ const DESCRIPTION =
 const SHARE_DESCRIPTION =
   "Spectral Flow designs diamond quantum magnetometers for navigation where satellite positioning cannot be trusted. The instrument reads the Earth's magnetic field, matches it to a map and returns each position with its error bound.";
 
-/** This page's share image (app/applications/navigation/opengraph-image.tsx), named here: a page in a route group does not inherit it. */
-const OG_IMAGE = {
-  url: `${PAGE_PATH}/opengraph-image`,
-  width: 1200,
-  height: 630,
-  alt: `${BRAND} · Navigation that knows how wrong it can be.`,
-  type: "image/png",
-};
+/** This page's own share card (app/lib/share-cards.ts). */
+const OG_IMAGE = shareImage("en", "navigation", `${BRAND} · Navigation that knows how wrong it can be.`);
 
 export const metadata: Metadata = {
   title: META_TITLE,
@@ -103,7 +99,7 @@ const BOUND_POINTS = [
   },
   {
     t: "Integrity",
-    d: "The instrument says when not to trust it, instead of passing on a confident error.",
+    d: "The instrument is designed to say when not to trust it, instead of passing on an error as if it were sound.",
   },
   {
     t: "Declared by the instrument",
@@ -120,7 +116,7 @@ const HOW_STEPS = [
   {
     n: "02",
     t: "Reject",
-    d: "The vehicle carries its own magnetic field: motors, currents, steel. The instrument rejects it on board, in real time.",
+    d: "The vehicle carries its own magnetic field: motors, currents, steel. The instrument is designed to reject it on board, in real time.",
   },
   {
     n: "03",
@@ -136,7 +132,7 @@ const HOW_STEPS = [
 
 const HOW_POINTS = [
   {
-    t: "Completes the inertial unit",
+    t: "Complements the inertial unit",
     d: "The inertial unit gives a smooth, continuous estimate. Each magnetic fix pulls its drift back.",
   },
   {
@@ -166,7 +162,7 @@ const SITUATIONS: Situation[] = [
   {
     label: "Survey and exploration",
     title: "A bounded position for every reading.",
-    body: "An airborne magnetic survey is only as good as the position of each reading and the quiet of the platform. The instrument is designed for both: it rejects the aircraft's own field on board and keeps each position within its bound, including where satellite positioning is lost.",
+    body: "An airborne magnetic survey is only as good as the position of each reading and the magnetic quiet of the aircraft. The instrument is designed to help with both: to reject the aircraft's own field on board, and to keep each position within its bound, including where satellite positioning is lost.",
     status: ["Mission demo available", "Model-derived"],
     photo: {
       src: "/img/v3/survey-drone.webp",
@@ -178,7 +174,7 @@ const SITUATIONS: Situation[] = [
   {
     label: "At sea",
     title: "Out of reach of satellites, still inside the field.",
-    body: "Ships report interference with satellite positioning in several sea areas, and the drones that survey ports and coasts rely on it too. Under water, satellite signals never arrive at all. The Earth's magnetic field reaches all of them.",
+    body: "Ships report interference with satellite positioning in several sea areas. The drones that survey ports and coasts depend on satellites too. Under water, satellite signals do not arrive at all. The Earth's magnetic field is present in all of these places.",
     status: ["In our design scope", "No mission demo yet"],
     photo: {
       src: "/img/v3/port-drone.webp",
@@ -201,7 +197,7 @@ const SITUATIONS: Situation[] = [
   {
     label: "In space",
     title: "Beyond the reach of satellite navigation.",
-    body: "No navigation satellite orbits Mars. Its crust keeps a fossil magnetic field in places, and our mission demo flies a scout on it.",
+    body: "No navigation satellite orbits Mars. Its crust keeps a fossil magnetic field in places, and our mission demo flies a scout that navigates by it.",
     status: ["Mission demo available", "Model-derived"],
     photo: {
       src: "/img/v3/smallsat.webp",
@@ -223,7 +219,7 @@ const OFFERS = [
   },
   {
     t: "Expert simulation sessions",
-    d: "Your mission flown end to end in our simulation, with us. The simulation is still being calibrated: it is useful in relative terms, to compare options, not to promise a figure.",
+    d: "Your mission flown end to end in our simulation, with us. The simulation is still to be calibrated against hardware: it is useful in relative terms, to compare options, not to promise a figure.",
   },
 ];
 
@@ -242,12 +238,12 @@ const FAQ: FaqItem[] = [
   },
   {
     q: "Does it replace the inertial unit?",
-    a: "No. It completes the inertial unit, it does not replace it. The inertial unit gives a smooth, continuous estimate that drifts with time. Each magnetic fix corrects that drift, and each fix comes with its error bound.",
+    a: "No. It complements the inertial unit; it does not replace it. The inertial unit gives a smooth, continuous estimate that drifts with time. Each magnetic fix corrects that drift, and each fix comes with its error bound.",
   },
   {
     q: "Can it be spoofed?",
-    a: "It is passive: it reads the Earth's own field and needs no external signal. That does not make it immune. A magnetic source placed nearby can disturb a magnetometer. The instrument is designed to detect that and say so. In our mission demo, you can play that attack yourself.",
-    link: { href: "/instrument", label: "Play the attack in the mission demo" },
+    a: "It is passive: it reads the Earth's own field and needs no external signal. That does not make it immune. A magnetic source placed nearby can disturb a magnetometer. The instrument is designed to detect that and say so. You can try that attack yourself in our mission demo.",
+    link: { href: "/instrument", label: "Try the attack in the mission demo" },
   },
   {
     q: "What limits it?",
@@ -255,11 +251,11 @@ const FAQ: FaqItem[] = [
   },
   {
     q: "What do you sell today?",
-    a: "Studies and programme work, not units. We offer feasibility and integration studies on your mission profile and expert simulation sessions, and we look for programmes to join with navigation integrators and programme owners. Units come after, from those programmes.",
+    a: "Studies and programme work, not units. We offer feasibility and integration studies on your mission profile and expert simulation sessions, and we look for programmes to join with navigation integrators and programme owners. Units will follow from those programmes.",
   },
   {
     q: "Where are you today?",
-    a: `As of ${FACTS_AS_OF}, ${lowerFirst(STAGE_LINE)} The full navigation chain is flown end to end in simulation, and every result we show is model-derived. ${PATENT_DETAIL}`,
+    a: `As of ${FACTS_AS_OF}, ${lowerFirst(STAGE_LINE)} First measurements are planned for the first half of 2027. The full navigation chain is flown end to end in simulation, and every result we show is model-derived. ${PATENT_DETAIL}`,
   },
 ];
 
@@ -382,12 +378,12 @@ export default function NavigationPage() {
 
       {/* On this page */}
       <nav aria-label="On this page" className="hairline">
-        <ul className="max-w-6xl mx-auto px-6 md:px-8 py-5 flex flex-wrap gap-x-7 gap-y-3">
+        <ul className="max-w-6xl mx-auto px-6 md:px-8 py-5 flex flex-wrap gap-x-6 gap-y-2">
           {ON_THIS_PAGE.map((j) => (
             <li key={j.id}>
               <a
                 href={`#${j.id}`}
-                className="text-sm font-medium transition-colors text-[color:var(--text-secondary)] hover:text-[color:var(--text-primary)]"
+                className="text-sm transition-colors text-[color:var(--muted)] hover:text-[color:var(--text-primary)]"
               >
                 {j.label}
               </a>
@@ -400,11 +396,11 @@ export default function NavigationPage() {
       <Cinema id="problem">
         <Reveal>
           <Eyebrow>The problem</Eyebrow>
-          <H2 className="max-w-3xl mb-6">Satellite navigation is now a contested signal.</H2>
+          <H2 className="max-w-3xl mb-6">Satellite signals are now contested.</H2>
           <Lead className="max-w-3xl">
             Jamming and spoofing of satellite navigation now affect whole regions around conflict
             zones, among them the Baltic Sea, the Black Sea, the eastern Mediterranean and the
-            Middle East. The live map below is rebuilt every day from aircraft data.
+            Middle East. The map below is rebuilt every day from aircraft data.
           </Lead>
           <SourceNote
             org="EASA, Safety Information Bulletin 2022-02R4"
@@ -478,8 +474,8 @@ export default function NavigationPage() {
           </Reveal>
           <Reveal delay={100}>
             <Lead>
-              We return each position with its error bound: the radius the true position is
-              designed to stay inside, at a stated risk.
+              Each position comes with its error bound: a radius designed to contain the true
+              position, at a stated risk.
             </Lead>
             <Body className="mt-4">
               Between magnetic fixes the bound widens, as the inertial unit drifts. At each fix it
@@ -529,13 +525,7 @@ export default function NavigationPage() {
             </Body>
           </Reveal>
           <Reveal delay={120}>
-            <Plate caption="Readings along the track, matched to the magnetic map, give a fix.">
-              <div role="img" aria-label="A vehicle matches its magnetometer readings against a magnetic map to correct its position.">
-                <div aria-hidden="true">
-                  <VerticalGlyph slug="navigation" />
-                </div>
-              </div>
-            </Plate>
+            <FieldImage slug="navigation" captioned rounded sizes="(min-width: 1024px) 46vw, 100vw" />
           </Reveal>
         </div>
 
@@ -549,7 +539,7 @@ export default function NavigationPage() {
         </Reveal>
 
         <div className="mt-16 md:mt-24">
-          <Steps
+          <StoryPlates
             eyebrow="Four stages"
             title={
               <>
@@ -558,7 +548,8 @@ export default function NavigationPage() {
                 to a bounded fix.
               </>
             }
-            lead="It completes the inertial unit, it does not replace it."
+            lead="The instrument complements the inertial unit; it does not replace it."
+            aside={<Film />}
             steps={HOW_STEPS}
           />
         </div>
@@ -665,7 +656,7 @@ export default function NavigationPage() {
               Discuss a programme <span aria-hidden>→</span>
             </Link>
             <p className="text-[15px] leading-7" style={{ color: "var(--muted)" }}>
-              Units come after, from the programmes.
+              Units will follow from those programmes.
             </p>
           </div>
         </Reveal>
@@ -743,7 +734,7 @@ export default function NavigationPage() {
               Fly a mission <span aria-hidden>→</span>
             </Link>
             <Link href="/contact" className="btn-ghost self-start">
-              Contact us
+              Contact us <span aria-hidden>→</span>
             </Link>
           </div>
           <p className="text-[15px] leading-7 mt-12" style={{ color: "var(--text-secondary)" }}>

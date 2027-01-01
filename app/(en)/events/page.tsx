@@ -125,7 +125,7 @@ export default function EventsPage() {
       <PageHeader
         eyebrow="Events"
         title="Where to meet us."
-        intro="We take our mission demo to the events below. Meet us there to fly a mission together, or to talk about a programme."
+        intro="We take our mission demo to industry and research events. To fly a mission together, or to talk about a programme, write to us."
       />
 
       {/* Upcoming */}
@@ -158,10 +158,10 @@ export default function EventsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-16 items-start">
           <Reveal>
             <Eyebrow>Meet us</Eyebrow>
-            <H2 className="mb-6">Book a time before the day.</H2>
+            <H2 className="mb-6">Arrange a meeting.</H2>
             <Lead className="mb-8">
-              Write to us with the event, your organisation and what you work on. We will propose a
-              time and bring the demo.
+              Tell us about your organisation and what you work on. We will propose a time and bring
+              the demo.
             </Lead>
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
               <Link href="/contact" className="btn-primary self-start">

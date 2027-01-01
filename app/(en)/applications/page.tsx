@@ -3,8 +3,8 @@ import { languages } from "../../lib/i18n";
 import Link from "next/link";
 import Reveal from "../../components/Reveal";
 import VerticalIcon from "../../components/VerticalIcon";
-import VerticalGlyph from "../../components/VerticalGlyph";
-import { Prose, Cinema, Plate, Eyebrow, H2, Lead, Body, PageHeader } from "../../components/kit";
+import FieldImage from "../../components/FieldImage";
+import { Prose, Cinema, Eyebrow, H2, Lead, Body, PageHeader } from "../../components/kit";
 import {
   ADJACENT_VERTICALS,
   FLAGSHIP_VERTICAL,
@@ -140,7 +140,7 @@ export default function Applications() {
                 Explore navigation <span aria-hidden>→</span>
               </Link>
               <Link href="/instrument" className="btn-ghost">
-                Fly a mission
+                Fly a mission <span aria-hidden>→</span>
               </Link>
             </div>
             <Link href={`${navHref}#problem`} className="textlink mt-6">
@@ -149,9 +149,7 @@ export default function Applications() {
           </Reveal>
 
           <Reveal delay={120}>
-            <Plate caption={nav.glyphCaption}>
-              <VerticalGlyph slug={nav.slug} />
-            </Plate>
+            <FieldImage slug={nav.slug} dark captioned rounded sizes="(min-width: 1024px) 46vw, 100vw" />
           </Reveal>
         </div>
       </Cinema>
@@ -187,12 +185,11 @@ export default function Applications() {
             <Reveal key={v.slug} delay={i * 80} className="h-full">
               <Link
                 href={verticalHref(v.slug)}
-                className="card p-6 md:p-7 h-full flex flex-col gap-3 group"
+                className="card h-full flex flex-col overflow-hidden group"
               >
-                <div className="flex items-center gap-2.5">
-                  <VerticalIcon slug={v.slug} />
-                  <p className="eyebrow">{v.navLabel}</p>
-                </div>
+                <FieldImage slug={v.slug} sizes="(min-width: 768px) 33vw, 100vw" />
+                <div className="p-6 md:p-7 flex-1 flex flex-col gap-3">
+                <p className="eyebrow">{v.navLabel}</p>
                 <h3
                   className="display text-xl font-semibold"
                   style={{ color: "var(--text-primary)" }}
@@ -206,9 +203,10 @@ export default function Applications() {
                     {v.horizon.note}
                   </p>
                 </div>
-                <span className="textlink pt-1" style={{ color: "var(--text-primary)" }}>
+                <span className="textlink pt-1">
                   Explore {v.navLabel.toLowerCase()} <span aria-hidden>→</span>
                 </span>
+                </div>
               </Link>
             </Reveal>
           ))}

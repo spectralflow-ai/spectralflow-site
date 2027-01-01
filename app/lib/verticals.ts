@@ -78,7 +78,7 @@ const APPLICATION_PAGES: ApplicationPage[] = [
     title: "Diamond sensors for molecules and living cells.",
     tagline: "Chip-scale NMR of molecules, and the magnetic noise of free radicals in living cells.",
     intro:
-      "The NV centres we develop for navigation can also read biology, in two ways: nuclear magnetic resonance of molecules on a diamond surface, and relaxometry, which follows free-radical activity inside living cells.",
+      "NV centres, the defects in diamond that we use for navigation, can also read biology, in two ways: nuclear magnetic resonance of molecules on a diamond surface, and relaxometry, which follows free-radical activity inside living cells.",
     horizon: {
       label: "Research direction",
       note: "No product today. Work here would start with research partners, after navigation.",
@@ -87,12 +87,12 @@ const APPLICATION_PAGES: ApplicationPage[] = [
     metaDescription:
       "NV centres in diamond for life sciences: chip-scale NMR of molecules at a surface, and relaxometry in living cells. A research direction for Spectral Flow.",
     glyphCaption:
-      "One NV sensor, two reads: a molecule at the diamond surface, and radical noise inside a cell.",
+      "Two ways to read with NV centres: a molecule at the diamond surface, and radical noise inside a cell.",
     teach: {
       eyebrow: "The domain",
       h: "Molecules at a surface, and the magnetic noise of a living cell.",
       lead:
-        "Two different measurements share one diamond sensor. One reads chemistry at a surface. The other follows free-radical activity inside a cell.",
+        "Two different measurements rely on the same defect in diamond. One reads chemistry at the surface of a diamond chip. The other follows free-radical activity inside a cell, with a nanodiamond.",
       body:
         "Chip-scale NMR brings nuclear magnetic resonance down to a sensor on a chip. NV centres close to the diamond surface pick up the nuclear spins of molecules sitting on it, in samples too small for a conventional coil. Relaxometry works differently. A fluorescent nanodiamond inside a living cell loses its spin polarisation faster when free radicals nearby add magnetic noise. Following that change over time gives a view of radical activity without consuming a chemical probe.",
     },

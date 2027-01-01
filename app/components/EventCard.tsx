@@ -70,7 +70,7 @@ export default function EventCard({
             href={event.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm transition-colors text-[color:var(--text-secondary)] hover:text-[color:var(--text-primary)]"
+            className="textlink"
           >
             {lang === "fr" ? "Page de l’événement" : "Event page"} <span aria-hidden>↗</span>
             <span className="sr-only">{lang === "fr" ? " (s’ouvre dans un nouvel onglet)" : " (opens in a new tab)"}</span>

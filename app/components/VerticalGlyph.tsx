@@ -3,7 +3,8 @@
  * site's drawing language (see NVDiagram): thin strokes, dashed for the quantum
  * part, one rare blue. The nitrogen-vacancy sensor is drawn identically across
  * verticals (a blue point inside its dashed detection volume) so the four pages
- * read as one series. All glyphs share a 480x240 (2:1) frame.
+ * read as one series. Three glyphs share a 480x240 frame; Navigation, shown in
+ * narrower columns, has its own 320x190 one so its words stay readable.
  *
  * No 3D, no glow. A drawing. Static (server component).
  */
@@ -31,20 +32,20 @@ const FR: Record<string, string> = {
   "field": "champ",
   "fix": "recalage",
   "heading": "cap",
-  "One NV sensor read two ways: the nuclear spin of a molecule bound at the diamond surface, and the radical noise inside a living cell.": "Un même capteur NV lu de deux façons : le spin nucléaire d’une molécule fixée à la surface du diamant, et le bruit des radicaux à l’intérieur d’une cellule vivante.",
+  "NV centres read two ways: the nuclear spin of a molecule bound at the diamond surface, and the radical noise inside a living cell.": "Des centres NV lus de deux façons : le spin nucléaire d’une molécule fixée à la surface du diamant, et le bruit des radicaux à l’intérieur d’une cellule vivante.",
   "An NV sensor above a stacked chip images the magnetic field of a buried current path.": "Un capteur NV au-dessus d’une puce empilée image le champ magnétique d’un chemin de courant enfoui.",
   "A nitrogen-vacancy electron spin coupled to a neighbouring nuclear spin: a small quantum register in diamond.": "Le spin électronique d’un centre azote-lacune couplé à un spin nucléaire voisin : un petit registre quantique dans le diamant.",
   "A vehicle matches its magnetometer readings against a magnetic map to correct its position.": "Un véhicule compare les mesures de son magnétomètre à une carte magnétique pour corriger sa position.",
 };
 type Tr = (en: string) => string;
 
-function NvSensor({ x, y, label }: { x: number; y: number; label?: string }) {
+function NvSensor({ x, y, label, dx = 15, dy = 4 }: { x: number; y: number; label?: string; dx?: number; dy?: number }) {
   return (
     <g>
       <circle cx={x} cy={y} r={11} fill="none" stroke={MUT} strokeWidth="1" strokeDasharray="2.5 3" />
       <circle cx={x} cy={y} r={4} fill={BLUE} />
       {label && (
-        <text x={x + 15} y={y + 4} fontSize="10" fontWeight="600" fill={MUT} fontFamily={FONT}>
+        <text x={x + dx} y={y + dy} fontSize="12" fontWeight="600" fill={MUT} fontFamily={FONT} stroke="var(--surface-2)" strokeWidth="4" paintOrder="stroke">
           {label}
         </text>
       )}
@@ -90,16 +91,16 @@ function LifeSciences({ tr }: { tr: Tr }) {
   const nv = at(0, 3)!;
   const mx = 150, my = 54;
   // relaxometry
-  const cx = 358, cy = 118, nvx = 342, nvy = 128;
+  const cx = 342, cy = 118, nvx = 342, nvy = 128;
   const radicals = [[386, 78], [300, 82], [396, 150], [300, 158], [360, 168], [318, 62]];
-  const ix = 402, iy = 176, iw = 58, ih = 40;
-  let decay = `M ${ix} ${iy}`;
+  const ix = 420, iy = 224, iw = 48, ih = 40;
+  let decay = `M ${ix} ${iy - ih + 6}`;
   for (let i = 1; i <= 36; i++) {
     const t = i / 36;
-    decay += ` L ${(ix + t * iw).toFixed(1)} ${(iy + (ih - 6) * (1 - Math.exp(-3.2 * t))).toFixed(1)}`;
+    decay += ` L ${(ix + t * iw).toFixed(1)} ${(iy - (ih - 6) * Math.exp(-3.2 * t)).toFixed(1)}`;
   }
   return (
-    <svg viewBox={VB} className="w-full h-auto" role="img" aria-label={tr("One NV sensor read two ways: the nuclear spin of a molecule bound at the diamond surface, and the radical noise inside a living cell.")}>
+    <svg viewBox={VB} className="w-full h-auto max-sm:[&_text]:hidden" role="img" aria-label={tr("NV centres read two ways: the nuclear spin of a molecule bound at the diamond surface, and the radical noise inside a living cell.")}>
       {/* NMR scene */}
       {bonds}
       {sites.map((s) => (s === nv ? null : s.x < 232 ? <circle key={`d${s.r}-${s.c}`} cx={s.x} cy={s.y} r="2.3" fill={BORDERS} /> : null))}
@@ -114,7 +115,7 @@ function LifeSciences({ tr }: { tr: Tr }) {
       {/* divider */}
       <line x1="240" y1="30" x2="240" y2="210" stroke={BORDER} strokeWidth="1" />
       {/* relaxometry scene */}
-      <ellipse cx={cx} cy={cy} rx="100" ry="80" fill="none" stroke={INK} strokeWidth="1.2" />
+      <ellipse cx={cx} cy={cy} rx="88" ry="80" fill="none" stroke={INK} strokeWidth="1.2" />
       <text x="266" y="46" fontSize="8.5" letterSpacing="1.2" fill={MUT} fontFamily={FONT}>{tr("CELL")}</text>
       {radicals.map((p, i) => (
         <g key={`r${i}`}>
@@ -122,7 +123,7 @@ function LifeSciences({ tr }: { tr: Tr }) {
           {i % 2 === 0 && <circle cx={p[0]} cy={p[1]} r="5.5" fill="none" stroke={MUT} strokeWidth="0.8" strokeDasharray="1.5 2.5" />}
         </g>
       ))}
-      <text x="404" y="72" fontSize="10" fontWeight="600" fill={MUT} fontFamily={FONT}>ROS</text>
+      <text x="376" y="82" textAnchor="end" fontSize="10" fontWeight="600" fill={MUT} fontFamily={FONT}>ROS</text>
       <NvSensor x={nvx} y={nvy} label="NV" />
       <line x1={ix} y1={iy - ih + 6} x2={ix} y2={iy} stroke={INK} strokeWidth="0.9" />
       <line x1={ix} y1={iy} x2={ix + iw} y2={iy} stroke={INK} strokeWidth="0.9" />
@@ -135,11 +136,12 @@ function LifeSciences({ tr }: { tr: Tr }) {
 /* ---------- Semiconductors: a buried current path, imaged ---------- */
 function Semiconductors({ tr }: { tr: Tr }) {
   const layers = [150, 176, 202];
-  // current path: down a via, along a buried layer, up, with a defect node
-  const path = "M 150 96 L 150 176 L 300 176 L 300 150 L 360 150";
+  // current path, all inside the chip: in by the top layer, down a via, along
+  // the buried layer, up again and out. It never touches the sensing plane.
+  const path = "M 120 150 L 150 150 L 150 176 L 300 176 L 300 150 L 360 150";
   const arcs = [10, 18, 26];
   return (
-    <svg viewBox={VB} className="w-full h-auto" role="img" aria-label={tr("An NV sensor above a stacked chip images the magnetic field of a buried current path.")}>
+    <svg viewBox={VB} className="w-full h-auto max-sm:[&_text]:hidden" role="img" aria-label={tr("An NV sensor above a stacked chip images the magnetic field of a buried current path.")}>
       {/* NV sensing plane above the chip */}
       <line x1="60" y1="96" x2="420" y2="96" stroke={INK} strokeWidth="1.2" />
       <text x="60" y="88" fontSize="8.5" letterSpacing="1.2" fill={MUT} fontFamily={FONT}>{tr("NV SENSING PLANE")}</text>
@@ -171,7 +173,7 @@ function QuantumComputing({ tr }: { tr: Tr }) {
   const nv = at(1, 2)!;
   const nuc = at(1, 3)!; // a neighbouring nuclear spin
   return (
-    <svg viewBox={VB} className="w-full h-auto" role="img" aria-label={tr("A nitrogen-vacancy electron spin coupled to a neighbouring nuclear spin: a small quantum register in diamond.")}>
+    <svg viewBox={VB} className="w-full h-auto max-sm:[&_text]:hidden" role="img" aria-label={tr("A nitrogen-vacancy electron spin coupled to a neighbouring nuclear spin: a small quantum register in diamond.")}>
       {bonds}
       {sites.map((s) => (s === nv || s === nuc ? null : <circle key={`d${s.r}-${s.c}`} cx={s.x} cy={s.y} r="2.5" fill={BORDERS} />))}
       {/* coupling between electron and nuclear spin */}
@@ -180,8 +182,9 @@ function QuantumComputing({ tr }: { tr: Tr }) {
       <circle cx={nuc.x} cy={nuc.y} r="6" fill="none" stroke={INK} strokeWidth="1.3" />
       <path d={`M ${nuc.x + 12} ${nuc.y - 5} A 12 12 0 1 1 ${nuc.x + 10} ${nuc.y + 8}`} fill="none" stroke={MUT} strokeWidth="0.9" strokeDasharray="2 3" />
       <text x={nuc.x + 2} y={nuc.y - 14} fontSize="9.5" fontWeight="600" fill={MUT} fontFamily={FONT}>¹³C</text>
-      {/* NV electron spin (the sensor motif = the same blue object) */}
-      <NvSensor x={nv.x} y={nv.y} label="NV" />
+      {/* NV electron spin (the sensor motif = the same blue object); its name sits
+          below, clear of the neighbouring nuclear spin */}
+      <NvSensor x={nv.x} y={nv.y} label="NV" dx={-8} dy={42} />
       {/* optical control cue */}
       <line x1={nv.x - 40} y1={nv.y - 40} x2={nv.x - 12} y2={nv.y - 12} stroke={BLUE} strokeWidth="1.3" />
       <path d={`M ${nv.x - 12} ${nv.y - 12} l -8 1 l 3 -7 z`} fill={BLUE} />
@@ -192,29 +195,29 @@ function QuantumComputing({ tr }: { tr: Tr }) {
 
 /* ---------- Navigation: match a reading to the magnetic map ---------- */
 function Navigation({ tr }: { tr: Tr }) {
-  // magnetic-anomaly profile (the map)
+  // magnetic-anomaly profile (the map); the fix sits on the same curve
+  const mapX = (i: number) => 16 + (i / 60) * 288;
+  const mapY = (i: number) => 138 + Math.sin(i * 0.5) * 9 + Math.sin(i * 0.17) * 14;
   const pts: string[] = [];
   for (let i = 0; i <= 60; i++) {
-    const x = 40 + (i / 60) * 400;
-    const y = 176 + Math.sin(i * 0.5) * 10 + Math.sin(i * 0.17) * 16;
-    pts.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`);
+    pts.push(`${i === 0 ? "M" : "L"}${mapX(i).toFixed(1)},${mapY(i).toFixed(1)}`);
   }
-  const vx = 300, mapY = 176 + Math.sin(37 * 0.5) * 10 + Math.sin(37 * 0.17) * 16;
+  const vx = mapX(37), fixY = mapY(37);
   return (
-    <svg viewBox={VB} className="w-full h-auto" role="img" aria-label={tr("A vehicle matches its magnetometer readings against a magnetic map to correct its position.")}>
+    <svg viewBox="0 0 320 190" className="w-full h-auto" role="img" aria-label={tr("A vehicle matches its magnetometer readings against a magnetic map to correct its position.")}>
       {/* magnetic map */}
-      <path d={pts.join(" ")} fill="none" stroke={INK} strokeWidth="1.3" />
-      <text x="40" y="212" fontSize="8.5" letterSpacing="1.2" fill={MUT} fontFamily={FONT}>{tr("MAGNETIC MAP")}</text>
+      <path d={pts.join(" ")} fill="none" stroke={INK} strokeWidth="1.4" />
+      <text x="16" y="184" fontSize="12" letterSpacing="1" fill={MUT} fontFamily={FONT}>{tr("MAGNETIC MAP")}</text>
       {/* vehicle */}
-      <path d={`M ${vx - 12} 70 L ${vx + 12} 78 L ${vx - 12} 86 Z`} fill="none" stroke={INK} strokeWidth="1.3" />
+      <path d={`M ${vx - 14} 30 L ${vx + 14} 40 L ${vx - 14} 50 Z`} fill="none" stroke={INK} strokeWidth="1.4" />
       {/* measured reading dropping to the map (the match) */}
-      <line x1={vx} y1={88} x2={vx} y2={mapY - 6} stroke={BLUE} strokeWidth="1.3" strokeDasharray="3 4" />
-      <circle cx={vx} cy={mapY} r="4" fill={BLUE} />
-      <text x={vx + 8} y={mapY - 8} fontSize="9.5" fontWeight="600" fill={BLUE} fontFamily={FONT}>{tr("fix")}</text>
+      <line x1={vx} y1={54} x2={vx} y2={fixY - 7} stroke={BLUE} strokeWidth="1.4" strokeDasharray="3 4" />
+      <circle cx={vx} cy={fixY} r="4.5" fill={BLUE} />
+      <text x={vx + 10} y={fixY - 10} fontSize="13" fontWeight="600" fill={BLUE} fontFamily={FONT}>{tr("fix")}</text>
       {/* heading */}
-      <line x1={vx + 16} y1={78} x2={vx + 74} y2={78} stroke={BLUE} strokeWidth="1.6" />
-      <path d={`M ${vx + 74} 78 l -9 -4 l 0 8 z`} fill={BLUE} />
-      <text x={vx + 30} y={68} fontSize="9.5" fontWeight="600" fill={BLUE} fontFamily={FONT}>{tr("heading")}</text>
+      <line x1={vx + 22} y1={40} x2={vx + 88} y2={40} stroke={BLUE} strokeWidth="1.7" />
+      <path d={`M ${vx + 92} 40 l -10 -4.5 l 0 9 z`} fill={BLUE} />
+      <text x={vx + 24} y={28} fontSize="13" fontWeight="600" fill={BLUE} fontFamily={FONT}>{tr("heading")}</text>
     </svg>
   );
 }

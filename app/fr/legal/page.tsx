@@ -1,4 +1,4 @@
-// fr-source: app/(en)/legal/page.tsx sha256:e23b906c9dc4fc4d
+// fr-source: app/(en)/legal/page.tsx sha256:b8c8927d1bdc5b27
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -101,10 +101,10 @@ export default function Legal() {
             </a>
           </Row>
           <Row label="Service de calcul">
-            Le service de calcul des missions de démonstration est hébergé par Google Cloud
+            Le service de calcul des sessions de simulation expertes est hébergé par Google Cloud
             France SARL, 8 rue de Londres, 75009 Paris, France, téléphone +33 1 42 68
             53 00, sur des serveurs situés dans l’Union européenne&nbsp;:{" "}
-            <a href="https://cloud.google.com" style={{ color: "var(--accent)" }} target="_blank" rel="noopener noreferrer">
+            <a href="https://cloud.google.com" className="underline underline-offset-4" style={{ color: "var(--accent)" }} target="_blank" rel="noopener noreferrer">
               cloud.google.com
             </a>
           </Row>
@@ -140,18 +140,18 @@ export default function Legal() {
         <Eyebrow>Avertissement</Eyebrow>
         <H2 className="max-w-3xl mb-6">Informations prospectives et issues du modèle</H2>
         <Body className="max-w-3xl mb-4">
-          {BRAND} est au stade de la conception. {STAGE_DATED} Les chiffres présentés sur ce site, y
+          {STAGE_DATED} Les chiffres présentés sur ce site, y
           compris dans les missions de démonstration, sont{" "}
           <strong style={{ color: "var(--text-primary)" }}>issus du modèle</strong>&nbsp;: ils
           proviennent de la simulation, et non de mesures sur un appareil fabriqué. La simulation
-          reste à calibrer sur le matériel et elle est utile en termes relatifs. Ces chiffres ne
+          reste à calibrer sur le matériel et elle est utile en valeurs relatives. Ces chiffres ne
           sont ni des mesures ni des spécifications, et ils peuvent évoluer à mesure que la
           technologie mûrit.
         </Body>
         <Body className="max-w-3xl">
           Rien sur ce site ne constitue une offre de titres financiers, un conseil en
           investissement ou une sollicitation à investir. Consultez notre{" "}
-          <Link href="/fr/privacy" style={{ color: "var(--accent)" }}>
+          <Link href="/fr/privacy" className="underline underline-offset-4" style={{ color: "var(--accent)" }}>
             politique de confidentialité
           </Link>{" "}
           pour savoir comment nous traitons les données personnelles.

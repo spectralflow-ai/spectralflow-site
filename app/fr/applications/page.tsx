@@ -1,11 +1,11 @@
-// fr-source: app/(en)/applications/page.tsx sha256:a456a71c2f83dd35
+// fr-source: app/(en)/applications/page.tsx sha256:18649b8b7c3fe3e6
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "../../components/Reveal";
 import VerticalIcon from "../../components/VerticalIcon";
-import VerticalGlyph from "../../components/VerticalGlyph";
-import { Prose, Cinema, Plate, Eyebrow, H2, Lead, Body, PageHeader } from "../../components/kit";
+import FieldImage from "../../components/FieldImage";
+import { Prose, Cinema, Eyebrow, H2, Lead, Body, PageHeader } from "../../components/kit";
 import {
   ADJACENT_VERTICALS,
   FLAGSHIP_VERTICAL,
@@ -41,7 +41,7 @@ const hrefLangOf = (href: string) => (href.startsWith("/fr") ? undefined : "en")
 /** "Explore …" needs each application's article in French; keyed by slug. */
 const EXPLORE_FR: Record<string, string> = {
   "life-sciences": "les sciences du vivant",
-  semiconductors: "les semi-conducteurs et l'industrie",
+  semiconductors: "les semi-conducteurs",
   "quantum-computing": "l'informatique quantique",
 };
 
@@ -51,7 +51,7 @@ const EN_PATH = "/applications";
 const PAGE_PATH = "/fr/applications";
 const SHARE_TITLE = `Applications · ${BRAND}`;
 const DESCRIPTION = fr(
-  "Capteurs quantiques à diamant, la navigation d'abord. Puis les sciences du vivant, les semi-conducteurs et l'informatique quantique, sur le même diamant, chacune avec son état d'avancement."
+  "Capteurs quantiques à diamant : la navigation d'abord, puis les sciences du vivant, les semi-conducteurs et l'informatique quantique, avec leur avancement."
 );
 
 export const metadata: Metadata = {
@@ -86,11 +86,11 @@ const SHARED = [
   },
   {
     h: "La lecture",
-    p: "Le spin NV se lit à la lumière : du vert en entrée, du rouge en sortie, et des micro-ondes pour trouver la résonance. La même lecture sert toutes les applications.",
+    p: "Le spin NV se lit par la lumière : du vert en entrée, du rouge en sortie, et des micro-ondes pour trouver la résonance. La même lecture sert toutes les applications.",
   },
   {
     h: "Le logiciel",
-    p: "Chaque valeur vient avec son incertitude, et nos conceptions sont éprouvées en simulation avant d'être fabriquées.",
+    p: "Chaque valeur est donnée avec son incertitude, et nos conceptions sont éprouvées en simulation avant d'être fabriquées.",
   },
 ];
 
@@ -178,18 +178,16 @@ export default function Applications() {
                 {fr("Découvrir la navigation")} <span aria-hidden>→</span>
               </Link>
               <Link href="/instrument" hrefLang="en" className="btn-ghost">
-                {fr("Piloter une mission (en anglais)")}
+                {fr("Piloter une mission (en anglais)")} <span aria-hidden>→</span>
               </Link>
             </div>
             <Link href={`${navHref}#problem`} className="textlink mt-6">
-              {fr("Voir la carte des interférences du jour")} <span aria-hidden>→</span>
+              {fr("Voir la carte quotidienne des interférences")} <span aria-hidden>→</span>
             </Link>
           </Reveal>
 
           <Reveal delay={120}>
-            <Plate caption={fr(nav.glyphCaption)}>
-              <VerticalGlyph slug={nav.slug} lang="fr" />
-            </Plate>
+            <FieldImage slug={nav.slug} lang="fr" dark captioned rounded sizes="(min-width: 1024px) 46vw, 100vw" />
           </Reveal>
         </div>
       </Cinema>
@@ -227,12 +225,11 @@ export default function Applications() {
                 <Link
                   href={href}
                   hrefLang={hrefLangOf(href)}
-                  className="card p-6 md:p-7 h-full flex flex-col gap-3 group"
+                  className="card h-full flex flex-col overflow-hidden group"
                 >
-                  <div className="flex items-center gap-2.5">
-                    <VerticalIcon slug={v.slug} />
-                    <p className="eyebrow">{fr(v.navLabel)}</p>
-                  </div>
+                  <FieldImage slug={v.slug} sizes="(min-width: 768px) 33vw, 100vw" />
+                  <div className="p-6 md:p-7 flex-1 flex flex-col gap-3">
+                  <p className="eyebrow">{fr(v.navLabel)}</p>
                   <h3
                     className="display text-xl font-semibold"
                     style={{ color: "var(--text-primary)" }}
@@ -246,10 +243,11 @@ export default function Applications() {
                       {fr(v.horizon.note)}
                     </p>
                   </div>
-                  <span className="textlink pt-1" style={{ color: "var(--text-primary)" }}>
+                  <span className="textlink pt-1">
                     {fr(`Découvrir ${EXPLORE_FR[v.slug] ?? v.navLabel.toLowerCase()}`)}{" "}
                     <span aria-hidden>→</span>
                   </span>
+                  </div>
                 </Link>
               </Reveal>
             );

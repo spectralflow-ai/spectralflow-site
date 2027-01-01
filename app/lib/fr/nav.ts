@@ -1,4 +1,4 @@
-// fr-source: app/lib/nav.ts sha256:f2a44f873ea93ef8
+// fr-source: app/lib/nav.ts sha256:d6d7543d42592543
 // Traduit à la main (menu court) : corriger l’anglais, puis reporter ici et mettre à jour l’empreinte.
 // Les liens vont vers la page française quand elle existe, vers l’anglaise sinon (signalée « en anglais »).
 
@@ -16,12 +16,12 @@ export const NAV: NavSection[] = [
       {
         label: "Le problème",
         href: frHref("/applications/navigation#problem"),
-        blurb: "Là où le positionnement par satellite échoue, et pourquoi c’est grave.",
+        blurb: "Où le positionnement par satellite fait défaut, et pourquoi cela compte.",
       },
       {
         label: "La borne d’erreur",
         href: frHref("/applications/navigation#bound"),
-        blurb: "Chaque recalage dit de combien il peut se tromper.",
+        blurb: "Chaque recalage annonce l’erreur qu’il peut comporter.",
       },
       {
         label: "Le fonctionnement",
@@ -52,7 +52,7 @@ export const NAV: NavSection[] = [
       {
         label: "Pourquoi le diamant",
         href: frHref("/technology#diamond"),
-        blurb: "Température ambiante, robustesse, un vecteur donné par le cristal.",
+        blurb: "Température ambiante, un cristal solide, quatre axes.",
       },
       {
         label: "La simulation d’abord",
@@ -77,18 +77,18 @@ export const NAV: NavSection[] = [
       },
       {
         label: "Sciences du vivant",
-        href: "/applications/life-sciences",
-        blurb: "La résonance magnétique sur de petits échantillons, et la signature magnétique des cellules." + EN,
+        href: frHref("/applications/life-sciences"),
+        blurb: "La résonance magnétique sur de petits échantillons, et la signature magnétique des cellules.",
       },
       {
         label: "Semi-conducteurs et industrie",
-        href: "/applications/semiconductors",
-        blurb: "Chemins de courant et défauts enfouis, vus par leur champ magnétique." + EN,
+        href: frHref("/applications/semiconductors"),
+        blurb: "Chemins de courant et défauts enfouis, vus par leur champ magnétique.",
       },
       {
         label: "Informatique quantique",
-        href: "/applications/quantum-computing",
-        blurb: "Le contrôle des spins à température ambiante." + EN,
+        href: frHref("/applications/quantum-computing"),
+        blurb: "Le contrôle des spins à température ambiante.",
       },
     ],
   },
@@ -96,9 +96,9 @@ export const NAV: NavSection[] = [
     label: "Ressources",
     links: [
       { label: "Actualités", href: frHref("/news"), blurb: "Les étapes et les notes du travail." },
-      { label: "Événements", href: frHref("/events"), blurb: "Où nous rencontrer prochainement." },
-      { label: "Glossaire", href: "/glossary", blurb: "Les termes de la navigation quantique, expliqués." + EN },
-      { label: "Dossier de presse", href: "/press", blurb: "Faits, présentation, logos et contact." + EN },
+      { label: "Événements", href: frHref("/events"), blurb: "Où nous rencontrer, et où nous étions." },
+      { label: "Glossaire", href: frHref("/glossary"), blurb: "Les termes de la navigation quantique, expliqués." },
+      { label: "Dossier de presse", href: frHref("/press"), blurb: "Faits, présentation, logos et contact." },
       { label: "Missions de démonstration", href: "/instrument", blurb: "Pilotez une mission simulée dans votre navigateur." + EN },
     ],
   },
@@ -113,7 +113,7 @@ export const NAV: NavSection[] = [
         href: frHref("/company#support"),
         blurb: "Reconnaissances, adhésions et sélections.",
       },
-      { label: "Carrières", href: frHref("/company#careers"), blurb: "Deux postes ouverts jusqu'au 24 janvier 2027." },
+      { label: "Carrières", href: frHref("/careers"), blurb: "Les postes ouverts, et comment nous recrutons." },
       { label: "Contact", href: frHref("/contact"), blurb: "Programmes, laboratoires, presse." },
       { label: "En bref", href: "/fr/en-bref", blurb: "Spectral Flow sur une page." },
       { label: "In English", href: "/", blurb: "The site in English." },
@@ -126,7 +126,7 @@ export const NAV_CTA: NavLink = { label: "Piloter l’Instrument", href: "/instr
 
 /** Liens du pied de page seulement, après les colonnes du menu. */
 export const FOOTER_EXTRA: NavLink[] = [
-  { label: "Outils (en anglais)", href: "/tools" },
+  { label: "Outils", href: frHref("/tools") },
   { label: "LinkedIn", href: LINKEDIN_URL, external: true },
   { label: "Mentions légales", href: frHref("/legal") },
   { label: "Confidentialité", href: frHref("/privacy") },

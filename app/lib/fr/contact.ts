@@ -1,4 +1,4 @@
-// fr-source: app/lib/contact.ts sha256:5f140ffa53792bd5
+// fr-source: app/lib/contact.ts sha256:a142e916c16c73d2
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 
 /**
@@ -41,7 +41,7 @@ const TEXT: Record<Intent, { label: string; subject: string }> = {
     label: "Fiche technique issue du modèle",
     subject: "Demande de fiche technique issue du modèle",
   },
-  twin: {
+  simulation: {
     label: "Session de simulation experte",
     subject: "Demande de session de simulation experte",
   },

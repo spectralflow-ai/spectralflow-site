@@ -3,14 +3,14 @@ import Link from "next/link";
 import Reveal from "../../../components/Reveal";
 import { Prose, Cinema, Eyebrow, H2, Lead, Body, PageHeader } from "../../../components/kit";
 import { CONTACT_EMAIL, CTA_LAB } from "../../../lib/contact";
-import { BRAND, FACTS_AS_OF } from "../../../lib/facts";
+import { FACTS_AS_OF } from "../../../lib/facts";
 
 // Unlisted leave-behind for research conversations (life sciences).
 // Not in the nav, not in the sitemap, noindex. Reachable only by its URL / QR.
 export const metadata: Metadata = {
   title: "Life sciences",
   description:
-    "The NV-diamond core, read two ways in biology: molecular binding by surface NMR, and free-radical flux by relaxometry. A research direction we are developing. All figures model-derived.",
+    "NV centres in diamond, read two ways in biology: molecular binding by surface NMR, and free-radical activity by relaxometry. A research direction we are developing. All figures model-derived.",
   robots: { index: false, follow: false },
 };
 
@@ -51,15 +51,15 @@ const WINDOWS = [
   {
     tag: "Surface NMR",
     title: "Read a molecule bind",
-    body: "A shallow NV reads the nuclear spins of a fluorinated molecule sitting on the surface. It reports binding and relaxation in mass-limited samples, where a conventional coil cannot reach. NV detection of nuclear spins has been demonstrated in the literature down to single proteins (Lovchinsky et al., Science, 2016).",
+    body: "A shallow NV reads the nuclear spins of a fluorinated molecule sitting on the surface. The aim is to follow binding and relaxation in mass-limited samples, where a conventional coil cannot reach. NV detection of nuclear spins has been demonstrated in the literature down to single proteins (Lovchinsky et al., Science, 2016).",
     label: "¹⁹F · surface · mass-limited",
     glyph: <NmrGlyph />,
   },
   {
     tag: "Intracellular relaxometry",
-    title: "See free-radical flux",
-    body: "A fluorescent nanodiamond inside a living cell has its coherence shortened by the magnetic noise of nearby radicals. It tracks reactive-oxygen-species flux in real time, without consuming a probe, and reports a local flux, not an absolute concentration.",
-    label: "ROS flux · intracellular",
+    title: "Follow free-radical activity",
+    body: "A fluorescent nanodiamond inside a living cell has its spin relaxation time shortened by the magnetic noise of nearby radicals. This follows reactive-oxygen-species activity over time, without consuming a probe. The reading is a relative change near the sensor; it is not an absolute concentration.",
+    label: "Free radicals · T1 · intracellular",
     glyph: <RelaxGlyph />,
   },
 ];
@@ -68,17 +68,17 @@ const LAYERS = [
   {
     tag: "The material",
     title: "A nanodiamond specified for coherence",
-    body: "A passivated nanodiamond whose coherence targets come from our simulation, which is still to be calibrated and is useful in relative terms. Its validation register covers more than a hundred published results; quantitative validation covers the subset whose experimental conditions are documented well enough, and the list is available. A better sensing element lifts every measurement above it: the dynamic range of relaxometry, the molecular floor of surface NMR. Model-derived targets.",
+    body: "A passivated nanodiamond whose coherence targets come from our simulation, which is still to be calibrated and is useful in relative terms. Its validation register covers more than a hundred published results, and the list is available on request. A better sensing element lifts every measurement above it: the dynamic range of relaxometry, the molecular floor of surface NMR. Model-derived targets.",
   },
   {
     tag: "The readout",
     title: "An inference layer for noisy traces",
-    body: "The hard part of relaxometry is pulling a reliable signal out of a noisy trace. Our estimation stack turns that trace into a reading with honest uncertainty and an out-of-distribution flag, rather than a curve fitted by hand. The methods are covered by patent applications filed in 2026.",
+    body: "The hard part of relaxometry is pulling a reliable signal out of a noisy trace. Our estimation stack turns that trace into a reading with its uncertainty, and flags a trace unlike those it was calibrated on.",
   },
   {
     tag: "The proof, in design",
-    title: "A first NV measurement of a binding constant",
-    body: "We are designing a first experiment: the NV-NMR measurement of a fluorinated fragment’s dissociation constant on a protein, compared against the literature. To our knowledge, as of October 2026, it has not yet been reported with an NV sensor.",
+    title: "An NV measurement of a binding constant",
+    body: "We are designing a first experiment: the NV-NMR measurement of a fluorinated fragment’s dissociation constant on a protein, compared against the literature.",
   },
 ];
 
@@ -93,17 +93,17 @@ export default function BioLeaveBehind() {
             <br className="hidden md:block" /> of biology.
           </>
         }
-        intro="The same NV-diamond core we design for navigation reads living systems two ways: one is chemistry, one is a window on free-radical activity. Both sit on a material almost no one has explored. This is the direction we are developing, and where we look for research partners."
+        intro="NV centres, the defects in diamond that we use for navigation, can also read biology, in two ways: one reads chemistry at a surface, the other follows free-radical activity inside a cell. This is a research direction, and we are looking for research partners."
       />
 
       {/* Two windows */}
       <Prose>
         <Reveal>
-          <Eyebrow>One sensor, two windows</Eyebrow>
+          <Eyebrow>One defect, two windows</Eyebrow>
           <H2 className="max-w-3xl mb-6">Molecular binding, and the noise of living cells.</H2>
           <Lead className="max-w-2xl mb-14">
-            Two distinct physics, one diamond core. We say what each one can read, and we are
-            explicit about what it cannot.
+            Two distinct measurements, the same defect in diamond. For each, we say what it can read and what
+            it cannot.
           </Lead>
         </Reveal>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
@@ -123,8 +123,8 @@ export default function BioLeaveBehind() {
         </div>
         <Reveal delay={160}>
           <Body className="mt-8 max-w-2xl">
-            Relaxometry senses a magnetic flux, not a chemical assay. That honesty is the point: it
-            is what earns trust with a biologist who has been burned by false positives.
+            Relaxometry senses magnetic noise near the sensor. That noise reflects radical activity;
+            it is not a chemical assay.
           </Body>
         </Reveal>
       </Prose>
@@ -133,11 +133,10 @@ export default function BioLeaveBehind() {
       <Cinema>
         <Reveal>
           <Eyebrow>The opening</Eyebrow>
-          <H2 className="max-w-3xl mb-6">The CVD-nanofabricated nanodiamond is a near-blank page.</H2>
+          <H2 className="max-w-3xl mb-6">A different kind of nanodiamond.</H2>
           <Lead className="max-w-2xl">
-            Almost every nanodiamond result today uses milled HPHT material.
-            The CVD-nanofabricated, surface-engineered nanodiamond is barely in the literature. That
-            gap is where the first-of-kind results live.
+            Most published nanodiamond results use milled HPHT material. We are interested in
+            nanodiamonds nanofabricated from CVD diamond, with an engineered surface.
           </Lead>
         </Reveal>
       </Cinema>
@@ -148,8 +147,8 @@ export default function BioLeaveBehind() {
           <Eyebrow>What we are developing</Eyebrow>
           <H2 className="max-w-3xl mb-6">Two layers, designed together.</H2>
           <Lead className="max-w-2xl mb-14">
-            We do not win by repeating a physics demonstration. We bring the sensing element and the
-            readout, and a first experiment that can be checked.
+            We bring the sensing element, the readout and an experiment that can be checked against
+            the literature.
           </Lead>
         </Reveal>
         <div className="flex flex-col">
@@ -196,11 +195,10 @@ export default function BioLeaveBehind() {
       <section className="hairline">
         <div className="max-w-6xl mx-auto px-6 md:px-8 py-10">
           <p style={{ color: "var(--muted)", fontSize: "0.85rem", maxWidth: "42rem", lineHeight: 1.6 }}>
-            {BRAND} is at the design stage. As of {FACTS_AS_OF}, our first mobile prototype, for
+            As of {FACTS_AS_OF}, our first mobile prototype, for
             navigation, is designed and its assembly is under way. The life-sciences
             work on this page is a research direction: every target here is model-derived, and what
-            each method can read is taken from the published literature. The methods are covered
-            by patent applications filed in 2026.
+            each method can read is taken from the published literature.
           </p>
         </div>
       </section>

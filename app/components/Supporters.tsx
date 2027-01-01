@@ -33,7 +33,7 @@ const newTab = (lang: "en" | "fr") => (lang === "fr" ? " (s’ouvre dans un nouv
 
 function StripItem({ s, lang }: { s: Supporter; lang: "en" | "fr" }) {
   const item = s.logo ? (
-    <LogoMark logo={s.logo} height={36} maxWidth={150} />
+    <LogoMark logo={s.logo} height={34} maxWidth={128} />
   ) : (
     <span className="text-sm" style={{ color: "var(--text-secondary)" }}>
       {s.statement}
@@ -88,7 +88,7 @@ export default function Supporters({
       <div id={id}>
         <Strip className={className}>
           {title && <h2 className="eyebrow mb-8 text-center">{title}</h2>}
-          <ul className="flex flex-wrap items-start justify-center gap-x-14 gap-y-9">
+          <ul className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 items-start justify-center gap-x-6 gap-y-9">
             {all.map((s) => (
               <StripItem lang={lang} key={s.name} s={s} />
             ))}
@@ -106,47 +106,47 @@ export default function Supporters({
   return (
     <div id={id} className={className}>
       {heading && <p className="eyebrow mb-6">{heading}</p>}
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-        {SUPPORTER_KINDS.map((kind) => {
-          const items = byKind(kind);
-          if (items.length === 0) return null;
-          return (
-            <section key={kind} className="card p-6 md:p-7" aria-label={kindLabel(kind, lang)}>
-              <p className="eyebrow mb-5">{kindLabel(kind, lang)}</p>
-              <ul className="flex flex-col gap-7">
-                {items.map((s) => {
-                  return (
-                    <li key={s.name}>
-                      {s.logo && (
-                        <div className="mb-3 h-11 flex items-center">
-                          {s.href ? (
-                            // The statement below carries the accessible link; this one is for the pointer only.
-                            <a href={s.href} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
-                              <LogoMark logo={s.logo} height={40} maxWidth={170} />
-                            </a>
-                          ) : (
-                            <LogoMark logo={s.logo} height={40} maxWidth={170} />
-                          )}
-                        </div>
+      {SUPPORTER_KINDS.map((kind) => {
+        const items = byKind(kind);
+        if (items.length === 0) return null;
+        return (
+          <section
+            key={kind}
+            aria-label={kindLabel(kind, lang)}
+            className="hairline py-8 md:py-9 grid grid-cols-1 md:grid-cols-[0.6fr_1.4fr] gap-5 md:gap-12"
+          >
+            <h3 className="eyebrow">{kindLabel(kind, lang)}</h3>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-9">
+              {items.map((s) => (
+                <li key={s.name}>
+                  {s.logo && (
+                    <div className="mb-3 h-11 flex items-center">
+                      {s.href ? (
+                        // The statement below carries the accessible link; this one is for the pointer only.
+                        <a href={s.href} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+                          <LogoMark logo={s.logo} height={40} maxWidth={170} />
+                        </a>
+                      ) : (
+                        <LogoMark logo={s.logo} height={40} maxWidth={170} />
                       )}
-                      <p className="text-[15px] leading-6 font-medium" style={{ color: "var(--text-primary)" }}>
-                        {s.href ? (
-                          <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                            {s.statement}
-                            <span className="sr-only">{newTab(lang)}</span>
-                          </a>
-                        ) : (
-                          s.statement
-                        )}
-                      </p>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          );
-        })}
-      </div>
+                    </div>
+                  )}
+                  <p className="text-[15px] leading-6 max-w-xs" style={{ color: "var(--text-primary)" }}>
+                    {s.href ? (
+                      <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                        {s.statement}
+                        <span className="sr-only">{newTab(lang)}</span>
+                      </a>
+                    ) : (
+                      s.statement
+                    )}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
       {withResearch && (
         <p className="text-[15px] leading-7 mt-8 max-w-2xl" style={{ color: "var(--muted)" }}>
           {researchLine}

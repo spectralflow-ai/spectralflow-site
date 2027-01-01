@@ -1,11 +1,13 @@
-// fr-source: app/(en)/page.tsx sha256:3e54777d9f570188
+// fr-source: app/(en)/page.tsx sha256:2819eb5c6221335f
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getImageProps } from "next/image";
 import Reveal from "../components/Reveal";
-import Steps from "../components/Steps";
-import MissionChart from "../components/MissionChart";
+import NavStory from "../components/NavStory";
+import Film from "../components/Film";
+import FieldImage from "../components/FieldImage";
+import DemoClip from "../components/DemoClip";
 import ErrorBound from "../components/ErrorBound";
 import DuotoneClip from "../components/DuotoneClip";
 import DuotonePhoto from "../components/DuotonePhoto";
@@ -16,7 +18,6 @@ import GnssMap from "../components/GnssMap";
 import NewsCard from "../components/NewsCard";
 import EventCard from "../components/EventCard";
 import Supporters from "../components/Supporters";
-import VerticalIcon from "../components/VerticalIcon";
 import { Prose, Cinema, Eyebrow, H2, Lead, Body } from "../components/kit";
 import {
   BRAND,
@@ -32,6 +33,7 @@ import {
   type ContextSource,
 } from "../lib/fr/facts";
 import { latestPosts } from "../lib/fr/news";
+import { rolesOpen } from "../lib/careers";
 import { todayISO, upcomingEvents } from "../lib/fr/events";
 import { CTA_PROGRAMME, CTA_SIMULATION } from "../lib/fr/contact";
 import type { ProfileKey } from "../(en)/instrument/profiles";
@@ -40,7 +42,7 @@ import type { ProfileKey } from "../(en)/instrument/profiles";
 
 const TITLE = `${BRAND} · ${DESCRIPTOR} pour la navigation`;
 const DESCRIPTION =
-  "Spectral Flow conçoit des capteurs quantiques à diamant. D’abord, une navigation fiable sans GPS : chaque position vient avec sa borne d’erreur.";
+  "Spectral Flow conçoit des capteurs quantiques à diamant. D’abord, une navigation fiable sans GPS : chaque position s’accompagne de sa borne d’erreur.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -63,8 +65,8 @@ export const metadata: Metadata = {
   },
 };
 
-// Re-render once a day so the "Meet us" block drops events once they are past.
-export const revalidate = 86400;
+// Re-rendered every six hours, so that past events and closed roles leave the page.
+export const revalidate = 21600;
 
 /* ----- French typography ------------------------------------------------ */
 
@@ -116,7 +118,6 @@ const PORTRAIT_TRACK = {
  * track does not follow any one channel.
  */
 const HERO_VIDEO = {
-  poster: "/img/v3/hero-estuary-pp.webp",
   sources: [
     { src: "/video/hero-estuary-pp.webm", type: "video/webm" },
     { src: "/video/hero-estuary-pp.mp4", type: "video/mp4" },
@@ -248,7 +249,6 @@ function Hero() {
         <HeroVideo
           sources={HERO_VIDEO.sources}
           smallSources={HERO_VIDEO.smallSources}
-          poster={HERO_VIDEO.poster}
           veilClassName=""
           still={null}
           track={null}
@@ -366,7 +366,7 @@ const SITUATIONS: HomeSituation[] = [
   },
   {
     title: "Dans l’espace",
-    text: "En orbite, on ne peut pas toujours compter sur le positionnement par satellite. Autour de Mars, il n’y en a aucun : un engin spatial doit déterminer seul où il se trouve.",
+    text: "En orbite, on ne peut pas toujours compter sur le positionnement par satellite. Autour de Mars, il n’y en a aucun : un engin est localisé depuis la Terre, par radio, ou par ses propres capteurs.",
     src: "/img/v3/smallsat.webp",
     alt: "Illustration d’un petit satellite en orbite au-dessus de la Terre.",
     clip: { poster: "/video/situations/space-v4-poster.webp", sources: [{ src: "/video/situations/space-v4.webm", type: "video/webm" }, { src: "/video/situations/space-v4.mp4", type: "video/mp4" }] },
@@ -383,7 +383,7 @@ const FIGURES: Figure[] = [
   {
     id: "iata-2025-safety-report",
     big: "+193 %",
-    text: "Les cas de brouillage signalés ont augmenté de 67 % en 2025 par rapport à 2023, et les cas de leurrage GPS signalés de 193 %.",
+    text: "Les cas de leurrage GPS signalés ont augmenté de 193 % en 2025 par rapport à 2023, et les cas de brouillage signalés de 67 %.",
   },
   {
     id: "opsgroup-2024",
@@ -412,12 +412,12 @@ const NAV_STEPS = [
   {
     n: "03",
     t: "Recaler",
-    d: "La mesure ainsi nettoyée est comparée à la carte magnétique de la zone pour recaler la position.",
+    d: "Les mesures nettoyées, prises le long de la trajectoire, sont comparées à la carte magnétique de la zone pour recaler la position.",
   },
   {
     n: "04",
     t: "Borner",
-    d: "Chaque recalage vient avec sa borne d’erreur, pour que le système de navigation sache jusqu’où s’y fier.",
+    d: "Chaque recalage s’accompagne de sa borne d’erreur, pour que le système de navigation sache jusqu’où s’y fier.",
   },
 ];
 
@@ -429,12 +429,12 @@ const DIAMOND_POINTS = [
     d: "Ni cryogénie, ni chauffage, ni consommable.",
   },
   {
-    t: "Tient sur la plateforme.",
+    t: "Robuste à bord.",
     d: "Le diamant est un cristal dur et stable. Le capteur est conçu pour les vibrations et les chocs d’un véhicule en mouvement.",
   },
   {
     t: "Quatre axes cristallins.",
-    d: "Le vecteur vient du réseau : les centres NV s’alignent sur les quatre directions de liaison du cristal, et ensemble ils donnent la direction du champ en plus de son intensité.",
+    d: "Le vecteur vient du cristal : les centres NV s’alignent sur ses quatre directions de liaison, et ensemble ils donnent la direction du champ en plus de son intensité.",
   },
 ];
 
@@ -447,19 +447,19 @@ const MISSION_PROFILES: { key: ProfileKey; kicker: string; title: string; text: 
     key: "geo",
     kicker: "Levés et prospection",
     title: "Levé aéroporté",
-    text: "Pilotez une ligne de levé magnétique qui garde sa position sans navigation par satellite.",
+    text: "Suivez une ligne de levé magnétique et gardez votre position sans navigation par satellite.",
   },
   {
     key: "defence",
     kicker: "Dans les airs",
     title: "Vol sans GPS",
-    text: "Pilotez un tronçon de vol sous brouillage du positionnement par satellite, puis injectez des pannes dans votre propre instrument.",
+    text: "Pilotez un tronçon de vol sous brouillage du positionnement par satellite, puis injectez une panne dans votre propre instrument.",
   },
   {
     key: "space",
     kicker: "Dans l’espace",
-    title: "Éclaireur martien",
-    text: "Pilotez un éclaireur au-dessus de Mars, où il n’existe aucune navigation par satellite.",
+    title: "Reconnaissance sur Mars",
+    text: "Pilotez un engin de reconnaissance au-dessus de Mars, où il n’existe aucune navigation par satellite.",
   },
 ];
 
@@ -501,7 +501,7 @@ const MILESTONES: Milestone[] = [
   {
     date: "Ensuite",
     title: "Premières mesures",
-    text: "Premières mesures sur le prototype assemblé, puis essais en mouvement.",
+    text: "Prévues au premier semestre 2027, sur le prototype assemblé. Les essais en mouvement suivront.",
     state: "next",
   },
 ];
@@ -593,24 +593,21 @@ const PLATFORM: { label: string; href: string; blurb?: string; slug: string; en?
   },
   {
     label: "Sciences du vivant",
-    href: "/applications/life-sciences",
+    href: "/fr/applications/life-sciences",
     blurb: "La résonance magnétique sur de petits échantillons, et la signature magnétique des cellules.",
     slug: "life-sciences",
-    en: true,
   },
   {
     label: "Semi-conducteurs et industrie",
-    href: "/applications/semiconductors",
+    href: "/fr/applications/semiconductors",
     blurb: "Chemins de courant et défauts enfouis, vus par leur champ magnétique.",
     slug: "semiconductors",
-    en: true,
   },
   {
     label: "Informatique quantique",
-    href: "/applications/quantum-computing",
+    href: "/fr/applications/quantum-computing",
     blurb: "Le contrôle des spins à température ambiante.",
     slug: "quantum-computing",
-    en: true,
   },
 ];
 
@@ -624,6 +621,20 @@ export default function Accueil() {
   return (
     <main lang="fr">
       <Hero />
+
+      {/* ========================== OPEN ROLES ========================== */}
+      {rolesOpen() && (
+        <section aria-label="Postes ouverts" className="cinema hairline">
+          <div className="max-w-6xl mx-auto px-6 md:px-8 py-5 flex flex-wrap items-center justify-between gap-x-10 gap-y-2">
+            <p className="text-[15px] leading-7" style={{ color: "var(--text-primary)" }}>
+              Deux postes sont ouverts jusqu’au 24 janvier 2027 : recherche et industrialisation.
+            </p>
+            <Link href="/fr/careers" className="textlink">
+              Voir les postes <span aria-hidden>→</span>
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* ========================= THE PROBLEM ========================= */}
       <Cinema id="problem">
@@ -665,7 +676,7 @@ export default function Accueil() {
 
         <div
           className="grid grid-cols-1 md:grid-cols-2 gap-px mt-14 rounded-[var(--radius)] overflow-hidden"
-          style={{ background: "var(--border)" }}
+          style={{ background: "var(--border)", border: "1px solid var(--border)" }}
         >
           {FIGURE_SOURCES.map((f) => (
             <div key={f.id} className="p-7 md:p-9" style={{ background: "var(--background)" }}>
@@ -694,8 +705,8 @@ export default function Accueil() {
                 className="text-xl md:text-[1.4rem] leading-snug font-semibold tracking-tight"
                 style={{ color: "var(--text-primary)" }}
               >
-                La carte montre où des avions ont perdu confiance dans le positionnement par satellite.
-                Elle ne peut pas montrer de combien chaque position était fausse.
+                La carte montre où des avions ont signalé un positionnement par satellite dégradé.
+                Elle ne dit pas de combien chaque position était fausse.
               </p>
               <p className="text-[15px] leading-7 mt-3" style={{ color: "var(--muted)" }}>
                 C’est la question à laquelle notre instrument est conçu pour répondre.
@@ -704,7 +715,7 @@ export default function Accueil() {
                 Pourquoi c’est important <span aria-hidden>→</span>
               </Link>
               <p className="source-note mt-5">
-                La carte est établie à partir des rapports ADS-B des avions. Données d’un tiers, pas
+                La carte est établie à partir des messages ADS-B des avions. Données d’un tiers, pas
                 celles de Spectral Flow.
               </p>
             </div>
@@ -720,11 +731,11 @@ export default function Accueil() {
             <H2 className="mb-6">
               Non pas la précision d’un bon jour&nbsp;: l’erreur possible, à l’instant.
             </H2>
-            <Lead className="mb-4">Chaque recalage vient avec sa borne d’erreur.</Lead>
+            <Lead className="mb-4">Chaque recalage s’accompagne de sa borne d’erreur.</Lead>
             <Body className="max-w-xl">
               Entre deux recalages magnétiques, la borne s’élargit, et à chaque recalage elle se
-              resserre. L’intégrité passe en premier&nbsp;: l’instrument dit quand ne pas lui faire
-              confiance, pour que le système qu’il alimente puisse décider de la conduite à tenir.
+              resserre. L’intégrité passe en premier&nbsp;: l’instrument signale quand il ne faut
+              pas s’y fier, pour que le système qu’il alimente puisse décider de la conduite à tenir.
             </Body>
             <Link href="/fr/applications/navigation#bound" className="textlink mt-7">
               En savoir plus sur la borne d’erreur <span aria-hidden>→</span>
@@ -748,10 +759,12 @@ export default function Accueil() {
 
       {/* ========================= HOW IT WORKS ========================= */}
       <Prose id="how">
-        <Steps
+        <NavStory
+          lang="fr"
           eyebrow="Le fonctionnement"
           title="Du champ terrestre à un recalage borné."
           lead="Quatre étapes, à bord. L’instrument complète la centrale inertielle, il ne la remplace pas."
+          aside={<Film lang="fr" />}
           steps={NAV_STEPS}
         />
         <Reveal>
@@ -777,7 +790,7 @@ export default function Accueil() {
           <div>
             <Reveal>
               <Eyebrow>Pourquoi le diamant</Eyebrow>
-              <H2 className="mb-6">Des défauts atomiques du diamant, lus à la lumière.</H2>
+              <H2 className="mb-6">Des défauts atomiques du diamant, lus par la lumière.</H2>
               <Lead className="max-w-xl mb-10">
                 Un centre azote-lacune (NV) est un défaut du diamant qui se comporte comme une minuscule
                 boussole que l’on lit avec de la lumière.
@@ -817,8 +830,8 @@ export default function Accueil() {
             <Eyebrow>Missions de démonstration</Eyebrow>
             <H2 className="mb-6">Pilotez une mission.</H2>
             <Lead>
-              Nos missions de démonstration jouent toute la chaîne de navigation en simulation, en
-              direct dans votre navigateur&nbsp;: une carte magnétique, un véhicule avec ses propres
+              Nos missions de démonstration font tourner dans votre navigateur toute la chaîne de
+              navigation, calculée en simulation&nbsp;: une carte magnétique, un véhicule avec ses propres
               perturbations, le capteur et le filtre de navigation.
             </Lead>
           </Reveal>
@@ -826,13 +839,13 @@ export default function Accueil() {
             <Body>
               Injectez des pannes, voyez l’instrument les signaler, et lisez le bilan de mission. Chaque
               chiffre est issu du modèle&nbsp;: une simulation encore à calibrer sur le matériel, utile
-              en relatif. Aucun compte à créer.
+              en valeurs relatives. Aucun compte à créer.
             </Body>
           </Reveal>
         </div>
 
         <Reveal>
-          <MissionChart lang="fr" />
+          <DemoClip lang="fr" />
         </Reveal>
 
         <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
@@ -900,7 +913,7 @@ export default function Accueil() {
             Une plateforme diamant, de nombreux instruments. La navigation d’abord.
           </H2>
           <Lead className="max-w-2xl mb-12">
-            La navigation est le premier instrument. Son cœur, des spins du diamant lus à la lumière,
+            La navigation est le premier instrument. Son cœur, des spins du diamant lus par la lumière,
             peut servir d’autres domaines&nbsp;: les sciences du vivant, l’inspection des
             semi-conducteurs et l’informatique quantique.
           </Lead>
@@ -908,27 +921,22 @@ export default function Accueil() {
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {PLATFORM.map((v, i) => (
             <Reveal key={v.href} as="li" delay={i * 70}>
-              <Link
-                href={v.href}
-                hrefLang={v.en ? "en" : undefined}
-                className="card p-6 h-full flex flex-col gap-3"
-              >
-                <span className="flex items-center justify-between gap-3">
-                  <VerticalIcon slug={v.slug} />
-                  {i === 0 && <span className="pill">Première</span>}
-                </span>
-                <h3 className="font-semibold text-lg display mt-1" style={{ color: "var(--text-primary)" }}>
-                  {v.label}
-                </h3>
-                {v.blurb && (
-                  <span className="text-[15px] leading-7 flex-1" style={{ color: "var(--muted)" }}>
-                    {v.blurb}
+              <Link href={v.href} className="card h-full flex flex-col overflow-hidden">
+                <FieldImage slug={v.slug} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
+                {i === 0 && <span className="pill absolute left-4 top-4">Première application</span>}
+                <div className="p-6 pt-5 flex-1 flex flex-col gap-2.5">
+                  <h3 className="font-semibold text-lg display" style={{ color: "var(--text-primary)" }}>
+                    {v.label}
+                  </h3>
+                  {v.blurb && (
+                    <p className="text-[15px] leading-7 flex-1" style={{ color: "var(--muted)" }}>
+                      {v.blurb}
+                    </p>
+                  )}
+                  <span className="textlink mt-1">
+                    Découvrir <span aria-hidden>→</span>
                   </span>
-                )}
-                <span className="textlink mt-2">
-                  Découvrir{v.en && <span className="sr-only"> (en anglais)</span>}{" "}
-                  <span aria-hidden>→</span>
-                </span>
+                </div>
               </Link>
             </Reveal>
           ))}
@@ -1010,7 +1018,7 @@ export default function Accueil() {
               Nous contacter <span aria-hidden>→</span>
             </Link>
             <Link href="/instrument" hrefLang="en" className="btn-ghost self-start">
-              Piloter une mission (en anglais)
+              Piloter une mission (en anglais) <span aria-hidden>→</span>
             </Link>
           </div>
         </Reveal>

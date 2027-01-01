@@ -1,19 +1,20 @@
-// fr-source: app/(en)/applications/navigation/page.tsx sha256:85e1145b60e8ed6a
+// fr-source: app/(en)/applications/navigation/page.tsx sha256:5d218d5be4986d8f
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "../../../components/Reveal";
-import Steps from "../../../components/Steps";
+import Film from "../../../components/Film";
+import FieldImage from "../../../components/FieldImage";
+import { StoryPlates } from "../../../components/NavStory";
 import GnssMap from "../../../components/GnssMap";
 import ErrorBound from "../../../components/ErrorBound";
 import SourceNote from "../../../components/SourceNote";
 import DuotonePhoto from "../../../components/DuotonePhoto";
 import DuotoneClip from "../../../components/DuotoneClip";
 import NewsCard from "../../../components/NewsCard";
-import VerticalGlyph from "../../../components/VerticalGlyph";
-import { Prose, Cinema, Plate, Eyebrow, H2, Lead, Body } from "../../../components/kit";
+import { Prose, Cinema, Eyebrow, H2, Lead, Body } from "../../../components/kit";
 import { BRAND, SITE_URL } from "../../../lib/facts";
 import {
   FACTS_AS_OF,
@@ -23,6 +24,7 @@ import {
   type ContextSource,
 } from "../../../lib/fr/facts";
 import { getPost, type Post } from "../../../lib/fr/news";
+import { shareImage } from "../../../lib/share-image";
 
 /* ----- French typography --------------------------------------------- */
 
@@ -52,19 +54,18 @@ const META_TITLE = "Navigation sans GPS";
 const SHARE_TITLE = fr(`La navigation qui sait de combien elle peut se tromper · ${BRAND}`);
 /** Short enough for search results. */
 const DESCRIPTION = fr(
-  "Des magnétomètres quantiques à diamant pour la navigation, là où le positionnement par satellite n'est pas digne de confiance. Chaque position vient avec sa borne d'erreur."
+  "Des magnétomètres quantiques à diamant pour naviguer quand le positionnement par satellite n'est pas fiable. Chaque position a sa borne d'erreur."
 );
 /** Longer version for share cards. */
 const SHARE_DESCRIPTION = fr(
-  "Spectral Flow conçoit des magnétomètres quantiques à diamant pour la navigation, là où le positionnement par satellite n'est pas digne de confiance. L'instrument lit le champ magnétique de la Terre, le compare à une carte et rend chaque position avec sa borne d'erreur."
+  "Spectral Flow conçoit des magnétomètres quantiques à diamant pour la navigation, là où le positionnement par satellite n'est pas digne de confiance. L'instrument lit le champ magnétique de la Terre, le compare à une carte et donne chaque position avec sa borne d'erreur."
 );
-/** The English page's share image (its opengraph-image.tsx), named again here. */
-const SHARE_IMAGE = {
-  url: `${EN_PATH}/opengraph-image`,
-  width: 1200,
-  height: 630,
-  alt: fr(`${BRAND} · La navigation qui sait de combien elle peut se tromper.`),
-};
+/** This page's own share card (app/lib/share-cards.ts). */
+const SHARE_IMAGE = shareImage(
+  "fr",
+  "navigation",
+  fr(`${BRAND} · La navigation qui sait de combien elle peut se tromper.`)
+);
 
 export const metadata: Metadata = {
   title: META_TITLE,
@@ -95,7 +96,7 @@ export const metadata: Metadata = {
 const ON_THIS_PAGE = [
   { id: "problem", label: "Le problème" },
   { id: "bound", label: fr("La borne d'erreur") },
-  { id: "how", label: "Comment ça marche" },
+  { id: "how", label: "Le fonctionnement" },
   { id: "situations", label: "Situations" },
   { id: "offer", label: "Ce que nous proposons" },
   { id: "faq", label: "Questions fréquentes" },
@@ -130,13 +131,13 @@ const BOUND_POINTS = [
   {
     t: fr("Une position et sa borne"),
     d: fr(
-      "Chaque recalage vient avec sa borne d'erreur : où se trouve le véhicule, et de combien cette position peut être fausse."
+      "Chaque recalage s'accompagne de sa borne d'erreur : où se trouve le véhicule, et de combien cette position peut être fausse."
     ),
   },
   {
     t: fr("Intégrité"),
     d: fr(
-      "L'instrument dit quand ne pas s'y fier, au lieu de transmettre une erreur avec assurance."
+      "L'instrument est conçu pour dire quand ne pas s'y fier, au lieu de transmettre une erreur comme si elle était sûre."
     ),
   },
   {
@@ -159,7 +160,7 @@ const HOW_STEPS = [
     n: "02",
     t: "Rejeter",
     d: fr(
-      "Le véhicule porte son propre champ magnétique : moteurs, courants, acier. L'instrument le rejette à bord, en temps réel."
+      "Le véhicule porte son propre champ magnétique : moteurs, courants, acier. L'instrument est conçu pour le rejeter à bord, en temps réel."
     ),
   },
   {
@@ -173,7 +174,7 @@ const HOW_STEPS = [
     n: "04",
     t: "Borner",
     d: fr(
-      "Chaque recalage vient avec sa borne d'erreur. Entre deux recalages, la centrale inertielle porte la position et la borne s'élargit."
+      "Chaque recalage s'accompagne de sa borne d'erreur. Entre deux recalages, la centrale inertielle porte la position et la borne s'élargit."
     ),
   },
 ];
@@ -182,7 +183,7 @@ const HOW_POINTS = [
   {
     t: fr("Il complète la centrale inertielle"),
     d: fr(
-      "La centrale inertielle donne une estimation lisse et continue. Chaque recalage magnétique ramène sa dérive."
+      "La centrale inertielle donne une estimation lisse et continue. Chaque recalage magnétique corrige sa dérive."
     ),
   },
   {
@@ -192,7 +193,7 @@ const HOW_POINTS = [
   {
     t: fr("Fondé sur le diamant"),
     d: fr(
-      "Température ambiante. Tient sur la plateforme. Quatre axes cristallins : le vecteur vient du réseau."
+      "Température ambiante. Robuste à bord. Quatre axes cristallins : le vecteur vient du cristal."
     ),
     link: { href: "/fr/technology#diamond", label: "Pourquoi le diamant" },
   },
@@ -215,7 +216,7 @@ const SITUATIONS: Situation[] = [
     label: fr("Levés et prospection"),
     title: fr("Une position bornée pour chaque mesure."),
     body: fr(
-      "Un levé magnétique aéroporté ne vaut que par la position de chaque mesure et le calme de la plateforme. L'instrument est conçu pour les deux : il rejette à bord le champ propre de l'aéronef et maintient chaque position dans sa borne, y compris là où le positionnement par satellite est perdu."
+      "Un levé magnétique aéroporté ne vaut que par la position de chaque mesure et le calme magnétique de l'aéronef. L'instrument est conçu pour aider sur les deux points : rejeter à bord le champ propre de l'aéronef, et maintenir chaque position dans sa borne, y compris là où le positionnement par satellite est perdu."
     ),
     status: [fr("Mission de démonstration disponible"), fr("Issu du modèle")],
     photo: {
@@ -229,7 +230,7 @@ const SITUATIONS: Situation[] = [
     label: fr("En mer"),
     title: fr("Hors de portée des satellites, toujours dans le champ."),
     body: fr(
-      "Des navires signalent des interférences sur le positionnement par satellite dans plusieurs zones maritimes, et les drones qui surveillent les ports et les côtes en dépendent aussi. Sous l'eau, les signaux des satellites n'arrivent jamais. Le champ magnétique de la Terre, lui, les atteint tous."
+      "Des navires signalent des interférences sur le positionnement par satellite dans plusieurs zones maritimes, et les drones qui surveillent les ports et les côtes en dépendent aussi. Sous l'eau, les signaux des satellites n'arrivent jamais. Le champ magnétique de la Terre, lui, est présent partout."
     ),
     status: [fr("Dans notre périmètre de conception"), fr("Pas encore de mission de démonstration")],
     photo: {
@@ -242,7 +243,7 @@ const SITUATIONS: Situation[] = [
     label: fr("Dans les airs"),
     title: fr("À travers un espace aérien brouillé et leurré."),
     body: fr(
-      "Avions et drones traversent des régions où les signaux des satellites sont brouillés ou leurrés. La signature magnétique du sol en dessous ne dépend d'aucun de ces signaux."
+      "Avions et drones traversent des régions où les signaux des satellites sont brouillés ou leurrés. La signature magnétique du sol survolé ne dépend d'aucun de ces signaux."
     ),
     status: [fr("Mission de démonstration disponible"), fr("Issu du modèle")],
     photo: {
@@ -256,7 +257,7 @@ const SITUATIONS: Situation[] = [
     label: fr("Dans l'espace"),
     title: fr("Au-delà de la portée de la navigation par satellite."),
     body: fr(
-      "Aucun satellite de navigation ne tourne autour de Mars. Sa croûte garde par endroits un champ magnétique fossile, et notre mission de démonstration fait naviguer un éclaireur sur ce champ."
+      "Aucun satellite de navigation ne tourne autour de Mars. Sa croûte garde par endroits un champ magnétique fossile, et notre mission de démonstration fait naviguer un engin de reconnaissance grâce à ce champ."
     ),
     status: [fr("Mission de démonstration disponible"), fr("Issu du modèle")],
     photo: {
@@ -264,7 +265,7 @@ const SITUATIONS: Situation[] = [
       alt: fr("Un petit engin spatial au-dessus d'une planète."),
     },
     clip: { poster: "/video/situations/space-v4-poster.webp", sources: [{ src: "/video/situations/space-v4.webm", type: "video/webm" }, { src: "/video/situations/space-v4.mp4", type: "video/mp4" }] },
-    link: { href: "/instrument?profile=space", label: fr("Piloter l'éclaireur martien (en anglais)") },
+    link: { href: "/instrument?profile=space", label: fr("Piloter la mission martienne (en anglais)") },
   },
 ];
 
@@ -284,7 +285,7 @@ const OFFERS = [
   {
     t: fr("Des sessions de simulation expertes"),
     d: fr(
-      "Votre mission jouée de bout en bout dans notre simulation, avec nous. La simulation est encore en cours de calibration : elle est utile en relatif, pour comparer des options, pas pour promettre un chiffre."
+      "Votre mission jouée de bout en bout dans notre simulation, avec nous. La simulation reste à calibrer sur le matériel : elle est utile en valeurs relatives, pour comparer des options, pas pour promettre un chiffre."
     ),
   },
 ];
@@ -307,15 +308,15 @@ const FAQ: FaqItem[] = [
   {
     q: fr("Remplace-t-il la centrale inertielle ?"),
     a: fr(
-      "Non. Il complète la centrale inertielle, il ne la remplace pas. La centrale inertielle donne une estimation lisse et continue, qui dérive avec le temps. Chaque recalage magnétique corrige cette dérive, et chaque recalage vient avec sa borne d'erreur."
+      "Non. Il complète la centrale inertielle, il ne la remplace pas. La centrale inertielle donne une estimation lisse et continue, qui dérive avec le temps. Chaque recalage magnétique corrige cette dérive, et chaque recalage s'accompagne de sa borne d'erreur."
     ),
   },
   {
     q: fr("Peut-il être leurré ?"),
     a: fr(
-      "Il est passif : il lit le champ propre de la Terre et n'a besoin d'aucun signal extérieur. Cela ne le rend pas invulnérable. Une source magnétique placée à proximité peut perturber un magnétomètre. L'instrument est conçu pour le détecter et le dire. Dans notre mission de démonstration, vous pouvez jouer cette attaque vous-même."
+      "Il est passif : il lit le champ propre de la Terre et n'a besoin d'aucun signal extérieur. Cela ne le rend pas invulnérable. Une source magnétique placée à proximité peut perturber un magnétomètre. L'instrument est conçu pour le détecter et le dire. Dans notre mission de démonstration, vous pouvez lancer cette attaque vous-même."
     ),
-    link: { href: "/instrument", label: fr("Jouer l'attaque dans la mission de démonstration (en anglais)") },
+    link: { href: "/instrument", label: fr("Lancer l'attaque dans la mission de démonstration (en anglais)") },
   },
   {
     q: fr("Qu'est-ce qui le limite ?"),
@@ -326,13 +327,13 @@ const FAQ: FaqItem[] = [
   {
     q: fr("Que vendez-vous aujourd'hui ?"),
     a: fr(
-      "Des études et des travaux de programme, pas des unités. Nous proposons des études de faisabilité et d'intégration sur votre profil de mission et des sessions de simulation expertes, et nous cherchons des programmes à rejoindre avec des intégrateurs de navigation et des porteurs de programme. Les unités viennent ensuite, issues de ces programmes."
+      "Des études et des travaux de programme, pas des appareils. Nous proposons des études de faisabilité et d'intégration sur votre profil de mission et des sessions de simulation expertes, et nous cherchons à rejoindre des programmes, avec des intégrateurs de navigation et des porteurs de programme. Les appareils viennent ensuite, issus de ces programmes."
     ),
   },
   {
     q: fr("Où en êtes-vous aujourd'hui ?"),
     a: fr(
-      `En ${FACTS_AS_OF}, ${lowerFirst(STAGE_LINE)} Toute la chaîne de navigation est jouée de bout en bout en simulation, et chaque résultat que nous montrons est issu du modèle. ${PATENT_DETAIL}`
+      `En ${FACTS_AS_OF}, ${lowerFirst(STAGE_LINE)} Les premières mesures sont prévues au premier semestre 2027. Toute la chaîne de navigation est jouée de bout en bout en simulation, et chaque résultat que nous montrons est issu du modèle. ${PATENT_DETAIL}`
     ),
   },
 ];
@@ -417,7 +418,7 @@ export default function NavigationPage() {
               </Lead>
               <Body className="max-w-xl mt-4">
                 {fr(
-                  "L'instrument lit le champ magnétique de la Terre, le compare à une carte et rend chaque position avec une borne d'erreur garantie."
+                  "L'instrument lit le champ magnétique de la Terre, le compare à une carte et donne chaque position avec une borne d'erreur garantie."
                 )}
               </Body>
             </div>
@@ -460,12 +461,12 @@ export default function NavigationPage() {
 
       {/* On this page */}
       <nav aria-label="Sur cette page" className="hairline">
-        <ul className="max-w-6xl mx-auto px-6 md:px-8 py-5 flex flex-wrap gap-x-7 gap-y-3">
+        <ul className="max-w-6xl mx-auto px-6 md:px-8 py-5 flex flex-wrap gap-x-6 gap-y-2">
           {ON_THIS_PAGE.map((j) => (
             <li key={j.id}>
               <a
                 href={`#${j.id}`}
-                className="text-sm font-medium transition-colors text-[color:var(--text-secondary)] hover:text-[color:var(--text-primary)]"
+                className="text-sm transition-colors text-[color:var(--muted)] hover:text-[color:var(--text-primary)]"
               >
                 {j.label}
               </a>
@@ -479,11 +480,11 @@ export default function NavigationPage() {
         <Reveal>
           <Eyebrow>Le problème</Eyebrow>
           <H2 className="max-w-3xl mb-6">
-            {fr("La navigation par satellite est désormais un signal contesté.")}
+            {fr("Les signaux des satellites sont désormais contestés.")}
           </H2>
           <Lead className="max-w-3xl">
             {fr(
-              "Le brouillage et le leurrage de la navigation par satellite touchent désormais des régions entières autour des zones de conflit, parmi lesquelles la mer Baltique, la mer Noire, la Méditerranée orientale et le Moyen-Orient. La carte en direct ci-dessous est reconstruite chaque jour à partir des données des avions."
+              "Le brouillage et le leurrage de la navigation par satellite touchent désormais des régions entières autour des zones de conflit, parmi lesquelles la mer Baltique, la mer Noire, la Méditerranée orientale et le Moyen-Orient. La carte ci-dessous est reconstruite chaque jour à partir des données des avions."
             )}
           </Lead>
           <SourceNote
@@ -560,7 +561,7 @@ export default function NavigationPage() {
           <Reveal delay={100}>
             <Lead>
               {fr(
-                "Nous rendons chaque position avec sa borne d'erreur : le rayon dans lequel la position réelle est conçue pour rester, pour un risque annoncé."
+                "Chaque position est donnée avec sa borne d'erreur : un rayon conçu pour contenir la position réelle, pour un risque annoncé."
               )}
             </Lead>
             <Body className="mt-4">
@@ -600,7 +601,7 @@ export default function NavigationPage() {
       <Prose id="how">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-12 lg:gap-16 items-center">
           <Reveal>
-            <Eyebrow>Comment ça marche</Eyebrow>
+            <Eyebrow>Le fonctionnement</Eyebrow>
             <H2 className="mb-6">
               {fr("La Terre a une empreinte magnétique, et elle est cartographiée.")}
             </H2>
@@ -616,22 +617,7 @@ export default function NavigationPage() {
             </Body>
           </Reveal>
           <Reveal delay={120}>
-            <Plate
-              caption={fr(
-                "Les mesures prises le long de la trajectoire, comparées à la carte magnétique, donnent un recalage."
-              )}
-            >
-              <div
-                role="img"
-                aria-label={fr(
-                  "Un véhicule compare les mesures de son magnétomètre à une carte magnétique pour corriger sa position."
-                )}
-              >
-                <div aria-hidden="true">
-                  <VerticalGlyph slug="navigation" lang="fr" />
-                </div>
-              </div>
-            </Plate>
+            <FieldImage slug="navigation" lang="fr" captioned rounded sizes="(min-width: 1024px) 46vw, 100vw" />
           </Reveal>
         </div>
 
@@ -645,7 +631,8 @@ export default function NavigationPage() {
         </Reveal>
 
         <div className="mt-16 md:mt-24">
-          <Steps
+          <StoryPlates
+            lang="fr"
             eyebrow="Quatre étapes"
             title={
               <>
@@ -655,6 +642,7 @@ export default function NavigationPage() {
               </>
             }
             lead="Il complète la centrale inertielle, il ne la remplace pas."
+            aside={<Film lang="fr" />}
             steps={HOW_STEPS}
           />
         </div>
@@ -739,7 +727,7 @@ export default function NavigationPage() {
         <Reveal>
           <Eyebrow>Ce que nous proposons</Eyebrow>
           <H2 className="max-w-3xl mb-6">
-            {fr("D'abord un marché de programmes, ensuite des unités.")}
+            {fr("Des programmes d'abord, des appareils ensuite.")}
           </H2>
           <Lead className="max-w-3xl mb-14">
             {fr(
@@ -767,7 +755,7 @@ export default function NavigationPage() {
               {fr("Parler d'un programme")} <span aria-hidden>→</span>
             </Link>
             <p className="text-[15px] leading-7" style={{ color: "var(--muted)" }}>
-              Les unités viennent ensuite, issues des programmes.
+              Les appareils viennent ensuite, issus des programmes.
             </p>
           </div>
         </Reveal>
@@ -847,7 +835,7 @@ export default function NavigationPage() {
               Piloter une mission (en anglais) <span aria-hidden>→</span>
             </Link>
             <Link href="/fr/contact" className="btn-ghost self-start">
-              Nous contacter
+              Nous contacter <span aria-hidden>→</span>
             </Link>
           </div>
           <p className="text-[15px] leading-7 mt-12" style={{ color: "var(--text-secondary)" }}>

@@ -4,17 +4,13 @@ import Link from "next/link";
 import NewsCard from "../../components/NewsCard";
 import { Prose, Body, PageHeader } from "../../components/kit";
 import { BRAND, LINKEDIN_URL } from "../../lib/facts";
+import { shareImage } from "../../lib/share-image";
 import { POSTS, POST_TAGS, getPost, type Post, type PostTag } from "../../lib/news";
 
 const DESCRIPTION =
   "Milestones, events and insights from Spectral Flow: diamond quantum sensors, and navigation you can trust without GPS.";
 
-const OG_IMAGE = {
-  url: "/opengraph-image",
-  width: 1200,
-  height: 630,
-  alt: `${BRAND} · Diamond quantum sensors`,
-};
+const OG_IMAGE = shareImage("en", "news", `${BRAND} · News`);
 
 export const metadata: Metadata = {
   title: "News",
@@ -49,7 +45,7 @@ const TAG_LABEL: Record<PostTag, string> = {
 };
 
 /* Featured entries, shown as cards above the full list. */
-const FEATURED_SLUGS = ["first-mobile-prototype-designed", "contested-satellite-navigation"];
+const FEATURED_SLUGS = ["two-roles-open-2027", "european-project-selected"];
 const FEATURED = FEATURED_SLUGS.map((slug) => getPost(slug)).filter((p): p is Post => Boolean(p));
 
 /* The full list, grouped by month. POSTS is sorted newest first, so each

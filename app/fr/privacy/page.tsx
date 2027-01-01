@@ -1,4 +1,4 @@
-// fr-source: app/(en)/privacy/page.tsx sha256:fffb46b1b6410259
+// fr-source: app/(en)/privacy/page.tsx sha256:ecc0ca563ea5af3b
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -48,7 +48,7 @@ export default function Privacy() {
           Le responsable du traitement est <strong style={strong}>{LEGAL_NAME}</strong>,{" "}
           {ADDRESS.street}, {ADDRESS.postalCode} {ADDRESS.locality}, {ADDRESS.country}. Pour toute
           question sur vos données, écrivez à{" "}
-          <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: "var(--accent)" }}>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4" style={{ color: "var(--accent)" }}>
             {CONTACT_EMAIL}
           </a>
           .
@@ -78,7 +78,9 @@ export default function Privacy() {
         <Body className="max-w-3xl mb-4">
           <strong style={strong}>Journaux techniques.</strong> Notre hébergeur, Vercel Inc.
           (États-Unis), peut traiter des données techniques courantes (par exemple l’adresse IP, le
-          navigateur et l’horodatage) pour diffuser et sécuriser le site.
+          navigateur et l’horodatage) pour diffuser et sécuriser le site. À l’envoi du formulaire,
+          votre adresse IP est aussi gardée un court moment dans la mémoire du serveur, afin de
+          limiter les envois répétés&nbsp;; nous ne l’enregistrons pas.
           Base légale&nbsp;: notre intérêt légitime à assurer la sécurité et le bon fonctionnement
           du site.
         </Body>
@@ -93,8 +95,8 @@ export default function Privacy() {
           pour identifier les visiteurs.
         </Body>
         <Body className="max-w-3xl mb-4">
-          <strong style={strong}>Carte des interférences GNSS en direct.</strong> Certaines pages
-          affichent une carte en direct de gpsjam.org, un site tiers exploité par John Wiseman. La
+          <strong style={strong}>Carte quotidienne des interférences GNSS.</strong> Certaines pages
+          affichent une carte quotidienne de gpsjam.org, un site tiers exploité par John Wiseman. La
           carte se charge automatiquement lorsque vous approchez de cette partie de la page&nbsp;:
           votre navigateur se connecte alors à gpsjam.org, qui reçoit votre adresse IP et des
           données techniques courantes. Dans la carte, gpsjam.org peut charger ses propres
@@ -145,7 +147,7 @@ export default function Privacy() {
           Conformément au RGPD, vous disposez d’un droit d’accès, de rectification et d’effacement
           de vos données personnelles, du droit d’en limiter le traitement ou de vous y opposer,
           ainsi que du droit à la portabilité de vos données. Pour exercer ces droits, écrivez à{" "}
-          <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: "var(--accent)" }}>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4" style={{ color: "var(--accent)" }}>
             {CONTACT_EMAIL}
           </a>
           .
@@ -153,7 +155,7 @@ export default function Privacy() {
         <Body className="max-w-3xl">
           Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une
           réclamation à l’autorité française de protection des données, la CNIL (
-          <a href="https://www.cnil.fr" style={{ color: "var(--accent)" }} target="_blank" rel="noopener noreferrer">
+          <a href="https://www.cnil.fr" className="underline underline-offset-4" style={{ color: "var(--accent)" }} target="_blank" rel="noopener noreferrer">
             cnil.fr
           </a>
           ).
@@ -163,7 +165,7 @@ export default function Privacy() {
       <Prose>
         <Body className="max-w-3xl">
           Voir aussi nos{" "}
-          <Link href="/fr/legal" style={{ color: "var(--accent)" }}>
+          <Link href="/fr/legal" className="underline underline-offset-4" style={{ color: "var(--accent)" }}>
             mentions légales
           </Link>
           . Cette politique peut être mise à jour&#8239;; la version en vigueur fait foi.

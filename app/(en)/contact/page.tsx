@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import Reveal from "../../components/Reveal";
 import ContactForm, { ContactFormStatic } from "../../components/ContactForm";
 import { Prose, Eyebrow, H2, Body, PageHeader } from "../../components/kit";
+import { rolesOpen } from "../../lib/careers";
 import {
   CONTACT_EMAIL,
   CTA_CAREERS,
@@ -18,6 +19,9 @@ import { BRAND, LEGAL_NAME, ADDRESS, SITE_URL, SHARE_IMAGE } from "../../lib/fac
 import { RESEARCH_PARTNERS_LINE } from "../../lib/supporters";
 
 const DESCRIPTION = `Talk to ${BRAND} about diamond quantum sensors: navigation programmes, research collaborations, the model-derived datasheet, expert simulation sessions, press and careers. Email ${CONTACT_EMAIL}.`;
+
+// The open roles follow their closing date (app/lib/careers.ts).
+export const revalidate = 21600;
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -63,6 +67,20 @@ const PAGE_JSONLD = {
 /** A contact link set in ink, with the one blue on the arrow. */
 const LINK_STYLE = { color: "var(--text-primary)", fontSize: "1.05rem" } as const;
 
+/** The open roles while applications last, then a standing invitation. */
+function CareersNote() {
+  return (
+    <>
+      {rolesOpen()
+        ? "Two roles are open until 24 January 2027: a research scientist and an industrialisation engineer. Internships in diamond nanofabrication and quantum sensing will follow in 2027. "
+        : "No role is open at the moment. Internships in diamond nanofabrication and quantum sensing will follow in 2027. "}
+      <Link href="/careers" className="textlink">
+        Careers
+      </Link>
+    </>
+  );
+}
+
 /** Who writes to us, and where each reason lands in the form. */
 const CHANNELS: {
   eyebrow: string;
@@ -92,7 +110,7 @@ const CHANNELS: {
     eyebrow: "Expert simulation session",
     label: "Request an expert simulation session",
     href: CTA_SIMULATION,
-    body: "The Instrument, our public mission demos, is open to everyone in the browser. Expert sessions go deeper, under agreement, on our full engineering simulation.",
+    body: "Our public mission demos are open to everyone in the browser. Expert sessions go further, on our full engineering simulation, once an agreement is signed.",
   },
   {
     eyebrow: "Press",
@@ -112,7 +130,7 @@ const CHANNELS: {
     eyebrow: "Careers",
     label: "Write to us",
     href: CTA_CAREERS,
-    body: "We are a young company. In 2027 we will open internships in diamond nanofabrication and quantum sensing, and engineering roles.",
+    body: <CareersNote />,
   },
 ];
 
@@ -126,7 +144,7 @@ const CHECKS = [
   },
   {
     t: "Read the method.",
-    d: "Our simulation is checked against a validation register of more than a hundred published results; quantitative validation covers the subset whose experimental conditions are documented well enough, and the list is available. When the model and an experiment disagree, the experiment wins.",
+    d: "The simulation rests on physics and mathematics, and more than a hundred published experiments help us improve it. The list is available on request.",
     href: "/technology#simulation",
     label: "See simulation first",
   },
@@ -162,7 +180,7 @@ export default function Contact() {
       <Prose>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           <Reveal>
-            <H2 className="mb-8">Reach out.</H2>
+            <H2 className="mb-8">How to reach us.</H2>
             <div className="flex flex-col gap-7">
               {CHANNELS.map((c) => (
                 <div key={c.eyebrow} className="hairline pt-5">
@@ -189,11 +207,14 @@ export default function Contact() {
           </Reveal>
 
           <Reveal delay={120}>
-            <div id="message" className="card p-7 md:p-8 md:sticky md:top-24">
-              <H2 className="mb-6">Send a message.</H2>
-              <Suspense fallback={<ContactFormStatic />}>
-                <ContactForm />
-              </Suspense>
+            {/* .card sets its own position, so the sticky box is a wrapper */}
+            <div id="message" className="md:sticky md:top-24">
+              <div className="card p-7 md:p-8">
+                <H2 className="mb-6">Send a message.</H2>
+                <Suspense fallback={<ContactFormStatic />}>
+                  <ContactForm />
+                </Suspense>
+              </div>
             </div>
           </Reveal>
         </div>

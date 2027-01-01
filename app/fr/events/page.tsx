@@ -1,4 +1,4 @@
-// fr-source: app/(en)/events/page.tsx sha256:a0ecaa0a1ee7e952
+// fr-source: app/(en)/events/page.tsx sha256:0ead4e25d66d49ac
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -15,7 +15,7 @@ import { POSTS } from "../../lib/fr/news";
 
 const PAGE_PATH = "/fr/events";
 const DESCRIPTION =
-  "Où rencontrer Spectral Flow en personne : les événements où nous présentons notre projet et ceux auxquels nous assistons, et comment prendre rendez-vous pour piloter avec nous notre mission de démonstration.";
+  "Où rencontrer Spectral Flow, et comment prendre rendez-vous pour piloter avec nous une mission de démonstration.";
 
 export const metadata: Metadata = {
   title: "Événements",
@@ -129,7 +129,7 @@ export default function EventsPage() {
       <PageHeader
         eyebrow="Événements"
         title="Où nous rencontrer."
-        intro="Nous emmenons notre mission de démonstration aux événements ci-dessous. Retrouvez-nous sur place pour piloter une mission ensemble, ou pour parler d’un programme."
+        intro="Nous emmenons notre mission de démonstration aux rencontres de l’industrie et de la recherche. Pour piloter une mission ensemble, ou pour parler d’un programme, écrivez-nous."
       />
 
       {/* Upcoming */}
@@ -162,13 +162,13 @@ export default function EventsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-16 items-start">
           <Reveal>
             <Eyebrow>Nous rencontrer</Eyebrow>
-            <H2 className="mb-6">Prenez rendez-vous avant le jour&nbsp;J.</H2>
+            <H2 className="mb-6">Prenons rendez-vous.</H2>
             <Lead className="mb-8">
-              Écrivez-nous en indiquant l’événement, votre organisation et ce sur quoi vous
-              travaillez. Nous vous proposerons un créneau et apporterons la démonstration.
+              Présentez-nous votre organisation et ce sur quoi vous travaillez. Nous vous proposerons
+              un créneau et apporterons la démonstration.
             </Lead>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-              <Link href="/fr/contact" className="btn-primary self-start">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-4 sm:gap-x-6">
+              <Link href="/fr/contact" className="btn-primary self-start whitespace-nowrap">
                 Demander un rendez-vous <span aria-hidden>→</span>
               </Link>
               <Link href="/instrument" hrefLang="en" className="textlink">

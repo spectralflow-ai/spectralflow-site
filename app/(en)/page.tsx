@@ -3,8 +3,10 @@ import { languages } from "../lib/i18n";
 import Link from "next/link";
 import { getImageProps } from "next/image";
 import Reveal from "../components/Reveal";
-import Steps from "../components/Steps";
-import MissionChart from "../components/MissionChart";
+import NavStory from "../components/NavStory";
+import Film from "../components/Film";
+import FieldImage from "../components/FieldImage";
+import DemoClip from "../components/DemoClip";
 import ErrorBound from "../components/ErrorBound";
 import DuotoneClip from "../components/DuotoneClip";
 import DuotonePhoto from "../components/DuotonePhoto";
@@ -15,7 +17,6 @@ import GnssMap from "../components/GnssMap";
 import NewsCard from "../components/NewsCard";
 import EventCard from "../components/EventCard";
 import Supporters from "../components/Supporters";
-import VerticalIcon from "../components/VerticalIcon";
 import { Prose, Cinema, Eyebrow, H2, Lead, Body } from "../components/kit";
 import {
   BRAND,
@@ -32,6 +33,7 @@ import {
 } from "../lib/facts";
 import { NAV } from "../lib/nav";
 import { latestPosts } from "../lib/news";
+import { rolesOpen } from "../lib/careers";
 import { todayISO, upcomingEvents } from "../lib/events";
 import { CTA_PROGRAMME, CTA_SIMULATION } from "../lib/contact";
 import type { ProfileKey } from "./instrument/profiles";
@@ -65,8 +67,8 @@ export const metadata: Metadata = {
   },
 };
 
-// Re-render once a day so the "Meet us" block drops events once they are past.
-export const revalidate = 86400;
+// Re-rendered every six hours, so that past events and closed roles leave the page.
+export const revalidate = 21600;
 
 /* ----- Hero ------------------------------------------------------------ */
 
@@ -112,7 +114,6 @@ const PORTRAIT_TRACK = {
  * track does not follow any one channel.
  */
 const HERO_VIDEO = {
-  poster: "/img/v3/hero-estuary-pp.webp",
   sources: [
     { src: "/video/hero-estuary-pp.webm", type: "video/webm" },
     { src: "/video/hero-estuary-pp.mp4", type: "video/mp4" },
@@ -244,7 +245,6 @@ function Hero() {
         <HeroVideo
           sources={HERO_VIDEO.sources}
           smallSources={HERO_VIDEO.smallSources}
-          poster={HERO_VIDEO.poster}
           veilClassName=""
           still={null}
           track={null}
@@ -362,7 +362,7 @@ const SITUATIONS: HomeSituation[] = [
   },
   {
     title: "In space",
-    text: "In orbit, satellite positioning cannot always be counted on. Around Mars there is none at all: a spacecraft has to work out where it is on its own.",
+    text: "In orbit, satellite positioning cannot always be counted on. Around Mars there is none at all: a craft is located by radio tracking from Earth, or by its own sensors.",
     src: "/img/v3/smallsat.webp",
     alt: "Illustration of a small satellite in orbit above the Earth.",
     clip: { poster: "/video/situations/space-v4-poster.webp", sources: [{ src: "/video/situations/space-v4.webm", type: "video/webm" }, { src: "/video/situations/space-v4.mp4", type: "video/mp4" }] },
@@ -379,7 +379,7 @@ const FIGURES: Figure[] = [
   {
     id: "iata-2025-safety-report",
     big: "+193%",
-    text: "Reported jamming events rose 67% in 2025 compared with 2023, and reported GPS spoofing incidents 193%.",
+    text: "Reported GPS spoofing incidents rose 193% in 2025 compared with 2023, and reported jamming events rose 67%.",
   },
   {
     id: "opsgroup-2024",
@@ -408,7 +408,7 @@ const NAV_STEPS = [
   {
     n: "03",
     t: "Match",
-    d: "The cleaned reading is matched against the magnetic map of the area to fix the position.",
+    d: "The cleaned readings along the track are matched against the magnetic map of the area to fix the position.",
   },
   {
     n: "04",
@@ -449,7 +449,7 @@ const MISSION_PROFILES: { key: ProfileKey; kicker: string; title: string; text: 
     key: "defence",
     kicker: "In the air",
     title: "Flight without GPS",
-    text: "Fly a leg with satellite positioning jammed, then inject faults into your own instrument.",
+    text: "Fly a leg with satellite positioning jammed, then inject a fault into your own instrument.",
   },
   {
     key: "space",
@@ -497,7 +497,7 @@ const MILESTONES: Milestone[] = [
   {
     date: "Next",
     title: "First measurements",
-    text: "First measurements on the assembled prototype, then tests on the move.",
+    text: "Planned for the first half of 2027, on the assembled prototype. Tests on the move will follow.",
     state: "next",
   },
 ];
@@ -591,6 +591,20 @@ export default function Home() {
     <main>
       <Hero />
 
+      {/* ========================== OPEN ROLES ========================== */}
+      {rolesOpen() && (
+        <section aria-label="Open roles" className="cinema hairline">
+          <div className="max-w-6xl mx-auto px-6 md:px-8 py-5 flex flex-wrap items-center justify-between gap-x-10 gap-y-2">
+            <p className="text-[15px] leading-7" style={{ color: "var(--text-primary)" }}>
+              Two roles are open until 24 January 2027: a research scientist and an industrialisation engineer.
+            </p>
+            <Link href="/careers" className="textlink">
+              See the roles <span aria-hidden>→</span>
+            </Link>
+          </div>
+        </section>
+      )}
+
       {/* ========================= THE PROBLEM ========================= */}
       <Cinema id="problem">
         <Reveal>
@@ -629,7 +643,7 @@ export default function Home() {
 
         <div
           className="grid grid-cols-1 md:grid-cols-2 gap-px mt-14 rounded-[var(--radius)] overflow-hidden"
-          style={{ background: "var(--border)" }}
+          style={{ background: "var(--border)", border: "1px solid var(--border)" }}
         >
           {FIGURE_SOURCES.map((f) => (
             <div key={f.id} className="p-7 md:p-9" style={{ background: "var(--background)" }}>
@@ -710,10 +724,11 @@ export default function Home() {
 
       {/* ========================= HOW IT WORKS ========================= */}
       <Prose id="how">
-        <Steps
+        <NavStory
           eyebrow="How it works"
           title="From the Earth's field to a bounded fix."
-          lead="Four steps, on board. It completes the inertial unit, it does not replace it."
+          lead="Four steps, on board. The instrument complements the inertial unit; it does not replace it."
+          aside={<Film />}
           steps={NAV_STEPS}
         />
         <Reveal>
@@ -776,8 +791,8 @@ export default function Home() {
             <Eyebrow>Mission demos</Eyebrow>
             <H2 className="mb-6">Fly a mission.</H2>
             <Lead>
-              Our mission demos fly the whole navigation chain in simulation, live in your browser: a
-              magnetic map, a vehicle with its own interference, the sensor and the navigation filter.
+              Our mission demos fly the whole navigation chain in your browser, computed in
+              simulation: a magnetic map, a vehicle with its own interference, the sensor and the navigation filter.
             </Lead>
           </Reveal>
           <Reveal delay={90}>
@@ -790,7 +805,7 @@ export default function Home() {
         </div>
 
         <Reveal>
-          <MissionChart />
+          <DemoClip />
         </Reveal>
 
         <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
@@ -861,22 +876,22 @@ export default function Home() {
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {PLATFORM.map((v, i) => (
             <Reveal key={v.href} as="li" delay={i * 70}>
-              <Link href={v.href} className="card p-6 h-full flex flex-col gap-3">
-                <span className="flex items-center justify-between gap-3">
-                  <VerticalIcon slug={v.slug} />
-                  {i === 0 && <span className="pill">First</span>}
-                </span>
-                <h3 className="font-semibold text-lg display mt-1" style={{ color: "var(--text-primary)" }}>
-                  {v.label}
-                </h3>
-                {v.blurb && (
-                  <span className="text-[15px] leading-7 flex-1" style={{ color: "var(--muted)" }}>
-                    {v.blurb}
+              <Link href={v.href} className="card h-full flex flex-col overflow-hidden">
+                <FieldImage slug={v.slug} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
+                {i === 0 && <span className="pill absolute left-4 top-4">First</span>}
+                <div className="p-6 pt-5 flex-1 flex flex-col gap-2.5">
+                  <h3 className="font-semibold text-lg display" style={{ color: "var(--text-primary)" }}>
+                    {v.label}
+                  </h3>
+                  {v.blurb && (
+                    <p className="text-[15px] leading-7 flex-1" style={{ color: "var(--muted)" }}>
+                      {v.blurb}
+                    </p>
+                  )}
+                  <span className="textlink mt-1">
+                    Explore <span aria-hidden>→</span>
                   </span>
-                )}
-                <span className="textlink mt-2">
-                  Explore <span aria-hidden>→</span>
-                </span>
+                </div>
               </Link>
             </Reveal>
           ))}
@@ -957,7 +972,7 @@ export default function Home() {
               Get in touch <span aria-hidden>→</span>
             </Link>
             <Link href="/instrument" className="btn-ghost self-start">
-              Fly a mission
+              Fly a mission <span aria-hidden>→</span>
             </Link>
           </div>
         </Reveal>

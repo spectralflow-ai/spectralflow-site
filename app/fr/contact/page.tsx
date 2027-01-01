@@ -1,4 +1,4 @@
-// fr-source: app/(en)/contact/page.tsx sha256:11deb5a324513270
+// fr-source: app/(en)/contact/page.tsx sha256:5b6bbf596bd0e3cf
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import Reveal from "../../components/Reveal";
 import ContactForm, { ContactFormStatic } from "../../components/ContactForm";
 import { Prose, Eyebrow, H2, Body, PageHeader } from "../../components/kit";
+import { rolesOpen } from "../../lib/careers";
 import {
   CONTACT_EMAIL,
   CTA_CAREERS,
@@ -19,7 +20,10 @@ import { BRAND, LEGAL_NAME, ADDRESS, SITE_URL } from "../../lib/facts";
 import { SHARE_IMAGE } from "../../lib/fr/facts";
 import { RESEARCH_PARTNERS_LINE } from "../../lib/fr/supporters";
 
-const DESCRIPTION = `Parlez avec ${BRAND} des capteurs quantiques à diamant : programmes de navigation, collaborations de recherche, fiche technique issue du modèle, sessions de simulation expertes, presse et carrières. Écrivez à ${CONTACT_EMAIL}.`;
+const DESCRIPTION = `Écrire à ${BRAND} : programmes de navigation, collaborations de recherche, fiche technique, sessions de simulation, presse et carrières.`;
+
+// The open roles follow their closing date (app/lib/careers.ts).
+export const revalidate = 21600;
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -66,6 +70,20 @@ const PAGE_JSONLD = {
 /** A contact link set in ink, with the one blue on the arrow. */
 const LINK_STYLE = { color: "var(--text-primary)", fontSize: "1.05rem" } as const;
 
+/** Les postes ouverts tant que les candidatures durent, puis une invitation permanente. */
+function CareersNote() {
+  return (
+    <>
+      {rolesOpen()
+        ? "Deux postes sont ouverts jusqu’au 24 janvier 2027\u00A0: recherche et industrialisation. Des stages en nanofabrication du diamant et en capteurs quantiques suivront en 2027. "
+        : "Aucun poste n’est ouvert pour le moment. Des stages en nanofabrication du diamant et en capteurs quantiques suivront en 2027. "}
+      <Link href="/fr/careers" className="textlink">
+        Carrières
+      </Link>
+    </>
+  );
+}
+
 /** Who writes to us, and where each reason lands in the form. */
 const CHANNELS: {
   eyebrow: string;
@@ -104,9 +122,8 @@ const CHANNELS: {
     body: (
       <>
         Les faits et les logos sont dans le{" "}
-        <Link href="/press" hrefLang="en" className="textlink">
+        <Link href="/fr/press" className="textlink">
           dossier de presse
-          <span className="sr-only"> (en anglais)</span>
         </Link>
         .
       </>
@@ -116,7 +133,7 @@ const CHANNELS: {
     eyebrow: "Carrières",
     label: "Nous écrire",
     href: CTA_CAREERS,
-    body: "Nous sommes une jeune société. En 2027, nous ouvrirons des stages en nanofabrication du diamant et en capteurs quantiques, ainsi que des postes d’ingénieur.",
+    body: <CareersNote />,
   },
 ];
 
@@ -130,7 +147,7 @@ const CHECKS = [
   },
   {
     t: "Lire la méthode.",
-    d: "Notre simulation est confrontée à un registre de validation de plus d’une centaine de résultats publiés ; la validation quantitative porte sur ceux dont les conditions expérimentales sont assez bien documentées, et la liste est disponible. Quand le modèle et une expérience divergent, l’expérience l’emporte.",
+    d: "La simulation repose sur la physique et les mathématiques, et plus d’une centaine d’expériences publiées nous aident à la faire progresser. La liste est disponible sur demande.",
     href: "/fr/technology#simulation",
     label: "Voir « La simulation d’abord »",
   },
@@ -193,11 +210,14 @@ export default function Contact() {
           </Reveal>
 
           <Reveal delay={120}>
-            <div id="message" className="card p-7 md:p-8 md:sticky md:top-24">
-              <H2 className="mb-6">Envoyer un message.</H2>
-              <Suspense fallback={<ContactFormStatic />}>
-                <ContactForm />
-              </Suspense>
+            {/* .card sets its own position, so the sticky box is a wrapper */}
+            <div id="message" className="md:sticky md:top-24">
+              <div className="card p-7 md:p-8">
+                <H2 className="mb-6">Envoyer un message.</H2>
+                <Suspense fallback={<ContactFormStatic />}>
+                  <ContactForm />
+                </Suspense>
+              </div>
             </div>
           </Reveal>
         </div>

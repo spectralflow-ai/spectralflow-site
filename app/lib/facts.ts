@@ -19,11 +19,11 @@ export const BRAND_LINE = `${BRAND} · ${DESCRIPTOR}`;
 export const SITE_URL = "https://www.spectralflow.ai";
 
 /**
- * The site's share image (app/opengraph-image.tsx). A page that sets its own
+ * The site's share image (app/og/[lang]/[card]/route.tsx). A page that sets its own
  * openGraph or twitter metadata replaces the parent's and must name it again.
  */
 export const SHARE_IMAGE = {
-  url: "/opengraph-image",
+  url: "/og/en/home",
   width: 1200,
   height: 630,
   alt: "Spectral Flow · Diamond quantum sensors. First, navigation you can trust without GPS.",
@@ -41,11 +41,6 @@ export const PATENT_LINE = "Patent applications filed in 2026";
 /** Dated detail, for Company, Press and the news archive. */
 export const PATENT_DETAIL =
   "Eighteen patent applications filed in 2026: sixteen UK provisional, two French.";
-
-/** @deprecated kept until every page migrates. Use PATENT_APPLICATIONS or PATENT_LINE. */
-export const PATENT_FAMILIES = PATENT_APPLICATIONS;
-/** @deprecated kept until every page migrates. Use PATENT_LINE. */
-export const PATENT_FAMILIES_LABEL = PATENT_LINE;
 
 /* ----- Stage --------------------------------------------------------- */
 

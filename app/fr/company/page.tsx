@@ -1,4 +1,4 @@
-// fr-source: app/(en)/company/page.tsx sha256:736afdffdd5f679a
+// fr-source: app/(en)/company/page.tsx sha256:3c41df6f3710b3a4
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -6,7 +6,6 @@ import Link from "next/link";
 import Reveal from "../../components/Reveal";
 import Supporters from "../../components/Supporters";
 import DuotonePhoto from "../../components/DuotonePhoto";
-import LogoMark from "../../components/LogoMark";
 import VerticalIcon from "../../components/VerticalIcon";
 import { Prose, Eyebrow, H2, Lead, Body, PageHeader } from "../../components/kit";
 import {
@@ -25,10 +24,9 @@ import { NAV } from "../../lib/nav";
 import { getPost } from "../../lib/fr/news";
 import {
   RESEARCH_PARTNERS_LINE,
-  SUPPORTER_KINDS,
-  supportersByKind,
 } from "../../lib/fr/supporters";
 import { VERTICALS_CONTENT } from "../../lib/fr/verticals";
+import { rolesOpen } from "../../lib/careers";
 import { frHref, languages } from "../../lib/i18n";
 
 /* ----- French typography --------------------------------------------- */
@@ -60,6 +58,9 @@ const PAGE_PATH = "/fr/company";
 const DESCRIPTION = fr(
   "Spectral Flow conçoit des capteurs quantiques à diamant, la navigation d'abord. Où nous en sommes, le fondateur, soutiens et adhésions, demandes de brevet et carrières."
 );
+
+// The open roles follow their closing date (app/lib/careers.ts).
+export const revalidate = 21600;
 
 export const metadata: Metadata = {
   title: "Société",
@@ -101,7 +102,7 @@ const SECTIONS = [
   { id: "where-we-stand", label: "Où nous en sommes" },
   { id: "team", label: "Équipe" },
   { id: "support", label: "Soutiens et adhésions" },
-  { id: "patents", label: "Brevets" },
+  { id: "patents", label: "Demandes de brevet" },
   { id: "careers", label: "Carrières" },
 ];
 
@@ -111,7 +112,7 @@ const SECTIONS = [
 const APPLICATION_LINE: Record<string, string> = {
   navigation: "Un positionnement fiable sans GPS.",
   "life-sciences": "La résonance magnétique sur de petits échantillons, et la signature magnétique des cellules.",
-  semiconductors: "Voir les chemins du courant et les défauts enfouis, sans dommage.",
+  semiconductors: "Voir les chemins du courant et les défauts enfouis, sans abîmer la pièce.",
   "quantum-computing": "Le contrôle des spins à température ambiante.",
 };
 
@@ -223,7 +224,7 @@ const MILESTONES: Milestone[] = [
   {
     status: "next",
     title: "Premières mesures",
-    body: "Premières mesures sur le prototype assemblé, puis essais en mouvement.",
+    body: "Prévues au premier semestre 2027, sur le prototype assemblé. Les essais en mouvement suivront.",
   },
 ];
 
@@ -269,22 +270,8 @@ const ON_PAPER: { k: string; v: ReactNode }[] = [
   { k: "Président", v: FOUNDER.name },
 ];
 
-/* ----- Support and memberships --------------------------------------- */
-
-/**
- * The labelled blocks of the shared Supporters component (variant "full",
- * no heading, no research line), drawn here from the French data because
- * the component prints the English module. Block labels as on /fr/en-bref.
- */
-const KIND_FR: Record<string, string> = {
-  Recognised: "Qualification",
-  "Supported by": "Accompagnement",
-  "Member of": "Adhésions",
-  "Selected for": "Sélection",
-};
-
-
 export default function Company() {
+  const open = rolesOpen();
   return (
     <main>
       <script
@@ -331,12 +318,12 @@ export default function Company() {
             <H2 className="mb-6">{fr("La navigation d'abord, puis d'autres instruments.")}</H2>
             <Lead className="mb-5">
               {fr(
-                "Un centre azote-lacune est un défaut du diamant qui se comporte comme une minuscule boussole que l'on lit à la lumière. Il fonctionne à température ambiante, et le même cœur de mesure peut servir des instruments très différents."
+                "Un centre azote-lacune est un défaut du diamant qui se comporte comme une minuscule boussole que l'on lit avec de la lumière. Il fonctionne à température ambiante, et le même cœur de mesure peut servir des instruments très différents."
               )}
             </Lead>
             <Body className="mb-4">
               {fr(
-                "Nous commençons par la navigation : un instrument conçu pour lire le champ magnétique de la Terre et rendre chaque position avec sa borne d'erreur. Le même diamant peut aussi servir les sciences du vivant, les semi-conducteurs et l'industrie, et l'informatique quantique. Ces applications suivent la navigation, chacune à son rythme."
+                "Nous commençons par la navigation : un instrument conçu pour lire le champ magnétique de la Terre et donner chaque position avec sa borne d'erreur. Le même diamant peut aussi servir les sciences du vivant, les semi-conducteurs et l'industrie, et l'informatique quantique. Ces applications suivent la navigation, chacune à son rythme."
               )}
             </Body>
             <Body>
@@ -383,18 +370,13 @@ export default function Company() {
           </Reveal>
 
           <div className="relative">
-            <span
-              aria-hidden
-              className="absolute left-[5px] top-2 bottom-2 w-px"
-              style={{ background: "var(--border-strong)" }}
-            />
             <ol className="relative" aria-label={fr(`Étapes, situation en ${FACTS_AS_OF}`)}>
               {MILESTONES.map((m, i) => (
                 <Reveal
                   as="li"
                   key={`${m.when ?? m.status}-${m.title}`}
                   delay={i * 50}
-                  className="relative pl-9 pb-9 last:pb-0"
+                  className="relative pl-9 pb-9 last:pb-0 before:absolute before:left-[5px] before:top-2 before:-bottom-2 before:w-px before:bg-[var(--border-strong)] last:before:hidden"
                 >
                   <Dot status={m.status} />
                   <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -540,10 +522,10 @@ export default function Company() {
       <Prose id="patents">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <Reveal>
-            <Eyebrow>Brevets</Eyebrow>
-            <H2 className="mb-6">{fr("Brevets en instance.")}</H2>
+            <Eyebrow>Propriété intellectuelle</Eyebrow>
+            <H2 className="mb-6">{fr("Des demandes de brevet en instance.")}</H2>
             <Body className="mb-5 max-w-lg">
-              {fr(`${PATENT_DETAIL} Leur contenu n'est pas public.`)}
+              {fr(PATENT_DETAIL)}
             </Body>
             <p className="figure-label is-plain">{fr(`Situation en ${FACTS_AS_OF}`)}</p>
           </Reveal>
@@ -570,42 +552,48 @@ export default function Company() {
       <Prose id="careers">
         <Reveal>
           <Eyebrow>{fr("Carrières")}</Eyebrow>
-          <H2 className="max-w-3xl mb-6">{fr("Deux postes sont ouverts.")}</H2>
-          <Lead className="max-w-2xl mb-10">
-            {fr(
-              "En 2027, nous construisons l'équipe qui mènera notre capteur du premier prototype au produit. Les candidatures sont ouvertes jusqu'au 24 janvier 2027."
-            )}
-          </Lead>
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl">
-            <li>
-              <Link href={frHref("/careers/research-scientist")} className="card p-6 md:p-7 h-full flex flex-col gap-3">
-                <span className="figure-label is-plain">{fr("CDI, à partir d'avril 2027")}</span>
-                <h3 className="font-semibold text-lg display" style={{ color: "var(--text-primary)" }}>
-                  Chercheuse ou chercheur, capteurs quantiques à diamant
-                </h3>
-                <span className="text-[15px] leading-7 flex-1" style={{ color: "var(--muted)" }}>
-                  {fr("Mener les mesures sur notre premier prototype, trouver ce qui le limite, et définir la prochaine génération.")}
-                </span>
-                <span className="textlink mt-2">
-                  {fr("Lire l'offre")} <span aria-hidden>→</span>
-                </span>
-              </Link>
-            </li>
-            <li>
-              <Link href={frHref("/careers/industrialisation")} className="card p-6 md:p-7 h-full flex flex-col gap-3">
-                <span className="figure-label is-plain">Mission de 40 jours, qui a vocation à mener à un poste salarié</span>
-                <h3 className="font-semibold text-lg display" style={{ color: "var(--text-primary)" }}>
-                  {fr("Ingénieure ou ingénieur d'industrialisation, capteurs quantiques")}
-                </h3>
-                <span className="text-[15px] leading-7 flex-1" style={{ color: "var(--muted)" }}>
-                  {fr("Imaginer comment dessiner ensemble le capteur et l'usine qui le fabriquera, en Europe.")}
-                </span>
-                <span className="textlink mt-2">
-                  {fr("Lire l'offre")} <span aria-hidden>→</span>
-                </span>
-              </Link>
-            </li>
-          </ul>
+          {open ? (
+            <>
+              <H2 className="max-w-3xl mb-6">{fr("Deux postes sont ouverts.")}</H2>
+              <Lead className="max-w-2xl mb-10">
+                {fr(
+                  "En 2027, nous construisons l'équipe qui mènera notre capteur du premier prototype au produit. Les candidatures sont ouvertes jusqu'au 24 janvier 2027."
+                )}
+              </Lead>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <li>
+                  <Link href={frHref("/careers/research-scientist")} className="card p-6 md:p-7 h-full flex flex-col gap-3">
+                    <span className="figure-label is-plain">{fr("CDI, à partir d'avril 2027")}</span>
+                    <h3 className="font-semibold text-lg display" style={{ color: "var(--text-primary)" }}>
+                      Chercheuse ou chercheur, capteurs quantiques à diamant
+                    </h3>
+                    <span className="text-[15px] leading-7 flex-1" style={{ color: "var(--muted)" }}>
+                      {fr("Mener les mesures sur notre premier prototype, trouver ce qui le limite, et définir la prochaine génération.")}
+                    </span>
+                    <span className="textlink mt-2">
+                      {fr("Lire l'offre")} <span aria-hidden>→</span>
+                    </span>
+                  </Link>
+                </li>
+                <li>
+                  <Link href={frHref("/careers/industrialisation")} className="card p-6 md:p-7 h-full flex flex-col gap-3">
+                    <span className="figure-label is-plain">Mission de 40 jours, qui a vocation à mener à un poste salarié</span>
+                    <h3 className="font-semibold text-lg display" style={{ color: "var(--text-primary)" }}>
+                      {fr("Ingénieure ou ingénieur d'industrialisation, capteurs quantiques")}
+                    </h3>
+                    <span className="text-[15px] leading-7 flex-1" style={{ color: "var(--muted)" }}>
+                      {fr("Imaginer comment dessiner ensemble le capteur et l'usine qui le fabriquera, en Europe.")}
+                    </span>
+                    <span className="textlink mt-2">
+                      {fr("Lire l'offre")} <span aria-hidden>→</span>
+                    </span>
+                  </Link>
+                </li>
+              </ul>
+            </>
+          ) : (
+            <H2 className="max-w-3xl mb-6">Aucun poste n’est ouvert pour le moment.</H2>
+          )}
           <Body className="mt-10 max-w-2xl">
             {fr(
               "Nous accueillons aussi les demandes de stage et les candidatures de chercheurs et de postdoctorants dont les travaux sont proches des nôtres : croissance et nanofabrication du diamant, physique du spin, photonique et navigation magnétique."
@@ -619,6 +607,9 @@ export default function Company() {
             </Link>
             .
           </Body>
+          <Link href={frHref("/careers")} className="textlink mt-6">
+            Comment nous recrutons, et comment nous écrire <span aria-hidden>→</span>
+          </Link>
         </Reveal>
       </Prose>
 
@@ -628,14 +619,14 @@ export default function Company() {
           <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 items-end">
             <div>
               <Eyebrow>Presse</Eyebrow>
-              <H2 className="max-w-2xl mb-4">{fr(`Vous écrivez sur ${BRAND} ?`)}</H2>
+              <H2 className="max-w-2xl mb-4">{fr(`Vous préparez un article sur ${BRAND} ?`)}</H2>
               <Body className="max-w-xl">
                 {fr(
                   "Les faits, le texte de présentation, le logo à télécharger et un contact presse, au même endroit."
                 )}
               </Body>
             </div>
-            <Link href="/press" hrefLang="en" className="btn-ghost">
+            <Link href="/fr/press" className="btn-ghost">
               {fr("Ouvrir le dossier de presse")} <span aria-hidden>→</span>
             </Link>
           </div>

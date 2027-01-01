@@ -3,8 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Reveal from "../../../components/Reveal";
 import { Prose, Plate, Strip, Eyebrow, H2, Lead, Body, Strong, PageHeader } from "../../../components/kit";
+import FieldImage from "../../../components/FieldImage";
 import VerticalGlyph from "../../../components/VerticalGlyph";
 import VerticalIcon from "../../../components/VerticalIcon";
+import { languages } from "../../../lib/i18n";
 import {
   ADJACENT_VERTICALS,
   VERTICALS_ORDERED,
@@ -46,7 +48,7 @@ export async function generateMetadata({
   return {
     title: v.metaTitle,
     description: v.metaDescription,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: languages(url) },
     openGraph: {
       images: [ogImage],
       title: shareTitle,
@@ -107,7 +109,20 @@ export default async function VerticalPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <PageHeader eyebrow={v.eyebrow} title={v.title} intro={v.intro} />
+      <PageHeader
+        eyebrow={v.eyebrow}
+        title={v.title}
+        intro={v.intro}
+        figure={
+          <FieldImage
+            slug={v.slug}
+            captioned
+            rounded
+            priority
+            sizes="(min-width: 1024px) 44vw, 100vw"
+          />
+        }
+      />
 
       {/* Where this application stands, before anything else */}
       <Strip>
@@ -248,7 +263,7 @@ export default async function VerticalPage({
                   {o.tagline}
                 </p>
                 <p className="figure-label mt-auto pt-3">{o.horizon.label}</p>
-                <span className="textlink" style={{ color: "var(--text-primary)" }}>
+                <span className="textlink">
                   Explore <span aria-hidden>→</span>
                 </span>
               </Link>

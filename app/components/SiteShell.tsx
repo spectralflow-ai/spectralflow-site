@@ -20,6 +20,7 @@ import {
   LINKEDIN_URL,
   REGISTERED,
   SHARE_IMAGE,
+  SIREN,
   SITE_URL,
 } from "../lib/facts";
 import { SUPPORTERS } from "../lib/supporters";
@@ -37,7 +38,7 @@ const geistMono = Geist_Mono({
 
 const TITLE = `${BRAND} · ${DESCRIPTOR} for navigation`;
 const DESCRIPTION =
-  "Spectral Flow designs diamond quantum sensors. The first application is navigation you can trust without GPS: the instrument reads the Earth's magnetic field and returns each position with its error bound.";
+  "Spectral Flow designs diamond quantum sensors. The first application is navigation you can trust without GPS: an instrument designed to read the Earth's magnetic field and return each position with its error bound.";
 
 /** The site's share image (app/opengraph-image.tsx), named: no layout sits above both languages to inherit it from. */
 const OG_IMAGE = { ...SHARE_IMAGE, type: "image/png" };
@@ -96,11 +97,18 @@ const SITE_JSONLD = {
       "@type": "Organization",
       "@id": `${SITE_URL}/#org`,
       name: BRAND,
+      alternateName: "SpectralFlow",
       legalName: LEGAL_NAME,
+      iso6523Code: `0002:${SIREN.replaceAll(" ", "")}`,
       description: DESCRIPTION,
       slogan: DESCRIPTOR,
       url: SITE_URL,
-      logo: `${SITE_URL}/icon.svg`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/press/spectral-flow-mark-1024.png`,
+        width: 1024,
+        height: 1024,
+      },
       foundingDate: REGISTERED,
       foundingLocation: { "@type": "Place", name: `${ADDRESS.locality}, ${ADDRESS.country}` },
       address: {
@@ -128,6 +136,7 @@ const SITE_JSONLD = {
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
       name: BRAND,
+      alternateName: "SpectralFlow",
       description: DESCRIPTION,
       publisher: { "@id": `${SITE_URL}/#org` },
       inLanguage: ["en", "fr"],
@@ -164,7 +173,7 @@ export default function SiteShell({
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg"
           style={{ background: "var(--accent)", color: "#FFFFFF" }}
         >
-          Skip to content
+          {lang === "fr" ? "Aller au contenu" : "Skip to content"}
         </a>
         <Nav />
         <div id="main">{children}</div>

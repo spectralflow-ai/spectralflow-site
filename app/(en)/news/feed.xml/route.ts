@@ -45,7 +45,7 @@ function contentHtml(post: Post): string {
 
   if (post.visual === "gnss-map") {
     parts.push(
-      `<p><a href="${html(abs(`/news/${post.slug}`))}">The article page includes a live map of likely GNSS interference (GPSJAM, by John Wiseman).</a></p>`
+      `<p><a href="${html(abs(`/news/${post.slug}`))}">The article page includes a daily map of likely GNSS interference (GPSJAM, by John Wiseman).</a></p>`
     );
   }
   if (post.cta) {

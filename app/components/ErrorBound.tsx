@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import MotionToggle from "./MotionToggle";
 
 /**
  * The error bound, as a quiet illustration (not data).
@@ -109,13 +110,14 @@ export default function ErrorBound({
   const oursDisc = useRef<SVGCircleElement>(null);
   const oursTrail = useRef<SVGPolylineElement>(null);
   const truthDot = useRef<SVGCircleElement>(null);
+  const offset = useRef(STATIC_T * LOOP_MS);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let raf = 0;
     let visible = false;
     let start = 0;
-    let offset = STATIC_T * LOOP_MS;
 
     const draw = (t: number) => {
       const f = frame(t);
@@ -133,7 +135,7 @@ export default function ErrorBound({
     };
 
     const tick = (now: number) => {
-      if (!start) start = now - offset;
+      if (!start) start = now - offset.current;
       const t = ((now - start) % LOOP_MS) / LOOP_MS;
       draw(t);
       raf = requestAnimationFrame(tick);
@@ -142,12 +144,12 @@ export default function ErrorBound({
     const stop = () => {
       if (raf) cancelAnimationFrame(raf);
       raf = 0;
-      if (start) offset = (performance.now() - start) % LOOP_MS;
+      if (start) offset.current = (performance.now() - start) % LOOP_MS;
       start = 0;
     };
 
     const sync = () => {
-      const run = visible && !reduced.matches && !document.hidden;
+      const run = visible && !paused && !reduced.matches && !document.hidden;
       if (run && !raf) {
         raf = requestAnimationFrame(tick);
       } else if (!run && raf) {
@@ -173,81 +175,88 @@ export default function ErrorBound({
       document.removeEventListener("visibilitychange", sync);
       stop();
     };
-  }, []);
+  }, [paused]);
 
   // First render (server, no JavaScript, reduced motion): the fixed frame.
   const f = frame(STATIC_T);
 
   return (
     <figure ref={wrapRef} className={className}>
-      <svg
-        viewBox={VIEWBOX}
-        className="w-full h-auto block"
-        role="img"
-        aria-label={ariaLabel}
-      >
-        {/* True path */}
-        <path
-          d={PATH_D}
-          fill="none"
-          stroke="var(--text-primary)"
-          strokeOpacity="0.28"
-          strokeWidth="1.25"
-        />
+      <div className="relative">
+        <svg
+          viewBox={VIEWBOX}
+          className="w-full h-auto block"
+          role="img"
+          aria-label={ariaLabel}
+        >
+          {/* True path */}
+          <path
+            d={PATH_D}
+            fill="none"
+            stroke="var(--text-primary)"
+            strokeOpacity="0.28"
+            strokeWidth="1.25"
+          />
 
-        {/* A position on its own: trail and a bare point */}
-        <polyline
-          ref={otherTrail}
-          points={trail(STATIC_T, "other")}
-          fill="none"
-          stroke="var(--muted)"
-          strokeOpacity="0.55"
-          strokeWidth="1"
-          strokeDasharray="2 4"
-          strokeLinecap="round"
-        />
-        <circle ref={otherDot} cx={f.other.x} cy={f.other.y} r="4.5" fill="var(--muted)" />
+          {/* A position on its own: trail and a bare point */}
+          <polyline
+            ref={otherTrail}
+            points={trail(STATIC_T, "other")}
+            fill="none"
+            stroke="var(--muted)"
+            strokeOpacity="0.55"
+            strokeWidth="1"
+            strokeDasharray="2 4"
+            strokeLinecap="round"
+          />
+          <circle ref={otherDot} cx={f.other.x} cy={f.other.y} r="4.5" fill="var(--muted)" />
 
-        {/* Ours: trail, the bound, and the point inside it */}
-        <polyline
-          ref={oursTrail}
-          points={trail(STATIC_T, "ours")}
-          fill="none"
-          stroke="var(--accent)"
-          strokeOpacity="0.45"
-          strokeWidth="1"
-          strokeLinecap="round"
-        />
-        <circle
-          ref={oursDisc}
-          cx={f.ours.x}
-          cy={f.ours.y}
-          r={f.r}
-          fill="var(--accent)"
-          fillOpacity="0.07"
-          stroke="var(--accent)"
-          strokeWidth="1.25"
-          strokeDasharray="4 4"
-        />
-        <circle ref={oursDot} cx={f.ours.x} cy={f.ours.y} r="4.5" fill="var(--accent)" />
+          {/* Ours: trail, the bound, and the point inside it */}
+          <polyline
+            ref={oursTrail}
+            points={trail(STATIC_T, "ours")}
+            fill="none"
+            stroke="var(--accent)"
+            strokeOpacity="0.45"
+            strokeWidth="1"
+            strokeLinecap="round"
+          />
+          <circle
+            ref={oursDisc}
+            cx={f.ours.x}
+            cy={f.ours.y}
+            r={f.r}
+            fill="var(--accent)"
+            fillOpacity="0.07"
+            stroke="var(--accent)"
+            strokeWidth="1.25"
+            strokeDasharray="4 4"
+          />
+          <circle ref={oursDot} cx={f.ours.x} cy={f.ours.y} r="4.5" fill="var(--accent)" />
 
-        {/* True position: a small open ring */}
-        <circle
-          ref={truthDot}
-          cx={f.truth.x}
-          cy={f.truth.y}
-          r="3"
-          fill="none"
-          stroke="var(--text-primary)"
-          strokeOpacity="0.7"
-          strokeWidth="1.25"
+          {/* True position: a small open ring */}
+          <circle
+            ref={truthDot}
+            cx={f.truth.x}
+            cy={f.truth.y}
+            r="3"
+            fill="none"
+            stroke="var(--text-primary)"
+            strokeOpacity="0.7"
+            strokeWidth="1.25"
+          />
+        </svg>
+        <MotionToggle
+          paused={paused}
+          onToggle={() => setPaused((p) => !p)}
+          className="absolute bottom-0 right-0 border-[var(--border-strong)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
         />
-      </svg>
+      </div>
 
       <figcaption className="mt-5 flex flex-col sm:flex-row sm:flex-wrap gap-x-7 gap-y-2.5">
         <span className="flex items-center gap-2.5 figure-label is-plain">
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
-            <circle cx="7" cy="7" r="3.5" fill="var(--muted)" />
+            <circle cx="7" cy="7" r="3.5" fill="var(--text-secondary)" />
           </svg>
           {labels.others}
         </span>

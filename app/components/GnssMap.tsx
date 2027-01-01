@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Live GNSS interference map: GPSJAM, by John Wiseman, credited under the
+ * Daily GNSS interference map: GPSJAM, by John Wiseman, credited under the
  * frame.
  *
- * The live map is mounted when its section comes near the viewport, so it
+ * The map is mounted when its section comes near the viewport, so it
  * does not weigh on the first paint. While it loads, the frame shows a plain
  * ground. The drawing made here (coarse coastlines of Europe and the
  * Mediterranean, generic zones in faint blue, no data) takes the frame's place,
@@ -30,8 +30,8 @@ const LIVE_URL = "https://gpsjam.org/";
 /** Same-origin availability check, answered from the server. */
 const STATUS_URL = "/api/map-status";
 
-/** Mount the live map this far ahead of the viewport. */
-const MOUNT_MARGIN = "600px 0px";
+/** Mount the map this far ahead of the viewport. */
+const MOUNT_MARGIN = "200px 0px";
 /** The availability check gives up after this long (the load timeout still applies). */
 const PROBE_TIMEOUT_MS = 8000;
 /** The map must have fired its load event within this long. */
@@ -73,41 +73,41 @@ const TEXT: Record<
 > = {
   en: {
     title: "GPSJAM: daily map of likely GNSS interference, by John Wiseman",
-    loading: "Loading today's map…",
+    loading: "Loading the map…",
     click: "Click to explore the map",
     tap: "Tap to explore the map",
     offline:
-      "The live map is unavailable right now. This drawing is an illustration, not data.",
+      "The daily map is unavailable right now. This drawing is an illustration, not data.",
     openSite: "Open gpsjam.org",
-    openLive: "Open the live map",
+    openLive: "Open the daily map",
     newTab: " (opens gpsjam.org in a new tab)",
-    creditBefore: "Live map: ",
+    creditBefore: "Daily map: ",
     creditAfter: " by John Wiseman",
-    drawingBefore: "Drawing by Spectral Flow, illustration only. The live map is ",
+    drawingBefore: "Drawing by Spectral Flow, illustration only. The daily map is ",
     drawingAfter: " by John Wiseman.",
     legendAfter:
-      " by John Wiseman, built from aircraft ADS-B navigation-accuracy reports. Red cells mean many aircraft reported low accuracy, usually but not always caused by interference. Third-party data, not Spectral Flow's.",
+      " by John Wiseman, built from aircraft ADS-B navigation-accuracy reports. Red cells mean that more than 10% of the aircraft reported low accuracy, usually but not always caused by interference. Third-party data, not Spectral Flow's.",
     argument:
       "The map shows where aircraft lost confidence in satellite positioning. It cannot show how wrong each position was. That is the question our instrument is designed to answer.",
   },
   fr: {
     title: `GPSJAM${NBSP}: carte quotidienne des interférences GNSS probables, par John Wiseman`,
-    loading: "Chargement de la carte du jour…",
+    loading: "Chargement de la carte…",
     click: "Cliquer pour explorer la carte",
     tap: "Toucher pour explorer la carte",
     offline:
-      "La carte en direct est indisponible pour le moment. Ce dessin est une illustration, pas des données.",
+      "La carte quotidienne est indisponible pour le moment. Ce dessin est une illustration, pas des données.",
     openSite: "Ouvrir gpsjam.org",
-    openLive: "Ouvrir la carte en direct",
+    openLive: "Ouvrir la carte quotidienne",
     newTab: " (ouvre gpsjam.org dans un nouvel onglet)",
-    creditBefore: `Carte en direct${NBSP}: `,
+    creditBefore: `Carte quotidienne${NBSP}: `,
     creditAfter: ", par John Wiseman",
-    drawingBefore: "Dessin de Spectral Flow, simple illustration. La carte en direct est ",
+    drawingBefore: "Dessin de Spectral Flow, simple illustration. La carte quotidienne est ",
     drawingAfter: ", par John Wiseman.",
     legendAfter:
-      ", par John Wiseman, établie à partir des rapports de précision de navigation que les avions émettent en ADS-B. Une cellule rouge signifie que de nombreux avions ont signalé une précision faible, le plus souvent, mais pas toujours, à cause d’interférences. Données d’un tiers, pas celles de Spectral Flow.",
+      ", par John Wiseman, établie à partir de la précision de navigation que les avions déclarent dans leurs messages ADS-B. Une cellule rouge signifie que plus de 10 % des avions ont signalé une précision faible, le plus souvent, mais pas toujours, à cause d’interférences. Données d’un tiers, pas celles de Spectral Flow.",
     argument:
-      "La carte montre où des avions ont perdu confiance dans le positionnement par satellite. Elle ne peut pas montrer de combien chaque position était fausse. C’est la question à laquelle notre instrument est conçu pour répondre.",
+      "La carte montre où des avions ont signalé un positionnement par satellite dégradé. Elle ne dit pas de combien chaque position était fausse. C’est la question à laquelle notre instrument est conçu pour répondre.",
   },
 };
 
@@ -255,7 +255,7 @@ const ZONES = [
   ...cluster([34.3, 34.0], 2, 3),
 ];
 
-/** The drawing shown when the live map is offline. It carries no data. */
+/** The drawing shown when the map is offline. It carries no data. */
 export function GnssMapDrawing({ className = "absolute inset-0 w-full h-full" }: { className?: string }) {
   return (
     <svg
@@ -315,7 +315,7 @@ export default function GnssMap({
   const [engaged, setEngaged] = useState(false);
   const started = status !== "idle";
 
-  // Mount the live map when the frame comes near the viewport.
+  // Mount the map when the frame comes near the viewport.
   useEffect(() => {
     if (started) return;
     const el = frameRef.current;

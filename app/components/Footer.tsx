@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CONTACT_EMAIL } from "../lib/contact";
-import { ADDRESS_LINES, BRAND, DESCRIPTOR, LEGAL_NAME, PATENT_LINE, RCS } from "../lib/facts";
+import { ADDRESS, BRAND, DESCRIPTOR, LEGAL_NAME, PATENT_LINE, RCS } from "../lib/facts";
 import { DESCRIPTOR as DESCRIPTOR_FR, PATENT_LINE as PATENT_LINE_FR } from "../lib/fr/facts";
 import { NAV, FOOTER_EXTRA, type NavLink } from "../lib/nav";
 import { NAV as NAV_FR, FOOTER_EXTRA as FOOTER_EXTRA_FR } from "../lib/fr/nav";
@@ -51,12 +51,13 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="hairline mt-24">
+    <footer lang={fr ? "fr" : "en"} className="hairline">
       <div className="max-w-6xl mx-auto px-6 md:px-8 py-14 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.5fr_repeat(5,1fr)] gap-x-8 gap-y-10">
         {/* Brand block */}
         <div className="col-span-2 md:col-span-3 lg:col-span-1">
           <Link
             href={fr ? "/fr" : "/"}
+            prefetch={false}
             className="inline-flex items-center gap-2.5"
             aria-label={`${BRAND}, ${fr ? "accueil" : "home"}`}
           >
@@ -71,7 +72,10 @@ export default function Footer() {
           <p className="text-sm leading-relaxed mt-4 max-w-xs" style={{ color: "var(--muted)" }}>
             {LEGAL_NAME}
             <br />
-            {ADDRESS_LINES[1]}
+            <span className="whitespace-nowrap">
+              {ADDRESS.postalCode} {ADDRESS.locality},
+            </span>{" "}
+            {ADDRESS.country}
           </p>
           <a href={`mailto:${CONTACT_EMAIL}`} className={`${linkClass} mt-4 inline-block`}>
             {CONTACT_EMAIL}
@@ -115,11 +119,11 @@ export default function Footer() {
 
       <div className="hairline">
         <div className="max-w-6xl mx-auto px-6 md:px-8 py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
-          <p className="figure-label is-plain">
+          <p className="text-xs" style={{ color: "var(--muted)" }}>
             {LEGAL_NAME} · {RCS} · © {year}
           </p>
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <li className="figure-label is-plain">{fr ? PATENT_LINE_FR : PATENT_LINE}</li>
+            <li className="text-xs" style={{ color: "var(--muted)" }}>{fr ? PATENT_LINE_FR : PATENT_LINE}</li>
             {extra.map((l) => (
               <li key={l.label}>
                 <FooterLink link={l} className={`text-xs ${linkTone}`} />

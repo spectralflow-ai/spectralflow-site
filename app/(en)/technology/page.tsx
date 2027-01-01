@@ -59,7 +59,7 @@ const ON_A_VEHICLE = [
   },
   {
     t: "Survives the platform",
-    d: "Shock, vibration, radiation: the sensing element is a solid crystal. We design the sensor head around it to ride on the vehicle.",
+    d: "Shock and vibration: the sensing element is a solid crystal. We design the sensor head around it to ride on the vehicle.",
   },
   {
     t: "No external signal",
@@ -95,7 +95,7 @@ const REQUIREMENTS: { need: string; answer: string; origin: Origin }[] = [
   },
   {
     need: "Keep the vehicle's own field out",
-    answer: "The instrument rejects the platform's own magnetic field on board.",
+    answer: "The instrument is designed to reject the vehicle's own magnetic field on board.",
     origin: "design",
   },
   {
@@ -139,7 +139,7 @@ export default function Technology() {
               <div className="plate p-6 md:p-10 flex items-center justify-center">
                 <NVDiagram />
               </div>
-              <figcaption className="mt-4 text-sm" style={{ color: "var(--muted)" }}>
+              <figcaption className="figure-label is-plain mt-4">
                 Schematic of the NV centre: a nitrogen atom beside a missing carbon in the crystal.
               </figcaption>
             </figure>
@@ -214,7 +214,7 @@ export default function Technology() {
                   <NVAxes />
                 </div>
               </div>
-              <figcaption className="mt-4 text-sm" style={{ color: "var(--muted)" }}>
+              <figcaption className="figure-label is-plain mt-4">
                 An NV centre: a vacancy (dashed) with the nitrogen (blue) on one of its four bonds.
                 NV centres point along these four directions.
               </figcaption>
@@ -229,7 +229,7 @@ export default function Technology() {
           <Eyebrow>By requirement</Eyebrow>
           <H2 className="max-w-3xl mb-6">What a vehicle asks of a magnetic sensor.</H2>
           <Lead className="max-w-2xl mb-12">
-            Others flew NV sensors before us. Diamond brings the first three answers, and how well
+            Others have already flown NV sensors. Diamond brings the first three answers, and how well
             it brings them depends on the material, which is part of our work. The last two depend
             on how the instrument is designed.
           </Lead>
@@ -310,8 +310,8 @@ export default function Technology() {
                 documented well enough, and the list is available on request.
               </p>
               <p className="text-[15px] leading-7" style={{ color: "var(--text-secondary)" }}>
-                When the model and an experiment disagree, the experiment wins and the model
-                changes.
+                The model rests on physics and mathematics. We keep improving it with what published
+                experiments teach us.
               </p>
               {REGISTER_POST && (
                 <Link href={`/news/${REGISTER_POST.slug}`} className="textlink mt-auto pt-8">
@@ -336,10 +336,10 @@ export default function Technology() {
             </h2>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/instrument" className="btn-primary">
-                Fly a mission
+                Fly a mission <span aria-hidden>→</span>
               </Link>
               <Link href={CTA_SIMULATION} className="btn-ghost">
-                Request an expert session
+                Request an expert session <span aria-hidden>→</span>
               </Link>
             </div>
           </Reveal>

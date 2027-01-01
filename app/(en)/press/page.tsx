@@ -20,6 +20,7 @@ import {
   SITE_URL,
   STAGE_LINE, SHARE_IMAGE } from "../../lib/facts";
 import { latestPosts } from "../../lib/news";
+import { languages } from "../../lib/i18n";
 import {
   RESEARCH_PARTNERS_LINE,
   SUPPORTERS,
@@ -37,7 +38,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: "Press kit",
   description: DESCRIPTION,
-  alternates: { canonical: PAGE_PATH },
+  alternates: { canonical: PAGE_PATH, languages: languages(PAGE_PATH) },
   openGraph: {
     images: [SHARE_IMAGE],
     title: `Press kit · ${BRAND}`,
@@ -67,13 +68,13 @@ const BOILERPLATE_SHORT = `${BRAND} designs diamond quantum sensors. Its first a
 /** About 130 words. */
 const BOILERPLATE_LONG = [
   `${BRAND} designs diamond quantum sensors. They read magnetic fields with nitrogen-vacancy (NV) centres: atomic-scale defects in diamond that behave like tiny compasses read with light, at room temperature.`,
-  "The first application is navigation you can trust without GPS. The instrument is designed to read the Earth's magnetic field, match it to a magnetic anomaly map and return each position with its error bound. It completes the vehicle's inertial unit, it does not replace it. The same diamond platform opens applications in life sciences, semiconductors and quantum computing.",
-  `${LEGAL_NAME} was founded on ${REGISTERED_LABEL} in ${ADDRESS.locality}, ${ADDRESS.country}. ${STAGE_THIRD_PERSON} It is qualified as a deeptech company by Bpifrance and is a member of NVIDIA Inception.`,
+  "The first application is navigation you can trust without GPS. The instrument is designed to read the Earth's magnetic field, match it to a magnetic anomaly map and return each position with its error bound. It complements the vehicle's inertial unit; it does not replace it. The same diamond platform opens applications in life sciences, semiconductors and quantum computing.",
+  `${LEGAL_NAME}, based in ${ADDRESS.locality}, ${ADDRESS.country}, was registered on ${REGISTERED_LABEL}. ${STAGE_THIRD_PERSON} It is qualified as a deeptech company by Bpifrance and is a member of NVIDIA Inception.`,
 ];
 
 const FOUNDER_ONE_LINE = `${FOUNDER.name} is the founder and president of ${BRAND}, which designs diamond quantum sensors for navigation without GPS.`;
 
-const FOUNDER_BIO = `${FOUNDER.name} is the founder and president of ${BRAND}. He spent twenty-five years in finance and operations: deputy to the chief financial officer of an 11,000-person group, then interim chief financial officer of smaller companies. In November 2025 he read his first papers on diamond quantum sensing. He did not ask what the sensor could do, but where it would be worth the most. The answer was navigation. He registered ${LEGAL_NAME} on ${REGISTERED_LABEL}, in ${ADDRESS.locality}.`;
+const FOUNDER_BIO = `${FOUNDER.name} is the founder and president of ${BRAND}. He spent twenty-five years in finance and operations: deputy to the chief financial officer of an 11,000-person group, then interim chief financial officer of smaller companies. In November 2025 he read his first papers on diamond quantum sensing. He did not ask what the sensor could do, but where it would be worth the most. The answer was navigation. He founded ${BRAND} in ${ADDRESS.locality}, and the company was registered on ${REGISTERED_LABEL}.`;
 
 /* ----- Facts --------------------------------------------------------- */
 
@@ -469,7 +470,7 @@ export default function PressPage() {
               ))}
             </ul>
             <Body className="mt-5">
-              Product photographs will follow the assembly of our first mobile prototype. For another
+              Photographs will follow the assembly of our first mobile prototype. For another
               format, write to us.
             </Body>
           </Reveal>
@@ -501,7 +502,7 @@ export default function PressPage() {
           <Reveal className="lg:sticky lg:top-28">
             <Eyebrow>Usage</Eyebrow>
             <H2 className="mb-6">A few words, used exactly.</H2>
-            <Lead>Our stage, our patent applications and our memberships each have a precise wording.</Lead>
+            <Lead>Our stage, the patent applications and our memberships each have a precise wording.</Lead>
           </Reveal>
 
           <div>

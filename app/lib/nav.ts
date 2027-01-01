@@ -64,7 +64,7 @@ export const NAV: NavSection[] = [
       {
         label: "Why diamond",
         href: "/technology#diamond",
-        blurb: "Room temperature, robust, a vector from the lattice.",
+        blurb: "Room temperature, a solid crystal, four axes.",
       },
       {
         label: "Simulation first",
@@ -108,7 +108,7 @@ export const NAV: NavSection[] = [
     label: "Resources",
     links: [
       { label: "News", href: "/news", blurb: "Milestones and notes from the work." },
-      { label: "Events", href: "/events", blurb: "Where to meet us next." },
+      { label: "Events", href: "/events", blurb: "Where to meet us, and where we have been." },
       { label: "Glossary", href: "/glossary", blurb: "The terms of quantum navigation, explained." },
       { label: "Press kit", href: "/press", blurb: "Facts, boilerplate, logos and contact." },
       { label: "Mission demos", href: "/instrument", blurb: "Fly a simulated mission in your browser." },
@@ -125,7 +125,7 @@ export const NAV: NavSection[] = [
         href: "/company#support",
         blurb: "Recognitions, memberships and selections.",
       },
-      { label: "Careers", href: "/company#careers", blurb: "Two roles open until 24 January 2027." },
+      { label: "Careers", href: "/careers", blurb: "Open roles, and how we recruit." },
       { label: "Contact", href: "/contact", blurb: "Programmes, laboratories, press." },
       { label: "En français", href: "/fr", blurb: "Le site en français." },
     ],
@@ -145,18 +145,19 @@ export const FOOTER_EXTRA: NavLink[] = [
 
 /**
  * Label of the menu section that owns `pathname`: the section holding the
- * longest matching path. Ties go to the first section, so the navigation
- * product page belongs to "Navigation" rather than "Applications".
+ * longest matching path. A tie goes to the section whose own page it is: the
+ * navigation product page belongs to "Navigation" rather than "Applications",
+ * and the company page to "Company" although "Technology" links to it.
  */
 export function activeSection(pathname: string, nav: NavSection[] = NAV): string | undefined {
-  let best: { label: string; len: number } | undefined;
+  let best: { label: string; score: number } | undefined;
   for (const s of nav) {
-    const paths = [s.href, ...s.links.map((l) => l.href)]
-      .filter((h): h is string => !!h && h.startsWith("/"))
-      .map((h) => h.split("#")[0]);
-    for (const p of paths) {
-      const match = pathname === p || (p !== "/" && pathname.startsWith(`${p}/`));
-      if (match && (!best || p.length > best.len)) best = { label: s.label, len: p.length };
+    for (const href of [s.href, ...s.links.map((l) => l.href)]) {
+      if (!href?.startsWith("/")) continue;
+      const p = href.split("#")[0];
+      if (pathname !== p && (p === "/" || !pathname.startsWith(`${p}/`))) continue;
+      const score = p.length + (p === s.href ? 0.5 : 0);
+      if (!best || score > best.score) best = { label: s.label, score };
     }
   }
   return best?.label;

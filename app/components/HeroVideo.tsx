@@ -80,7 +80,6 @@ const FADE = "opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1)";
 export default function HeroVideo({
   sources,
   smallSources,
-  poster,
   veilClassName,
   still,
   track,
@@ -89,7 +88,6 @@ export default function HeroVideo({
   sources: { src: string; type: string }[];
   /** The same video, lighter, for small or portrait screens. */
   smallSources?: { src: string; type: string }[];
-  poster: string;
   /** Ink veil laid over the video only, for the legibility of the text. */
   veilClassName: string;
   /**
@@ -191,7 +189,6 @@ export default function HeroVideo({
               key={files[0].src}
               ref={videoRef}
               className="absolute inset-0 h-full w-full object-cover"
-              poster={poster}
               preload="metadata"
               muted
               loop
