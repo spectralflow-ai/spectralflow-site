@@ -81,7 +81,7 @@ const siteHost = SITE_URL.replace(/^https?:\/\//, "");
 
 const FACT_LABEL: Record<SupporterKind, string> = {
   Recognised: "Recognition",
-  "Pre-incubated at": "Incubation",
+  "Supported by": "Support",
   "Member of": "Memberships",
   "Selected for": "Selection",
 };

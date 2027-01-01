@@ -1,4 +1,4 @@
-// fr-source: app/(en)/page.tsx sha256:e1ac634f1b75724d
+// fr-source: app/(en)/page.tsx sha256:ceecd1710feaaeb8
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -494,14 +494,14 @@ const MILESTONES: Milestone[] = [
   },
   {
     date: cap(FACTS_AS_OF),
-    title: "Prototype conçu",
+    title: "Prototype en cours d’assemblage",
     text: STAGE_LINE,
     state: "now",
   },
   {
     date: "Ensuite",
-    title: "Assemblage, puis premières mesures",
-    text: "Assemblage du premier prototype mobile, puis ses premières mesures.",
+    title: "Premières mesures",
+    text: "Premières mesures sur le prototype assemblé, puis essais en mouvement.",
     state: "next",
   },
 ];

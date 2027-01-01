@@ -1,4 +1,4 @@
-// fr-source: app/lib/facts.ts sha256:5b110ece07803eec
+// fr-source: app/lib/facts.ts sha256:b0e74a9eac369160
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 
 /**
@@ -89,7 +89,7 @@ export const PATENT_FAMILIES_LABEL = PATENT_LINE;
 /* ----- Stade ----------------------------------------------------------- */
 
 export const STAGE_LINE =
-  "Notre premier prototype mobile est conçu et ses pièces sont en commande ; son assemblage commence en décembre 2026.";
+  "Notre premier prototype mobile est conçu et son assemblage est en cours.";
 
 /* ----- La société sur le papier ---------------------------------------- */
 

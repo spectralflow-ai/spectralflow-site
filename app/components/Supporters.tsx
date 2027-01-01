@@ -15,7 +15,7 @@ import type { SupporterKind } from "../lib/supporters";
 /** The nature of each relationship, in French (the English kind stays the key). */
 const KIND_FR: Record<SupporterKind, string> = {
   Recognised: "Qualification",
-  "Pre-incubated at": "Pré-incubation",
+  "Supported by": "Accompagnement",
   "Member of": "Adhésion",
   "Selected for": "Sélection",
 };

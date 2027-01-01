@@ -203,7 +203,7 @@ const KEY_FACTS = [
   { k: "Siège", v: ADDRESS.locality },
   { k: "Première application", v: "La navigation sans GPS" },
   { k: "Propriété intellectuelle", v: `${PATENT_APPLICATIONS} demandes de brevet déposées en 2026` },
-  { k: "Stade", v: "Prototype mobile conçu, assemblage à financer" },
+  { k: "Stade", v: "Prototype mobile en cours d'assemblage" },
 ];
 
 const PROBLEM_POINTS = [
@@ -377,13 +377,13 @@ const MILESTONES: Milestone[] = [
     status: "now",
     when: cap(AS_OF_FR),
     dateTime: monthYearIso(FACTS_AS_OF),
-    title: "Premier prototype mobile conçu",
-    body: "Ses pièces sont en commande ; son assemblage commence en décembre 2026.",
+    title: "Premier prototype mobile en cours d'assemblage",
+    body: "Le capteur, l'électronique qui le pilote et le lit, et la mécanique qui les porte sur un véhicule en mouvement.",
   },
   {
     status: "next",
     when: "Ensuite",
-    title: "Assemblage et premiers essais",
+    title: "Premières mesures",
     body: "Premières mesures sur le prototype assemblé, puis essais en mouvement.",
   },
 ];
@@ -421,7 +421,7 @@ function Dot({ status }: { status: Status }) {
 
 const KIND_FR: Record<SupporterKind, string> = {
   Recognised: "Qualification",
-  "Pre-incubated at": "Pré-incubation",
+  "Supported by": "Accompagnement",
   "Member of": "Adhésions",
   "Selected for": "Sélection",
 };
@@ -429,7 +429,7 @@ const KIND_FR: Record<SupporterKind, string> = {
 /** French wording of each entry in supporters.ts, keyed by name. */
 const STATEMENT_FR: Record<string, ReactNode> = {
   Bpifrance: "Qualifiée Deeptech par Bpifrance",
-  "Incubateur Provence Côte d'Azur": "Pré-incubée à l'Incubateur Provence Côte d'Azur",
+  "Incubateur Provence Côte d'Azur": "Accompagnée par l'Incubateur Provence Côte d'Azur",
   QuIC: (
     <>
       Membre de QuIC, le consortium européen de l&apos;industrie quantique (<span lang="en">European Quantum Industry Consortium</span>)
@@ -885,7 +885,7 @@ export default function EnBref() {
             <H2 className="mb-6">{fr("Ce qui est fait, et ce qui vient.")}</H2>
             <Lead className="mb-5">
               {fr(
-                "Notre premier prototype mobile est conçu et ses pièces sont en commande ; son assemblage commence en décembre 2026."
+                "Notre premier prototype mobile est conçu et son assemblage est en cours."
               )}
             </Lead>
             <Body className="mb-6">

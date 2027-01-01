@@ -150,17 +150,23 @@ const MILESTONES: Milestone[] = [
     link: { href: "#patents", label: "Patent applications" },
   },
   {
-    status: "now",
-    when: FACTS_AS_OF,
-    /** The same month as FACTS_AS_OF: update both together. */
-    dateTime: "2026-11",
+    status: "done",
+    when: "October 2026",
+    dateTime: "2026-10",
     title: "First mobile prototype designed",
     body: "The sensor, the electronics that drive and read it, and the mechanics that carry them on a moving vehicle.",
     link: newsLink("first-mobile-prototype-designed", "About the prototype"),
   },
   {
+    status: "now",
+    when: FACTS_AS_OF,
+    /** The same month as FACTS_AS_OF: update both together. */
+    dateTime: "2027-01",
+    title: "First mobile prototype in assembly",
+  },
+  {
     status: "next",
-    title: "Assembly and first tests",
+    title: "First measurements",
     body: "First measurements on the assembled prototype, then tests on the move.",
   },
 ];

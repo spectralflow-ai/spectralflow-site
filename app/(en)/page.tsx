@@ -490,14 +490,14 @@ const MILESTONES: Milestone[] = [
   },
   {
     date: FACTS_AS_OF,
-    title: "Prototype designed",
+    title: "Prototype in assembly",
     text: STAGE_LINE,
     state: "now",
   },
   {
     date: "Next",
-    title: "Assembly, then first measurements",
-    text: "Assembly of the first mobile prototype, then its first measurements.",
+    title: "First measurements",
+    text: "First measurements on the assembled prototype, then tests on the move.",
     state: "next",
   },
 ];

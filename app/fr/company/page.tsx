@@ -1,4 +1,4 @@
-// fr-source: app/(en)/company/page.tsx sha256:47e90a028b8f28eb
+// fr-source: app/(en)/company/page.tsx sha256:7c107ba93bc71f65
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -192,17 +192,23 @@ const MILESTONES: Milestone[] = [
     link: { href: "#patents", label: "Demandes de brevet" },
   },
   {
-    status: "now",
-    when: cap(FACTS_AS_OF),
-    /** The same month as FACTS_AS_OF: update both together. */
-    dateTime: "2026-11",
+    status: "done",
+    when: "Octobre 2026",
+    dateTime: "2026-10",
     title: "Premier prototype mobile conçu",
     body: "Le capteur, l'électronique qui le pilote et le lit, et la mécanique qui les porte sur un véhicule en mouvement.",
     link: newsLink("first-mobile-prototype-designed", "À propos du prototype"),
   },
   {
+    status: "now",
+    when: cap(FACTS_AS_OF),
+    /** The same month as FACTS_AS_OF: update both together. */
+    dateTime: "2027-01",
+    title: "Premier prototype mobile en cours d'assemblage",
+  },
+  {
     status: "next",
-    title: "Assemblage et premiers essais",
+    title: "Premières mesures",
     body: "Premières mesures sur le prototype assemblé, puis essais en mouvement.",
   },
 ];
@@ -258,7 +264,7 @@ const ON_PAPER: { k: string; v: ReactNode }[] = [
  */
 const KIND_FR: Record<string, string> = {
   Recognised: "Qualification",
-  "Pre-incubated at": "Pré-incubation",
+  "Supported by": "Accompagnement",
   "Member of": "Adhésions",
   "Selected for": "Sélection",
 };

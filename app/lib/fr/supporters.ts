@@ -1,4 +1,4 @@
-// fr-source: app/lib/supporters.ts sha256:7f139f075051aee3
+// fr-source: app/lib/supporters.ts sha256:aed0a3ead518ffca
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 
 /**
@@ -46,7 +46,7 @@ const TEXT: Record<string, { statement: string; logoAlt?: string }> = {
     statement: "Qualifiée Deeptech par Bpifrance",
   },
   "Incubateur Provence Côte d'Azur": {
-    statement: "Pré-incubée à l’Incubateur Provence Côte d’Azur",
+    statement: "Accompagnée par l’Incubateur Provence Côte d’Azur",
   },
   QuIC: {
     statement:

@@ -6,7 +6,7 @@ import type { Logo } from "../components/LogoMark";
  * once it is acquired in writing and its wording is cleared.
  */
 
-export type SupporterKind = "Recognised" | "Pre-incubated at" | "Member of" | "Selected for";
+export type SupporterKind = "Recognised" | "Supported by" | "Member of" | "Selected for";
 
 export type Supporter = {
   name: string;
@@ -30,8 +30,8 @@ export const SUPPORTERS: Supporter[] = [
   },
   {
     name: "Incubateur Provence Côte d'Azur",
-    kind: "Pre-incubated at",
-    statement: "Pre-incubated at the Incubateur Provence Côte d'Azur",
+    kind: "Supported by",
+    statement: "Supported by the Incubateur Provence Côte d'Azur",
     logo: {
       src: "/logos/incubateur-pca.png",
       alt: "Incubateur Provence Côte d'Azur",
@@ -91,7 +91,7 @@ export const SUPPORTERS: Supporter[] = [
 /** Display order of the labelled blocks. */
 export const SUPPORTER_KINDS: SupporterKind[] = [
   "Recognised",
-  "Pre-incubated at",
+  "Supported by",
   "Member of",
   "Selected for",
 ];

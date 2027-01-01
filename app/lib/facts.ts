@@ -31,7 +31,7 @@ export const SHARE_IMAGE = {
 export const LINKEDIN_URL = "https://www.linkedin.com/company/spectralflow";
 
 /** Date that dated counts and the "where we stand" timeline refer to. */
-export const FACTS_AS_OF = "November 2026";
+export const FACTS_AS_OF = "January 2027";
 
 /* ----- Patents ------------------------------------------------------- */
 
@@ -50,7 +50,7 @@ export const PATENT_FAMILIES_LABEL = PATENT_LINE;
 /* ----- Stage --------------------------------------------------------- */
 
 export const STAGE_LINE =
-  "Our first mobile prototype is designed and its parts are on order; assembly starts in December 2026.";
+  "Our first mobile prototype is designed and its assembly is under way.";
 
 /* ----- Company on paper ---------------------------------------------- */
 
