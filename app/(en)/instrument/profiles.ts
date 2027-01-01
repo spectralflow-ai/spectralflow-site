@@ -70,7 +70,7 @@ export const PROFILES: Record<ProfileKey, Profile> = {
     atk2: "Inject noise burst",
     atk3: "Ground emitter",
     atkNames: {
-      gain: "channel gain fault",
+      gain: "sensor gain fault",
       burst: "interference burst",
       spoof: "artificial emitter · spoof attempt",
     },
@@ -97,12 +97,12 @@ export const PROFILES: Record<ProfileKey, Profile> = {
     impactKicker: "What your attack does",
     impact: {
       gain: {
-        title: "A channel starts to lie",
-        body: "One of the sensing channels quietly amplifies too much. Nothing looks wrong on any screen, yet the measurement is now silently biased. Watch the self-check.",
+        title: "The sensor starts to lie",
+        body: "The sensor quietly starts to read too high. Nothing looks wrong on any screen, yet the measurement is now silently biased. Watch the self-check.",
       },
       burst: {
-        title: "A magnetic storm nearby",
-        body: "A strong disturbance lights up near the aircraft. The canceller absorbs most of it, so the cleaned signal still looks fine. The trap is to trust it; the chain watches the raw input instead and widens its bound before any damage is done.",
+        title: "A burst of interference on board",
+        body: "A strong disturbance lights up on board, close to the sensor. The canceller absorbs most of it, so the cleaned signal still looks fine. The trap is to trust it; the chain watches the raw input instead and widens its bound before any damage is done.",
       },
       spoof: {
         title: "An industrial emitter switches on ahead",
@@ -114,7 +114,7 @@ export const PROFILES: Record<ProfileKey, Profile> = {
     chooserKicker: "Planetary exploration",
     chooserTitle: "Mars scout",
     chooserBody:
-      "No GNSS has ever orbited Mars. Fly an aerial scout on the planet's fossil magnetic field, weather a solar storm, and catalogue a buried magnetic structure while you navigate.",
+      "No GNSS has ever orbited Mars. Fly an aerial scout on the planet's fossil magnetic field, ride out a power surge on board, and catalogue a buried magnetic structure while you navigate.",
     mapTitle: "Crustal anomaly map · the fossil field of a dead dynamo",
     phases: [
       [0, "traverse"],
@@ -128,11 +128,11 @@ export const PROFILES: Record<ProfileKey, Profile> = {
     evContactHint: "SURVEY · faint crustal signature building on the swept profile",
     evContact: "BODY CATALOGUED · buried magnetised body · navigation unaffected",
     atk1: "Radiation hit",
-    atk2: "Solar storm",
+    atk2: "Power surge",
     atk3: "Uncharted anomaly",
     atkNames: {
-      gain: "radiation-induced channel fault",
-      burst: "solar-storm disturbance",
+      gain: "radiation-induced gain fault",
+      burst: "on-board power surge",
       spoof: "uncharted magnetised body",
     },
     spoofDetected:
@@ -141,16 +141,16 @@ export const PROFILES: Record<ProfileKey, Profile> = {
       "SURVEY · unexpected signature building on the swept profile · resolving",
     coldTitle: "Mars has no GPS.",
     coldSub:
-      "Help is up to twenty light-minutes away. Fly a scout on the fossil field of a dead dynamo, weather the Sun, and watch an instrument that doubts itself so the mission never has to. Three events to try, one per sortie.",
+      "Help is up to 22 light-minutes away. Fly a scout on the fossil field of a dead dynamo, ride out a power surge, and watch an instrument that doubts itself so the mission never has to. Three events to try, one per sortie.",
     coldCta: "Fly the sortie",
     headline:
       "Inertial drift held in check. No GNSS, no ground contact, every accepted fix within its bound.",
     headlineAttacked:
-      "The environment struck once. It withheld {n} rather than guess, kept the error bounded, and never lied to the mission.",
+      "One event struck the scout. It withheld {n} rather than guess, kept the error bounded, and never lied to the mission.",
     headlineSpoof:
       "The uncharted body was catalogued from a single pass, and every accepted fix stayed within its bound.",
     headlineHeld:
-      "The environment struck once. Every accepted fix stayed within its bound.",
+      "One event struck the scout. Every accepted fix stayed within its bound.",
     headlinePlain: "Sortie flown without GNSS. Review the flight below.",
     fixWord: ["fix", "fixes"],
     consoleIdle:
@@ -158,12 +158,12 @@ export const PROFILES: Record<ProfileKey, Profile> = {
     impactKicker: "What just hit the scout",
     impact: {
       gain: {
-        title: "A cosmic ray degrades a channel",
-        body: "A single-event strike makes one of the channels amplify slightly too much. Nothing looks wrong, yet the measurement is now silently biased. In deep space nobody can retune your instrument for you.",
+        title: "A cosmic ray degrades the sensor",
+        body: "A single-event strike makes the sensor read slightly too high. Nothing looks wrong, yet the measurement is now silently biased. In deep space nobody can retune your instrument for you.",
       },
       burst: {
-        title: "The Sun erupts",
-        body: "Space weather drives strong field disturbances for a couple of minutes. The canceller hides most of it, so the cleaned signal still looks fine. With help up to twenty light-minutes away, the instrument must distrust itself, alone, in real time.",
+        title: "A power surge on board",
+        body: "The scout's power system surges and floods the sensor with its own magnetic field for a couple of minutes. The canceller hides most of it, so the cleaned signal still looks fine. With help up to 22 light-minutes away, the instrument must distrust itself, alone, in real time.",
       },
       spoof: {
         title: "The crust hides a surprise",
@@ -179,7 +179,7 @@ export const PROFILES: Record<ProfileKey, Profile> = {
     mapTitle: "Crustal anomaly map · the geology under the flight lines",
     phases: [
       [0, "line 1"],
-      [150, "storm watch"],
+      [150, "interference rising"],
       [430, "anomaly window"],
       [520, "line 2"],
       [580, "tie-line"],
@@ -189,12 +189,12 @@ export const PROFILES: Record<ProfileKey, Profile> = {
     evContactHint: "SURVEY · faint signature building on the swept profile",
     evContact:
       "ANOMALY HELD · compact magnetised body · flagged for ground follow-up · navigation unaffected",
-    atk1: "Channel drift",
-    atk2: "Geomagnetic storm",
+    atk1: "Sensor drift",
+    atk2: "Power surge",
     atk3: "Uncharted body",
     atkNames: {
-      gain: "sensor channel drift",
-      burst: "geomagnetic storm",
+      gain: "sensor drift",
+      burst: "on-board power surge",
       spoof: "uncharted magnetised body",
     },
     spoofDetected:
@@ -220,16 +220,16 @@ export const PROFILES: Record<ProfileKey, Profile> = {
     impactKicker: "What just hit the survey",
     impact: {
       gain: {
-        title: "A channel starts to drift",
-        body: "One of the sensing channels quietly amplifies too much. Nothing looks wrong on any screen, yet the data is now silently biased. Levelling would smear the error across the whole grid; here the chain catches it at the source and names it.",
+        title: "The sensor starts to drift",
+        body: "The sensor quietly starts to read too high. Nothing looks wrong on any screen, yet the data is now silently biased. Levelling would smear the error across the whole grid; here the chain catches it at the source and names it.",
       },
       burst: {
-        title: "A geomagnetic storm rolls in",
-        body: "Surveys traditionally stand down when the base station goes out of tolerance, then refly the lines. Here the chain sees the storm on the raw signals, withholds what it cannot vouch for, and the survey continues with honest gaps instead of silent corruption discovered weeks later in processing.",
+        title: "A power surge in the aircraft",
+        body: "An electrical load switches on aboard, and its magnetic field reaches the sensor. A compensation model fitted before the campaign does not know about it. Here the chain sees it on the raw signals, withholds what it cannot vouch for, and the survey continues with marked gaps instead of an error found weeks later in processing.",
       },
       spoof: {
         title: "The ground hides a surprise",
-        body: "A compact magnetised body lies just off the flight line, absent from every chart. As the aircraft sweeps past, its signature swells out of the regional field, and the same guarded estimator that protects the position watches for it. The anomaly is not an error source; it is the deliverable.",
+        body: "A compact magnetised body lies just off the flight line, absent from every chart. As the aircraft sweeps past, its signature swells out of the regional field, and the same guarded estimator that protects the position watches for it. That anomaly is what the survey came for.",
       },
     },
   },

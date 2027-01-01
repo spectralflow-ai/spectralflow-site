@@ -194,11 +194,13 @@ export default function FlightDeck({
   const last = useRef<number>(0);
   const coldCtaRef = useRef<HTMLButtonElement>(null);
   const debriefRef = useRef<HTMLDivElement>(null);
+  const topRef = useRef<HTMLDivElement>(null);
 
   // playback clock: never runs without a world to show
   const hasWorld = !!world;
   useEffect(() => {
-    if (!playing || !hasWorld) return;
+    // the flight waits while a science note is open
+    if (!playing || !hasWorld || topic !== null) return;
     last.current = 0;
     const tick = (now: number) => {
       if (last.current) {
@@ -217,7 +219,7 @@ export default function FlightDeck({
     };
     raf.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf.current);
-  }, [playing, hasWorld]);
+  }, [playing, hasWorld, topic]);
 
   const inWindow = t >= ATK_OPEN && t <= ATK_CLOSE;
   const canAttack = !!mission && !attack && !pending && inWindow;
@@ -296,24 +298,32 @@ export default function FlightDeck({
   // keyboard focus follows the overlays, so it is never left on an
   // element that has just gone inert
   useEffect(() => {
-    if (focusOnOpen) coldCtaRef.current?.focus({ preventScroll: true });
-  }, [focusOnOpen]);
+    // the button is disabled, so it cannot take focus, until the data is in
+    if (focusOnOpen && (mission || loadFailed))
+      coldCtaRef.current?.focus({ preventScroll: true });
+  }, [focusOnOpen, mission, loadFailed]);
   useEffect(() => {
-    if (debriefOpen) debriefRef.current?.focus({ preventScroll: true });
-  }, [debriefOpen]);
+    if (!started) return;
+    (debriefOpen ? debriefRef : topRef).current?.focus({ preventScroll: true });
+    // on a phone the deck is taller than the screen: bring its top back
+    if (window.matchMedia("(max-width: 899px)").matches)
+      topRef.current?.scrollIntoView({ block: "start" });
+  }, [started, debriefOpen]);
 
+  // what the visitor launches: an attack in defence, an event elsewhere
+  const word = profile === "defence" ? "attack" : "event";
   // one line of state under the attack buttons
   const status = attack
-    ? "One attack per flight · Replay to try another"
+    ? `One ${word} per flight · Replay to try another`
     : pending
-      ? "computing your attack live in simulation…"
+      ? `computing your ${word} live in simulation…`
       : attackFailed
-        ? "That attack could not be computed just now · try again"
+        ? `That ${word} could not be computed just now · try again`
         : t < ATK_OPEN
-          ? `attacks open at ${fmtClock(ATK_OPEN)} · one per flight`
+          ? `${word}s open at ${fmtClock(ATK_OPEN)} · one per flight`
           : t > ATK_CLOSE
-            ? "attack window closed · Replay to try one"
-            : "one attack per flight";
+            ? `${word} window closed · Replay to try one`
+            : `one ${word} per flight`;
 
   // debrief headline: no claim the data does not carry
   const headline = (() => {
@@ -365,13 +375,23 @@ export default function FlightDeck({
       const a = keyActions.current;
       const target = e.target as HTMLElement | null;
       if (!a || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
+      // the timeline is an input too: it must not silence the keys
+      if (
+        target &&
+        /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName) &&
+        (target as HTMLInputElement).type !== "range"
+      )
+        return;
+      const full = document.fullscreenElement === shellRef.current;
       if (e.key === "f" || e.key === "F") {
-        a.toggle();
+        // a one-letter key only answers while the deck has the focus
+        if (full || shellRef.current?.contains(target)) a.toggle();
         return;
       }
-      if (document.fullscreenElement !== shellRef.current) return;
+      if (!full) return;
       if (e.key === " ") {
+        // on a button or a link, Space activates that control
+        if (target?.closest("button, a")) return;
         e.preventDefault();
         a.play();
       } else if (e.key === "r" || e.key === "R") a.reset();
@@ -405,9 +425,13 @@ export default function FlightDeck({
     >
       {/* top bar: clock, timeline, transport */}
       <div
+        ref={topRef}
+        tabIndex={-1}
         className="deck-top"
         inert={overlayOpen}
         style={{
+          outline: "none",
+          scrollMarginTop: 88,
           display: "grid",
           gridTemplateColumns: "auto 1fr auto",
           gap: "1rem",
@@ -482,7 +506,7 @@ export default function FlightDeck({
             <button
               className="btn-ghost"
               style={{ padding: "0.45rem 0.9rem" }}
-              disabled={!world || !!pending}
+              disabled={!world || !!pending || landed}
               onClick={() => {
                 setPlaying(false);
                 setT(T_END);
@@ -635,6 +659,7 @@ export default function FlightDeck({
         <div
           role="dialog"
           aria-labelledby="deck-coldopen-title"
+          className="deck-cold"
           style={{
             position: "absolute",
             inset: 0,
@@ -808,6 +833,7 @@ export default function FlightDeck({
                 </li>
               )}
             </ul>
+            <Waterfall abl={abl} failed={ablFailed} />
             <p
               style={{
                 color: T_SECONDARY,
@@ -824,10 +850,9 @@ export default function FlightDeck({
               precision of each fix depends on the map and the terrain, and it
               comes with the fix: about a metre over magnetically rich terrain
               with a fine map, tens of metres over ordinary terrain; over flat
-              terrain or with a coarse map, the instrument refuses the fix and
-              says so.
+              terrain or with a coarse map, the instrument is designed to refuse
+              the fix and say so.
             </p>
-            <Waterfall abl={abl} failed={ablFailed} />
             <div
               style={{
                 display: "flex",
@@ -838,17 +863,26 @@ export default function FlightDeck({
                 bottom: 0,
                 marginTop: "auto",
                 padding: "0.9rem 0 1.2rem",
-                background: "rgba(9,12,21,0.95)",
+                background: "#090C15",
               }}
             >
-              <a href={CTA_SIMULATION} className="btn-primary">
-                Request an expert simulation session <span>→</span>
+              <a
+                href={CTA_SIMULATION}
+                className="btn-primary"
+                style={{ padding: "0.7rem 1.1rem" }}
+              >
+                Request an expert session <span>→</span>
               </a>
-              <button className="btn-ghost" onClick={reset}>
+              <button
+                className="btn-ghost"
+                style={{ padding: "0.7rem 1.1rem" }}
+                onClick={reset}
+              >
                 Replay
               </button>
               <button
                 className="btn-ghost"
+                style={{ padding: "0.7rem 1.1rem" }}
                 onClick={() => setReviewing(true)}
               >
                 Review the flight
@@ -863,7 +897,7 @@ export default function FlightDeck({
                 maxWidth: 620,
               }}
             >
-              One attack per flight: Replay to try another. Expert sessions
+              One {word} per flight: Replay to try another. Expert sessions
               run deeper scenarios, on your own trajectories and platforms.
             </p>
           </div>
@@ -954,12 +988,17 @@ export default function FlightDeck({
         }
         @media (max-width: 899px) {
           .deck-debrief { right: 0; width: auto; }
+          /* the deck is taller than a phone screen: open at its top */
+          .deck-cold { align-items: flex-start !important; padding-top: 2.5rem !important; }
           .deck-fs { display: none; }
           .deck-panels { grid-template-columns: 1fr; }
           .deck-bottom { grid-template-columns: 1fr; }
           .map-box { width: 100% !important; height: auto !important; }
           .err-box { flex: none !important; height: 220px; }
           .deck-clock { min-width: 0; }
+          /* the longest phase name must clear the buttons beside it */
+          .deck-clock .figure-label { letter-spacing: 0.02em; }
+          .deck-top .btn-ghost { padding: 0.45rem 0.7rem !important; }
           .deck-top {
             grid-template-columns: 1fr auto;
           }
@@ -1235,18 +1274,23 @@ function ScienceModal({
                 {par}
               </p>
             ))}
-            <p
-              style={{
-                color: T_MUTED,
-                fontSize: "0.76rem",
-                marginTop: "0.8rem",
-              }}
-            >
-              References: <RefLinks text={t.refs} />
-            </p>
+            {t.refs && (
+              <p
+                style={{
+                  color: T_MUTED,
+                  fontSize: "0.76rem",
+                  marginTop: "0.8rem",
+                }}
+              >
+                References: <RefLinks text={t.refs} />
+              </p>
+            )}
           </div>
         ) : (
-          <button className="btn-ghost" onClick={() => setDeep(true)}>
+          <button className="btn-ghost" onClick={() => {
+            setDeep(true);
+            cardRef.current?.focus();
+          }}>
             Go deeper · the actual science
           </button>
         )}
@@ -1287,10 +1331,10 @@ function tickStep(max: number): number {
   return 10000;
 }
 
-const EVENT_LABEL: Record<AttackKind, string> = {
-  gain: "gain fault",
-  burst: "burst",
-  spoof: "emitter",
+const EVENT_LABEL: Record<ProfileKey, Record<AttackKind, string>> = {
+  defence: { gain: "gain fault", burst: "burst", spoof: "emitter" },
+  space: { gain: "radiation", burst: "power surge", spoof: "uncharted body" },
+  geo: { gain: "sensor drift", burst: "power surge", spoof: "uncharted body" },
 };
 
 /** The part of the track flown by time t, segments in time order. */
@@ -1561,7 +1605,7 @@ function MapPanel({
                   className="map-tag"
                   style={
                     // beside the disc, on the side where there is room
-                    shown[latest].x + shown[latest].b * world.k < 0.8
+                    shown[latest].x + shown[latest].b * world.k < 0.7
                       ? {
                           left: `${(shown[latest].x + shown[latest].b * world.k) * 100}%`,
                           top: `${shown[latest].y * 100}%`,
@@ -1880,7 +1924,7 @@ function ErrorPanel({
                 whiteSpace: "nowrap",
               }}
             >
-              {EVENT_LABEL[f.kind]}
+              {EVENT_LABEL[profile][f.kind]}
             </span>
           ))}
       </div>
@@ -2075,7 +2119,15 @@ function buildLog(
   }
   if (withContact) {
     rows.push({ t: 430, kind: "info", text: P.evContactHint });
-    rows.push({ t: 490, kind: "contact", text: P.evContact });
+    // "navigation unaffected" is true only if the last fix was accepted
+    const before = world.fixes.filter((f) => f.t <= 490).pop();
+    rows.push({
+      t: 490,
+      kind: "contact",
+      text: before?.withheld
+        ? P.evContact.replace(" · navigation unaffected", "")
+        : P.evContact,
+    });
   }
   return rows.sort((a, b) => a.t - b.t);
 }

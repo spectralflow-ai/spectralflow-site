@@ -4,7 +4,7 @@
  * Instrument: the mission chooser plus the flight deck. Reads ?profile=
  * for deep-linked audience sends; otherwise shows the neutral chooser.
  */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { PROFILES, PROFILE_ORDER, type ProfileKey } from "./profiles";
@@ -26,16 +26,33 @@ const FlightDeck = dynamic(() => import("./FlightDeck"), {
   ),
 });
 
+/** The chooser or the deck, with the mission read from ?profile= in the URL. */
 export default function Instrument() {
   const sp = useSearchParams();
-  const q = sp.get("profile");
-  const initial =
-    q === "defence" || q === "space" || q === "geo" ? (q as ProfileKey) : null;
   // expert sessions: the mission is computed by the API instead of the files
-  const live = sp.get("live") === "1";
-  const [profile, setProfile] = useState<ProfileKey | null>(initial);
+  return <InstrumentBody q={sp.get("profile")} live={sp.get("live") === "1"} />;
+}
+
+/** The same chooser with no mission selected: the server-rendered fallback
+ *  while the URL is read, so the page does not shift when it hydrates. */
+export function InstrumentStatic() {
+  return <InstrumentBody q={null} live={false} />;
+}
+
+function InstrumentBody({ q, live }: { q: string | null; live: boolean }) {
+  // the address is the state: back and forward move between missions
+  const profile: ProfileKey | null =
+    q === "defence" || q === "space" || q === "geo" ? q : null;
   // true once the visitor picks a mission here: the deck then takes focus
   const [chosen, setChosen] = useState(false);
+  // back to the chooser: the keyboard focus lands on the first mission
+  const chooserRef = useRef<HTMLDivElement>(null);
+  const leaving = useRef(false);
+  useEffect(() => {
+    if (profile || !leaving.current) return;
+    leaving.current = false;
+    chooserRef.current?.querySelector("button")?.focus();
+  }, [profile]);
 
   if (!profile) {
     return (
@@ -47,6 +64,7 @@ export default function Instrument() {
           Choose your mission · the physics is the same, the story is yours
         </h2>
         <div
+          ref={chooserRef}
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))",
@@ -60,11 +78,10 @@ export default function Instrument() {
                 key={k}
                 className="card"
                 onClick={() => {
-                  setProfile(k);
                   setChosen(true);
                   const url = new URL(window.location.href);
                   url.searchParams.set("profile", k);
-                  window.history.replaceState({}, "", url);
+                  window.history.pushState(null, "", url);
                 }}
                 style={{
                   textAlign: "left",
@@ -126,10 +143,10 @@ export default function Instrument() {
         <button
           className="textlink"
           onClick={() => {
-            setProfile(null);
             const url = new URL(window.location.href);
             url.searchParams.delete("profile");
-            window.history.replaceState({}, "", url);
+            leaving.current = true;
+            window.history.pushState(null, "", url);
           }}
           style={{ background: "none", border: "none", cursor: "pointer" }}
         >
@@ -137,7 +154,7 @@ export default function Instrument() {
           <span>Change mission</span>
         </button>
       </div>
-      <FlightDeck profile={profile} focusOnOpen={chosen} live={live} />
+      <FlightDeck key={profile} profile={profile} focusOnOpen={chosen} live={live} />
     </div>
   );
 }

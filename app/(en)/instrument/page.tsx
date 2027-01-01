@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import Instrument from "./Instrument";
+import Instrument, { InstrumentStatic } from "./Instrument";
 import { CTA_SIMULATION } from "../../lib/contact";
 import { BRAND, FACTS_AS_OF, LEGAL_NAME, SITE_URL, STAGE_LINE } from "../../lib/facts";
 
@@ -15,7 +15,7 @@ const OG_IMAGE = {
   url: "/instrument/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "The Instrument · fly a simulated diamond quantum sensor through live mission demos",
+  alt: "The Instrument · fly a simulated diamond quantum sensor through mission demos",
   type: "image/png",
 };
 
@@ -60,7 +60,7 @@ const PAGE_JSONLD = {
 
 export default function InstrumentPage() {
   return (
-    <>
+    <main>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -117,7 +117,7 @@ export default function InstrumentPage() {
       </section>
       <section>
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-3">
-          <Suspense fallback={null}>
+          <Suspense fallback={<InstrumentStatic />}>
             <Instrument />
           </Suspense>
         </div>
@@ -137,9 +137,8 @@ export default function InstrumentPage() {
             and scenarios. The
             simulation is still to be calibrated against hardware and is useful
             in relative terms. The design software, the device design rules and
-            the full estimation stack are proprietary; the methods shown here
-            are covered by patent applications filed in 2026. All figures are
-            model-derived, on a synthetic map: they are neither measurements
+            the full estimation stack are proprietary. Patent applications were
+            filed in 2026. All figures are model-derived, on a synthetic map: they are neither measurements
             nor specifications. {STAGE_DATED}
           </p>
           <p style={{ marginTop: "0.7rem" }}>
@@ -149,6 +148,6 @@ export default function InstrumentPage() {
           </p>
         </div>
       </section>
-    </>
+    </main>
   );
 }
