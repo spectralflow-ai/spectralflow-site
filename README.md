@@ -1,6 +1,6 @@
 # spectralflow-web
 
-Public website of [SpectralFlow](https://www.spectralflow.ai), built with Next.js.
+Public website of [Spectral Flow](https://www.spectralflow.ai), built with Next.js.
 
 ## Development
 
