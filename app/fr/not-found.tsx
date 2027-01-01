@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
-import NotFoundPage, { NOT_FOUND_METADATA } from "../components/NotFoundPage";
+import { NotFoundBody, NOT_FOUND_METADATA_FR } from "../components/NotFoundPage";
 
-export const metadata: Metadata = NOT_FOUND_METADATA;
+export const metadata: Metadata = NOT_FOUND_METADATA_FR;
 
-/** The 404 page is written in English: inside a French document, its block says so. */
 export default function FrenchNotFound() {
-  return (
-    <div lang="en">
-      <NotFoundPage />
-    </div>
-  );
+  return <NotFoundBody lang="fr" />;
 }
