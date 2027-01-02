@@ -33,7 +33,7 @@ export const TOPICS: Record<TopicKey, ScienceTopic> = {
       "The rock under your feet is very slightly magnetic, and every region has its own pattern, like a fingerprint. That pattern has been mapped and barely changes over a lifetime. If you can read it in flight, you can tell where you are. The instrument is passive: it reads the Earth's own field and needs no satellite and no external signal.",
     deep:
       "Crustal magnetic anomalies are small variations, typically tens to hundreds of nanotesla, on top of the Earth's main field of 25,000 to 65,000 nanotesla: a signal of about a part per thousand on a large, slowly varying background. Anomaly maps (for example EMAG2 and national aeromagnetic surveys) stay valid for decades because the anomalies come from magnetised crustal rock. Navigation compares the anomaly profile measured along the track with the map, window by window. The hard part is not reading the map: it is removing the vehicle's own magnetic interference, which can be far larger than the anomaly.\n\nIn this demo the map is synthetic, with a realistic spectrum, over a strong and well-surveyed corridor. How useful a fix is depends on the map at least as much as on the sensor: the map, more than the sensor, sets the value. Model-derived.",
-    refs: "EMAG2 (NOAA); Gnadt et al., arXiv:2007.12158 (MagNav).",
+    refs: "EMAG2v3: Meyer et al., Geochem. Geophys. Geosyst. 18, 4522 (2017); Gnadt et al., arXiv:2007.12158 (MagNav).",
   },
   rejection: {
     short: "Rejection",
@@ -62,7 +62,7 @@ export const TOPICS: Record<TopicKey, ScienceTopic> = {
     deep:
       "The bound is calibrated in advance, on flights where the truth is known. A second layer checks whether the signals still look like those flights. It reads them before any cleaning, because a fault that the cleaning hides is still visible upstream. And it can only make the instrument more cautious: an unusual regime can widen the bound or withhold a fix, never tighten the bound.\n\nModel-derived: in this demo the bound holds in nominal flight, and under the gain and noise attacks it stays honest by widening, at the cost of withholding some fixes.",
     refs:
-      "Integrity monitoring in satellite navigation (receiver autonomous integrity monitoring).",
+      "Integrity monitoring in satellite navigation (receiver autonomous integrity monitoring): ESA Navipedia, article RAIM.",
   },
   attack_gain: {
     short: "Gain fault",
@@ -90,7 +90,7 @@ export const TOPICS: Record<TopicKey, ScienceTopic> = {
     deep:
       "A source hundreds of metres away cannot be ranged from a single position. What localises it is the platform's own passage, as in classical magnetic anomaly detection: the field swept along the track follows the dipole law, falling with the cube of distance, and a dipole that stays fixed in the navigation frame is fitted to that profile. Sources are classified by how they behave: platform sources stay fixed in the body frame, external sources in the navigation frame. In this demo a large steel object passing below the track is detected and localised while the platform's own field, far stronger at the sensor, is removed. The chain is designed to do this at the same time as navigation, from one guarded estimator, with the detection report carrying the same calibrated confidence as the fixes.",
     refs:
-      "Anderson functions (classical magnetic anomaly detection).",
+      "Anderson functions of a moving dipole: Chenevas-Paule et al., EURASIP J. Adv. Signal Process. 2026, 12 (open access).",
   },
   calibration: {
     short: "Calibration",
@@ -109,7 +109,7 @@ export const TOPICS: Record<TopicKey, ScienceTopic> = {
     deep:
       "A dipole field falls with the cube of distance. Writing a false signal the size of a crustal anomaly at a kilometre's range takes a magnetic moment far beyond that of any ship; even at a few hundred metres it takes an industrial installation. Wide-area magnetic jamming is therefore very costly in energy, and denial stays local: a pocket around a fixed site, which an inertial unit with bounded drift crosses quickly. The emitter in this demo is deliberately large, and it still only disturbs the sensor near its closest approach.\n\nEvery emitter is also a source, and this chain is built to attribute sources. The map-subtracted residual along the estimated track carries the emitter's passage signature; a matched-profile fit detects it and localises it in range and along-track position. A single pass leaves the side ambiguous; a second pass resolves it. Subtler spoofing, recreating another place's anomaly pattern consistently along a moving vehicle's track, would need synchronised large installations, and the recursive filter's belief makes it harder still. Local denial remains possible; the self-check answers it with a widened bound, a short inertial coast and a contact report. Model-derived.",
     refs:
-      "Anderson functions (classical magnetic anomaly detection).",
+      "Anderson functions of a moving dipole: Chenevas-Paule et al., EURASIP J. Adv. Signal Process. 2026, 12 (open access).",
   },
   recursive: {
     short: "Filter",
@@ -153,7 +153,7 @@ export const SPACE_OVERRIDES: Partial<
     deep:
       "A source hundreds of metres away cannot be ranged from a single position. What localises it is the scout's own passage: the field swept along the track follows the dipole law, falling with the cube of distance, and a dipole fixed to the ground is fitted to that profile. Sources are classified by how they behave: vehicle sources ride the body frame, crustal sources stay fixed in the world. In this demo a buried magnetised body (an intrusion, or a structure at lava-tube scale) passing near the track is localised while the scout's own field, far stronger at the sensor, is removed. The chain is designed to do this at the same time as navigation, from one guarded estimator; on Mars, the navigation instrument doubles as a magnetic survey instrument at no extra mass.",
     refs:
-      "Anderson functions (classical passage profile).",
+      "Anderson functions of a moving dipole: Chenevas-Paule et al., EURASIP J. Adv. Signal Process. 2026, 12 (open access).",
   },
   attack_gain: {
     short: "Radiation",
@@ -189,7 +189,7 @@ export const SPACE_OVERRIDES: Partial<
       "Every position fix comes with an error bound calibrated in advance, and the chain watches its own raw signals: if they stop looking like anything seen during calibration, the bound widens and the fix is withheld. On Mars there is no operator in the loop; an instrument that cannot doubt itself is a mission risk.",
     deep:
       "The bound is calibrated in advance, on flights where the truth is known. A second layer checks whether the signals still look like those flights. It reads them before any cleaning, because an event that the cleaning hides is still visible upstream. And it can only make the instrument more cautious: an unusual regime can widen the bound or withhold a fix, never tighten the bound. Model-derived: in this demo the bound holds in nominal flight, and under both event types it stays honest by widening.",
-    refs: "Integrity monitoring in satellite navigation (receiver autonomous integrity monitoring).",
+    refs: "Integrity monitoring in satellite navigation (receiver autonomous integrity monitoring): ESA Navipedia, article RAIM.",
   },
 };
 
@@ -203,7 +203,7 @@ export const GEO_OVERRIDES: Partial<
       "Rocks are very slightly magnetic, and the pattern they write in the field above them is a picture of the geology below: intrusions, faults, ore systems. Airborne magnetic surveying has been a workhorse of mineral exploration since the 1940s; many discoveries under cover began as a wiggle on a flight line. Reading that pattern well, in the right place, is the whole game.",
     deep:
       "An aeromagnetic survey flies parallel lines at fixed spacing and altitude, with orthogonal tie-lines to control level errors and a ground base station to correct the daily variation. The product is a grid of the crustal anomaly field: tens to hundreds of nanotesla of geology on a background of 25,000 to 65,000 nanotesla. Beyond the sensor itself, two error sources dominate survey quality: position error, because a mislocated reading smears or displaces the anomaly it carries, and platform interference, because the aircraft's own field can exceed the geological signal many times over. In this demo the same chain that cleans the data also navigates on it, comparing the anomaly profile along the line with the map, so the position is cross-checked by the geology itself, with or without GNSS.\n\nThe map here is synthetic, with a realistic spectrum. Model-derived.",
-    refs: "EMAG2 (NOAA); national aeromagnetic survey programmes; Gnadt et al., arXiv:2007.12158.",
+    refs: "EMAG2v3: Meyer et al., Geochem. Geophys. Geosyst. 18, 4522 (2017); national aeromagnetic survey programmes; Gnadt et al., arXiv:2007.12158.",
   },
   rejection: {
     title: "Surveying the ground, not the aircraft",
@@ -231,7 +231,7 @@ export const GEO_OVERRIDES: Partial<
     deep:
       "A source hundreds of metres away cannot be ranged from a single position. What localises it is the aircraft's own passage: the field swept along the line follows the dipole law, falling with the cube of distance, and a dipole fixed to the ground is fitted to that profile. Sources are classified by how they behave: platform sources ride the body frame, geological sources stay fixed in the world. In this demo a compact magnetised body passing near the line is localised, with a significance score and a range estimate, while the aircraft's own field, far stronger at the sensor, is removed. The report says compact magnetised body, flagged for follow-up: no claim about composition or grade, that is what ground truthing is for. The chain is designed to do this at the same time as navigation, from one guarded estimator: every survey line is also a screening pass.",
     refs:
-      "Anderson functions (classical passage profile).",
+      "Anderson functions of a moving dipole: Chenevas-Paule et al., EURASIP J. Adv. Signal Process. 2026, 12 (open access).",
   },
   spoofing: {
     short: "Uncharted",
@@ -241,7 +241,7 @@ export const GEO_OVERRIDES: Partial<
     deep:
       "A compact magnetised body behaves like a dipole: its field falls with the cube of distance, and its passage signature along the flight line has a width set by the closest-approach distance. The map-subtracted residual along the estimated track isolates that signature from the regional field; a matched-profile fit detects it and localises it in range and along-track position. The side ambiguity of a single pass is resolved by the adjacent line or a tie-line, which the survey pattern provides for free.\n\nThe architectural point: a chain built to attribute every source it removes turns surprises into catalogue entries instead of position errors. Navigation quality holds through the encounter because the fix bounds widen honestly where the residual is disturbed, and the detection comes with the same calibrated confidence as the position fixes. The entry reads compact magnetised body, with significance and range; whether it is ore, a pipeline or a wreck is what follow-up is for. Model-derived.",
     refs:
-      "Anderson functions (classical passage profile).",
+      "Anderson functions of a moving dipole: Chenevas-Paule et al., EURASIP J. Adv. Signal Process. 2026, 12 (open access).",
   },
 };
 
