@@ -95,7 +95,7 @@ export default function ErrorBound({
     truth: "True path",
   },
   note = "Illustration, not data.",
-  ariaLabel = "Illustration: along the same path, a position given on its own drifts away with nothing to show its error, while a position given with its error bound stays inside a dashed disc that widens between magnetic fixes and tightens at each fix.",
+  ariaLabel = "Illustration: along the same path, a position given on its own drifts away with nothing to show its error, while a position given with its error bound is drawn with a dashed disc that contains the true position, widens between magnetic fixes and tightens at each fix.",
   className = "",
 }: {
   labels?: { others: string; ours: string; truth: string };

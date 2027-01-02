@@ -72,7 +72,7 @@ const GROUPS: Group[] = [
       {
         id: "jamming",
         term: "Jamming",
-        def: "Radio noise transmitted on purpose on satellite navigation frequencies. It drowns the satellite signal: the receiver loses its position and, in general, knows that it has lost it. The same effect without intent is called interference.",
+        def: "Radio noise transmitted on purpose on satellite navigation frequencies. It drowns the satellite signal: the receiver loses its position and, in general, knows that it has lost it. Unintentional radio noise can have the same effect; the word interference covers both.",
         see: ["spoofing", "gnss"],
         more: { href: "/applications/navigation#problem", label: "The problem" },
       },
@@ -87,7 +87,7 @@ const GROUPS: Group[] = [
         id: "inertial-navigation",
         term: "Inertial navigation",
         alt: "Inertial unit, INS",
-        def: "Navigation from accelerometers and gyroscopes that measure the vehicle's own motion. It needs no outside signal and gives a smooth, continuous estimate, but its small errors add up: the position drifts further from the truth as time passes.",
+        def: "Navigation using accelerometers and gyroscopes, which measure the vehicle's own motion. It needs no outside signal and gives a smooth, continuous estimate, but its small errors add up: the position drifts further from the truth as time passes.",
         see: ["drift", "map-matching"],
       },
       {
@@ -120,7 +120,7 @@ const GROUPS: Group[] = [
       {
         id: "magnetic-anomaly-map",
         term: "Magnetic anomaly map",
-        def: "A map of the magnetic anomaly, compiled from airborne, marine and satellite surveys. Its detail and accuracy vary from one region to another. In magnetic navigation, the map, more than the sensor, sets the value of a fix.",
+        def: "A map of the magnetic anomaly, compiled from airborne, marine and satellite surveys. Its detail and accuracy vary from one region to another. In magnetic navigation, the accuracy of a fix depends more on the map than on the sensor.",
         see: ["magnetic-anomaly", "map-matching"],
       },
       {
@@ -181,7 +181,7 @@ const GROUPS: Group[] = [
       {
         id: "diamond-lattice",
         term: "Diamond lattice",
-        def: "The regular arrangement of carbon atoms in diamond, each bound to four neighbours. The lattice is stiff and transparent, which helps an NV centre keep its spin coherent at room temperature and lets it be read with visible light. Its bond directions set the four orientations an NV centre can take.",
+        def: "The regular arrangement of carbon atoms in diamond, each bonded to four neighbours. The lattice is stiff and transparent, which helps an NV centre keep its spin coherent at room temperature and lets it be read with visible light. Its bond directions set the four orientations an NV centre can take.",
         see: ["nv-centre", "vector-magnetometer"],
         more: { href: "/technology#diamond", label: "Why diamond" },
       },
@@ -189,14 +189,14 @@ const GROUPS: Group[] = [
         id: "odmr",
         term: "ODMR",
         alt: "Optically detected magnetic resonance",
-        def: "The way an NV centre is read. Green light sets its spin in a known state and makes it glow red. A microwave field is swept in frequency, and at resonance the red glow dips. The magnetic field shifts the frequencies of those dips, so measuring them measures the field. It is magnetic resonance, as in MRI, read with light.",
+        def: "The way an NV centre is read. Green light puts its spin into a known state and makes the centre glow red. A microwave field is swept in frequency, and at resonance the red glow dips. The magnetic field shifts the frequencies of those dips, so measuring them measures the field. It is magnetic resonance, as in MRI, read with light.",
         see: ["nv-centre", "spin-coherence"],
         more: { href: "/technology#principle", label: "The principle" },
       },
       {
         id: "spin-coherence",
         term: "Spin coherence",
-        def: "The ability of a spin to keep a well-defined rhythm, like a spinning top before it starts to wobble. The longer it lasts, the finer the field a sensor can resolve. It is limited mainly by the magnetic noise of other spins, in the crystal and at its surface.",
+        def: "How long a spin keeps a steady rhythm before the disturbances around it blur it. The longer the coherence lasts, the smaller the change in field a sensor can resolve. It is limited mainly by the magnetic noise of other spins, in the crystal and at its surface.",
         see: ["nv-centre", "diamond-lattice"],
       },
       {

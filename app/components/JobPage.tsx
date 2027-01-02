@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 import { PageHeader, Strong } from "./kit";
+import Link from "next/link";
+import { rolesOpen } from "../lib/careers";
 import { CONTACT_EMAIL } from "../lib/contact";
+import type { Lang } from "../lib/i18n";
 
 /**
  * One job or assignment, in either language. The pages under careers/ hold
@@ -84,7 +87,9 @@ export function JobPage({
   facts,
   sections,
   jsonLd,
+  lang = "en",
 }: {
+  lang?: Lang;
   eyebrow: string;
   title: string;
   intro: string;
@@ -93,13 +98,29 @@ export function JobPage({
   /** schema.org JobPosting, read by job search engines. */
   jsonLd: object;
 }) {
+  // The pages are revalidated, so the offer closes by itself (app/lib/careers.ts).
+  const open = rolesOpen();
   return (
     <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      {open && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
+      )}
       <PageHeader eyebrow={eyebrow} title={title} intro={intro} />
+      {!open && (
+        <section className="hairline">
+          <p className={`${CONTAINER} py-8 text-lg font-semibold`} style={{ color: "var(--text-primary)" }}>
+            {lang === "fr"
+              ? "Cette offre est close depuis le 24 janvier 2027. Nous ne prenons plus de candidatures. "
+              : "This offer closed on 24 January 2027. We no longer take applications for it. "}
+            <Link href={lang === "fr" ? "/fr/careers" : "/careers"} className="textlink">
+              {lang === "fr" ? "Carrières" : "Careers"} <span aria-hidden>→</span>
+            </Link>
+          </p>
+        </section>
+      )}
       <section className="hairline">
         <dl className={`${CONTAINER} py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6`}>
           {facts.map(([label, text]) => (

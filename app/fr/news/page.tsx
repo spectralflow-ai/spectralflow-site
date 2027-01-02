@@ -1,4 +1,4 @@
-// fr-source: app/(en)/news/page.tsx sha256:32c7ad90394f2289
+// fr-source: app/(en)/news/page.tsx sha256:bdf8576ce9046c44
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -7,6 +7,7 @@ import { Prose, Body, PageHeader } from "../../components/kit";
 import { BRAND, LINKEDIN_URL } from "../../lib/facts";
 import { POSTS, POST_TAGS, getPost, type Post, type PostTag } from "../../lib/fr/news";
 import { shareImage } from "../../lib/share-image";
+import { rolesOpen } from "../../lib/careers";
 
 const DESCRIPTION =
   "Étapes, événements et analyses de Spectral Flow : capteurs quantiques à diamant, et une navigation fiable sans GPS.";
@@ -67,8 +68,13 @@ const MOIS: Record<string, string> = {
 const moisFr = (label: string) => label.replace(/\b[A-Z][a-z]+\b/g, (m) => MOIS[m] ?? m);
 
 /* Featured entries, shown as cards above the full list. */
-const FEATURED_SLUGS = ["two-roles-open-2027", "european-project-selected"];
-const FEATURED = FEATURED_SLUGS.map((slug) => getPost(slug)).filter((p): p is Post => Boolean(p));
+/* The call for applications gives up its place the day after it closes (app/lib/careers.ts). */
+export const revalidate = 21600;
+const featuredSlugs = () => [
+  rolesOpen() ? "two-roles-open-2027" : "contested-satellite-navigation",
+  "european-project-selected",
+];
+const featured = () => featuredSlugs().map((slug) => getPost(slug)).filter((p): p is Post => Boolean(p));
 
 /* The full list, grouped by month. POSTS is sorted newest first, so each
    month's entries are contiguous. */
@@ -105,6 +111,7 @@ const FILTER_CSS = [
 ].join("\n");
 
 export default function News() {
+  const FEATURED = featured();
   const options: { id: string; label: string; count: number }[] = [
     { id: FILTER_ID("all"), label: "Toutes", count: POSTS.length },
     ...TAGS_IN_USE.map((t) => ({
@@ -121,7 +128,7 @@ export default function News() {
       <PageHeader
         eyebrow="Ressources"
         title="Actualités et analyses."
-        intro="Étapes, événements et analyses tirés de notre travail sur les capteurs quantiques à diamant. Chaque entrée donne les faits tels qu’ils étaient à sa date."
+        intro="Étapes, événements et analyses tirés de notre travail sur les capteurs quantiques à diamant. Chaque article donne les faits à la date de sa publication."
       />
 
       <Prose className="news-index">
@@ -181,7 +188,7 @@ export default function News() {
               Suivre nos travaux.
             </h2>
             <Body>
-              Les nouvelles entrées paraissent aussi sur notre{" "}
+              Les nouveaux articles paraissent aussi sur notre{" "}
               <a
                 href={LINKEDIN_URL}
                 target="_blank"

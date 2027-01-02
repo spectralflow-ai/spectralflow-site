@@ -183,7 +183,7 @@ const SECTIONS = [
   { id: "ce-que-nous-faisons", label: "Ce que nous faisons" },
   { id: "le-principe", label: "Le principe" },
   { id: "ou-nous-en-sommes", label: "Où nous en sommes" },
-  { id: "reconnaissance", label: "Reconnaissance et adhésions" },
+  { id: "reconnaissance", label: "Qualification et adhésions" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -198,7 +198,7 @@ const KEY_FACTS = [
 const PROBLEM_POINTS = [
   {
     t: "Brouillé ou leurré",
-    d: "Le brouillage noie le signal des satellites. Le leurrage le remplace par un faux signal, qui peut paraître parfaitement sain.",
+    d: "Le brouillage noie le signal des satellites. Le leurrage le remplace par un faux signal, qui peut paraître parfaitement normal.",
   },
   {
     t: "La centrale inertielle dérive",
@@ -235,7 +235,7 @@ const STEPS = [
   {
     n: "02",
     t: "Rejeter",
-    d: "Le véhicule porte son propre champ magnétique : moteurs, courants, acier. L'instrument est conçu pour le rejeter à bord.",
+    d: "Le véhicule porte son propre champ magnétique : moteurs, courants, acier. L'instrument est conçu pour le retirer de la mesure, à bord.",
   },
   {
     n: "03",
@@ -245,7 +245,7 @@ const STEPS = [
   {
     n: "04",
     t: "Borner",
-    d: "Chaque position s'accompagne de sa borne d'erreur. Entre deux recalages, la centrale porte la position et la borne s'élargit.",
+    d: "Chaque position s'accompagne de sa borne d'erreur. Entre deux recalages, la centrale tient la position et la borne s'élargit.",
   },
 ];
 
@@ -271,7 +271,7 @@ const OFFERS = [
   },
   {
     t: "Des études de faisabilité et d'intégration",
-    d: "Nous étudions, en simulation et avant tout matériel, si la navigation magnétique peut fonctionner sur votre plateforme, au-dessus de votre zone et pour votre profil de mission.",
+    d: "Nous étudions, en simulation et avant toute fabrication, si la navigation magnétique peut fonctionner sur votre plateforme, au-dessus de votre zone et pour votre profil de mission.",
   },
   {
     t: "Des sessions de simulation expertes",
@@ -287,20 +287,20 @@ const PRINCIPLE = [
   },
   {
     n: "02",
-    t: "Une résonance, lue à la lumière",
+    t: "Une résonance, lue par la lumière",
     d: "Le centre NV, un défaut du diamant, porte un spin qui résonne dans un champ magnétique, comme dans une IRM. Éclairé en vert, il brille en rouge, et cette lueur baisse à des fréquences micro-ondes que le champ déplace. La position de ces creux donne le champ.",
   },
   {
     n: "03",
     t: "Un spin qui garde la cadence",
-    d: "Comme une toupie, le spin tourne autour du champ, à un rythme que le champ impose. Garder cette cadence s'appelle la cohérence : plus elle dure, plus la mesure est fine.",
+    d: "Comme une toupie, le spin tourne autour de l'axe du centre NV, et le champ le long de cet axe règle son rythme. Garder cette cadence s'appelle la cohérence : plus elle dure, plus la mesure est fine.",
   },
 ];
 
 const WHY_DIAMOND = [
   "Température ambiante, sans refroidissement ni consommable.",
-  "Un cristal solide.",
-  "Quatre axes cristallins : le vecteur vient du réseau.",
+  "Un cristal solide, dans un capteur conçu pour les vibrations et les chocs d'un véhicule.",
+  "Quatre axes cristallins : le vecteur vient du cristal.",
 ];
 
 /* ----- Where we stand ------------------------------------------------ */
@@ -345,8 +345,8 @@ const MILESTONES: Milestone[] = [
     status: "done",
     when: "Juillet 2026",
     dateTime: "2026-07",
-    title: "Démonstrations de mission ouvertes à tous",
-    body: "Chacun peut lancer une mission dans son navigateur, sans créer de compte.",
+    title: "Missions de démonstration ouvertes à tous",
+    body: "Chacun peut piloter une mission dans son navigateur, sans créer de compte.",
     link: { href: "/instrument", label: "Essayer une mission" },
   },
   {
@@ -360,7 +360,6 @@ const MILESTONES: Milestone[] = [
     when: "Septembre 2026",
     dateTime: "2026-09",
     title: "Deux nouvelles demandes de brevet, déposées en France",
-    body: `Total depuis 2026 : ${PATENT_APPLICATIONS} demandes.`,
   },
   {
     status: "done",
@@ -392,7 +391,7 @@ const MILESTONES: Milestone[] = [
     status: "next",
     when: "Ensuite",
     title: "Premières mesures",
-    body: "Premières mesures sur le prototype assemblé, puis essais en mouvement.",
+    body: "Prévues au premier semestre 2027, sur le prototype assemblé. Les essais en mouvement suivront.",
   },
 ];
 
@@ -437,10 +436,10 @@ const KIND_FR: Record<SupporterKind, string> = {
 /** French wording of each entry in supporters.ts, keyed by name. */
 const STATEMENT_FR: Record<string, ReactNode> = {
   Bpifrance: "Qualifiée Deeptech par Bpifrance",
-  "Incubateur Provence Côte d'Azur": "Accompagnée par l'Incubateur Provence Côte d'Azur",
+  "Incubateur Provence Côte d'Azur": "Accompagnée par l’Incubateur Provence Côte d’Azur",
   QuIC: (
     <>
-      Membre de QuIC, le consortium européen de l&apos;industrie quantique (<span lang="en">European Quantum Industry Consortium</span>)
+      Membre de QuIC, le consortium européen de l’industrie quantique (<span lang="en">European Quantum Industry Consortium</span>)
     </>
   ),
   "SAFE cluster": "Membre du pôle SAFE (sécurité, aéronautique, spatial, défense)",
@@ -568,8 +567,10 @@ export default function EnBref() {
                   {fr("Nous écrire")} <span aria-hidden>→</span>
                 </a>
                 <Link href="/instrument" hrefLang="en" className="btn-ghost">
-                  Essayer une mission
-                  <span className="sr-only">{fr(" (en anglais)")}</span> <span aria-hidden>→</span>
+                  <span>
+                    Essayer une mission<span className="sr-only">{fr(" (en anglais)")}</span>
+                  </span>{" "}
+                  <span aria-hidden>→</span>
                 </Link>
               </div>
             </div>
@@ -643,7 +644,7 @@ export default function EnBref() {
           <Reveal>
             <Eyebrow>Qui nous sommes</Eyebrow>
             <H2 className="mb-6">
-              {fr("Partis du capteur, nous avons cherché où il valait le plus : la navigation.")}
+              {fr("Des capteurs quantiques à diamant, et un premier usage choisi : la navigation.")}
             </H2>
             <Lead>
               {fr(
@@ -782,7 +783,7 @@ export default function EnBref() {
         <Reveal>
           <Eyebrow>Ce que nous faisons</Eyebrow>
           <H2 className="max-w-4xl mb-6">
-            {fr("Non pas la précision d'un bon jour : l'erreur possible, à l'instant.")}
+            {fr("L'erreur possible à chaque instant, et non la précision d'un bon jour.")}
           </H2>
           <Lead className="max-w-3xl">
             {fr(
@@ -908,18 +909,13 @@ export default function EnBref() {
           </Reveal>
 
           <div className="relative">
-            <span
-              aria-hidden
-              className="absolute left-[5px] top-2 bottom-2 w-px"
-              style={{ background: "var(--border-strong)" }}
-            />
             <ol className="relative" aria-label={fr(`Étapes, situation en ${AS_OF_FR}`)}>
               {MILESTONES.map((m, i) => (
                 <Reveal
                   as="li"
                   key={`${m.when}-${i}`}
                   delay={i * 50}
-                  className="relative pl-9 pb-9 last:pb-0"
+                  className="relative pl-9 pb-9 last:pb-0 before:absolute before:left-[5px] before:top-2 before:-bottom-2 before:w-px before:bg-[var(--border-strong)] last:before:hidden"
                 >
                   <Dot status={m.status} />
                   <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -957,7 +953,7 @@ export default function EnBref() {
       {/* ================ RECONNAISSANCE ET ADHÉSIONS ================== */}
       <Prose id="reconnaissance">
         <Reveal>
-          <H2 className="max-w-3xl mb-10">{fr("Reconnaissance et adhésions.")}</H2>
+          <H2 className="max-w-3xl mb-10">{fr("Qualification et adhésions.")}</H2>
         </Reveal>
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
           {SUPPORTER_KINDS.map((kind, i) => {
@@ -1029,7 +1025,7 @@ export default function EnBref() {
             <H2 className="mb-6">{fr("Nous cherchons des partenaires de programme.")}</H2>
             <Lead className="max-w-xl mb-9">
               {fr(
-                "Intégrateurs de navigation, laboratoires de recherche, investisseurs qui apportent un programme : écrivez-nous, en français si vous le souhaitez."
+                "Intégrateurs de navigation, laboratoires de recherche, investisseurs qui apportent un programme : écrivez-nous."
               )}
             </Lead>
             <div className="flex flex-wrap gap-3">

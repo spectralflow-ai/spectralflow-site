@@ -1,4 +1,4 @@
-// fr-source: app/(en)/company/page.tsx sha256:826df97007045c1b
+// fr-source: app/(en)/company/page.tsx sha256:0a4eb684f319cec4
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -111,7 +111,7 @@ const SECTIONS = [
 /** One line per application card on this page, keyed by route slug. */
 const APPLICATION_LINE: Record<string, string> = {
   navigation: "Un positionnement fiable sans GPS.",
-  "life-sciences": "La résonance magnétique sur de petits échantillons, et la signature magnétique des cellules.",
+  "life-sciences": "La résonance magnétique sur de petits échantillons, et les radicaux libres dans les cellules.",
   semiconductors: "Voir les chemins du courant et les défauts enfouis, sans abîmer la pièce.",
   "quantum-computing": "Le contrôle des spins à température ambiante.",
 };
@@ -328,7 +328,7 @@ export default function Company() {
             </Body>
             <Body>
               {fr(
-                "Nous concevons le capteur, son électronique et son logiciel, avec des laboratoires de recherche européens."
+                "Nous concevons le capteur, son électronique et son logiciel. Nous travaillons avec des laboratoires de recherche européens en diamant, en photonique et en physique du spin."
               )}
             </Body>
           </Reveal>
@@ -422,7 +422,7 @@ export default function Company() {
           <H2 className="max-w-3xl mb-6">{fr("En 2027, nous construisons l'équipe.")}</H2>
           <Lead className="max-w-2xl mb-12">
             {fr(
-              `${BRAND} travaille avec des laboratoires de recherche européens sur le diamant, la photonique et la physique du spin. Cette année, ses premiers postes scientifiques et d'ingénierie sont ouverts.`
+              `${BRAND} travaille avec des laboratoires de recherche européens sur le diamant, la photonique et la physique du spin. Cette année, elle ouvre ses premiers postes scientifiques et d'ingénierie.`
             )}
           </Lead>
         </Reveal>
@@ -495,7 +495,7 @@ export default function Company() {
               </dl>
               <Body className="mt-7">
                 {fr(
-                  "L'ensemble des informations sur la société et sur son hébergement figure dans nos"
+                  "L'ensemble des informations sur la société et sur l'hébergement du site figure dans nos"
                 )}{" "}
                 <Link href={frHref("/legal")} className="underline underline-offset-2 hover:text-[var(--text-primary)]">
                   {fr("mentions légales")}
@@ -511,7 +511,7 @@ export default function Company() {
       <Prose id="support">
         <Reveal>
           <Eyebrow>{fr("Soutiens et adhésions")}</Eyebrow>
-          <H2 className="max-w-3xl mb-10">{fr("Reconnaissances, adhésions et sélections.")}</H2>
+          <H2 className="max-w-3xl mb-10">{fr("Qualification, adhésions et sélections.")}</H2>
         </Reveal>
         <Reveal delay={80}>
           <Supporters variant="full" heading={null} showResearchLine={false} lang="fr" />
@@ -557,7 +557,7 @@ export default function Company() {
               <H2 className="max-w-3xl mb-6">{fr("Deux postes sont ouverts.")}</H2>
               <Lead className="max-w-2xl mb-10">
                 {fr(
-                  "En 2027, nous construisons l'équipe qui mènera notre capteur du premier prototype au produit. Les candidatures sont ouvertes jusqu'au 24 janvier 2027."
+                  "En 2027, nous construisons l'équipe qui mènera notre capteur du premier prototype au produit. Les candidatures sont ouvertes jusqu'au 24\u00a0janvier 2027."
                 )}
               </Lead>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -626,7 +626,7 @@ export default function Company() {
                 )}
               </Body>
             </div>
-            <Link href="/fr/press" className="btn-ghost">
+            <Link href="/fr/press" className="btn-ghost justify-self-start">
               {fr("Ouvrir le dossier de presse")} <span aria-hidden>→</span>
             </Link>
           </div>

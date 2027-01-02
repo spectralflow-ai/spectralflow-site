@@ -1,4 +1,4 @@
-// fr-source: app/(en)/applications/page.tsx sha256:18649b8b7c3fe3e6
+// fr-source: app/(en)/applications/page.tsx sha256:15bdb5f830eabfad
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";

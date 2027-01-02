@@ -1,4 +1,4 @@
-// fr-source: app/(en)/technology/page.tsx sha256:b1a34dee38f0fa4b
+// fr-source: app/(en)/technology/page.tsx sha256:5665868abd2bb12e
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -119,7 +119,7 @@ const REQUIREMENTS: { need: string; answer: string; origin: Origin }[] = [
   },
   {
     need: "Écarter le champ propre du véhicule",
-    answer: "L'instrument est conçu pour rejeter à bord le champ magnétique propre du véhicule.",
+    answer: "L'instrument est conçu pour le retirer de la mesure, à bord.",
     origin: "design",
   },
   {
@@ -206,7 +206,7 @@ export default function Technology() {
           <DiamondPlate
             lang="fr"
             caption={fr(
-              "Image d'illustration : une plaque de diamant, avec les quatre axes cristallins selon lesquels pointent les centres NV."
+              "Image d'illustration : une plaque de diamant. Les quatre traits représentent les quatre axes cristallins des centres NV ; leurs angles sont schématiques."
             )}
             aspect="21/9"
             sizes="(min-width: 1024px) 1100px, 100vw"
@@ -255,7 +255,7 @@ export default function Technology() {
               </div>
               <figcaption className="figure-label is-plain mt-4">
                 {fr(
-                  "Un centre NV : une lacune (en pointillés), avec l'azote (en bleu) sur l'une de ses quatre liaisons. Les centres NV pointent selon ces quatre directions."
+                  "Un centre NV : une lacune (en pointillés), avec l'azote (en bleu) sur l'un des quatre sites qui l'entourent. Les centres NV pointent selon ces quatre directions."
                 )}
               </figcaption>
             </figure>
@@ -281,7 +281,7 @@ export default function Technology() {
             className="hidden md:grid md:grid-cols-[1fr_1.35fr_0.75fr] gap-8 pb-4 figure-label"
             aria-hidden="true"
           >
-            <span>{fr("Le véhicule doit")}</span>
+            <span>{fr("L'instrument doit")}</span>
             <span>{fr("Comment on y répond")}</span>
             <span>{fr("D'où cela vient")}</span>
           </div>
@@ -307,7 +307,7 @@ export default function Technology() {
           <div className="hairline pt-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <p className="text-sm leading-6" style={{ color: "var(--muted)" }}>
               {fr(
-                "Tableau qualitatif. Tout ce qui dépend de notre conception, tête de mesure comprise, reste une intention de conception tant qu'il n'est pas démontré sur le matériel."
+                "Tableau qualitatif. Tout ce qui dépend de notre conception, tête de mesure comprise, reste un objectif de conception tant que cela n'est pas démontré sur le matériel."
               )}
             </p>
             <Link href={frHref("/company#where-we-stand")} className="textlink shrink-0">
@@ -325,7 +325,7 @@ export default function Technology() {
             <H2 className="mb-6">{fr("Chaque conception passe d'abord par la simulation.")}</H2>
             <Lead className="mb-8">
               {fr(
-                "Avant tout matériel, nous simulons toute la chaîne : le relief magnétique, un véhicule avec son propre champ magnétique, le capteur et le filtre de navigation. Une petite équipe peut ainsi comparer des conceptions avant que rien ne soit fabriqué."
+                "Avant toute fabrication, nous simulons toute la chaîne : le relief magnétique, un véhicule avec son propre champ magnétique, le capteur et le filtre de navigation. Une petite équipe peut ainsi comparer des conceptions avant que rien ne soit fabriqué."
               )}
             </Lead>
             <p className="font-semibold mb-2" style={{ color: "var(--text-primary)" }}>
@@ -392,7 +392,7 @@ export default function Technology() {
           <Reveal delay={100}>
             <div className="flex flex-col gap-3 md:items-end">
               <Link href={frHref("/company#where-we-stand")} className="textlink">
-                {fr("Voir la chronologie datée")} <span>→</span>
+                {fr("Voir la chronologie")} <span>→</span>
               </Link>
               <Link href={frHref("/applications/navigation")} className="textlink">
                 {fr("La navigation, notre première application")} <span>→</span>

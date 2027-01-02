@@ -7,7 +7,7 @@
  * relief as NavStory; its sentences are given as text under it.
  */
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Lang } from "../lib/i18n";
 
 const WORDS: Record<
@@ -36,14 +36,14 @@ const WORDS: Record<
     title: "Le fonctionnement, en une minute",
     close: "Fermer",
     inWords: "Le film en mots",
-    note: "Film muet, dessiné par ordinateur sur une carte synthétique : une illustration, pas des données.",
+    note: "Film muet, dessiné par ordinateur sur une carte synthétique\u00A0: une illustration, pas des données.",
     lines: [
       "La navigation par satellite peut être brouillée, ou leurrée. Sans elle, la position dérive, et l’erreur ne cesse de grandir.",
       "Les roches du sous-sol portent une signature magnétique. Elle change d’un endroit à l’autre, et des levés la cartographient.",
-      "Nous la lisons avec des défauts du diamant à l’échelle de l’atome. Lumière verte, lueur rouge : le champ magnétique déplace les creux de la lueur rouge.",
-      "Moteurs, courants, acier : le véhicule ajoute son propre champ. L’instrument est conçu pour le rejeter à bord.",
+      "Nous la lisons avec des défauts du diamant à l’échelle de l’atome. Lumière verte, lueur rouge\u00A0: le champ magnétique déplace les creux de la lueur rouge.",
+      "Moteurs, courants, acier\u00A0: le véhicule ajoute son propre champ. L’instrument est conçu pour le retirer de la mesure, à bord.",
       "La mesure est comparée à la carte, et la position est corrigée.",
-      "Chaque recalage s’accompagne de sa borne d’erreur : de combien il peut être faux, à cet instant.",
+      "Chaque recalage s’accompagne de sa borne d’erreur\u00A0: de combien il peut être faux, à cet instant.",
     ],
   },
 };
@@ -68,6 +68,15 @@ export default function Film({ lang = "en" }: { lang?: Lang }) {
     document.documentElement.style.overflow = "";
     setShown(null);
   };
+
+  // Back, or a link, can take the page away while the film is open: no close
+  // event comes then, and the next page would stay locked.
+  useEffect(
+    () => () => {
+      document.documentElement.style.overflow = "";
+    },
+    []
+  );
 
   const file = `/film/how-it-works-${lang}${shown?.tall ? "-portrait" : ""}`;
 

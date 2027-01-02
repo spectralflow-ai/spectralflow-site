@@ -5,6 +5,7 @@ import NewsCard from "../../components/NewsCard";
 import { Prose, Body, PageHeader } from "../../components/kit";
 import { BRAND, LINKEDIN_URL } from "../../lib/facts";
 import { shareImage } from "../../lib/share-image";
+import { rolesOpen } from "../../lib/careers";
 import { POSTS, POST_TAGS, getPost, type Post, type PostTag } from "../../lib/news";
 
 const DESCRIPTION =
@@ -45,8 +46,13 @@ const TAG_LABEL: Record<PostTag, string> = {
 };
 
 /* Featured entries, shown as cards above the full list. */
-const FEATURED_SLUGS = ["two-roles-open-2027", "european-project-selected"];
-const FEATURED = FEATURED_SLUGS.map((slug) => getPost(slug)).filter((p): p is Post => Boolean(p));
+/* The call for applications gives up its place the day after it closes (app/lib/careers.ts). */
+export const revalidate = 21600;
+const featuredSlugs = () => [
+  rolesOpen() ? "two-roles-open-2027" : "contested-satellite-navigation",
+  "european-project-selected",
+];
+const featured = () => featuredSlugs().map((slug) => getPost(slug)).filter((p): p is Post => Boolean(p));
 
 /* The full list, grouped by month. POSTS is sorted newest first, so each
    month's entries are contiguous. */
@@ -83,6 +89,7 @@ const FILTER_CSS = [
 ].join("\n");
 
 export default function News() {
+  const FEATURED = featured();
   const options: { id: string; label: string; count: number }[] = [
     { id: FILTER_ID("all"), label: "All", count: POSTS.length },
     ...TAGS_IN_USE.map((t) => ({

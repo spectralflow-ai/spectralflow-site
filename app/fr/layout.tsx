@@ -5,7 +5,7 @@ import { BRAND, DESCRIPTOR, SHARE_IMAGE } from "../lib/fr/facts";
 
 const TITLE = `${BRAND} · ${DESCRIPTOR} pour la navigation`;
 const DESCRIPTION =
-  "Spectral Flow conçoit des capteurs quantiques à diamant. La première application est une navigation fiable sans GPS : l’instrument lit le champ magnétique de la Terre et donne chaque position avec sa borne d’erreur.";
+  "Spectral Flow conçoit des capteurs quantiques à diamant. La première application est une navigation fiable sans GPS\u00A0: un instrument conçu pour lire le champ magnétique de la Terre et donner chaque position avec sa borne d’erreur.";
 
 /** The site's metadata, in French: what a page under /fr inherits when it does not set its own. */
 export const metadata: Metadata = {

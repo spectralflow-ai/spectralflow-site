@@ -109,13 +109,14 @@ export function nextSlot(
 
 /* ── fetch with a deadline and one more try ─────────────────────────── */
 
-async function fetchOnce(url: string): Promise<Response> {
+async function fetchOnce<T>(url: string): Promise<T> {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
   try {
     const res = await fetch(url, { signal: ctl.signal });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res;
+    // read here, so that the deadline also covers a body that stalls
+    return (await res.json()) as T;
   } finally {
     clearTimeout(timer);
   }
@@ -123,9 +124,9 @@ async function fetchOnce(url: string): Promise<Response> {
 
 export async function getJSON<T>(url: string): Promise<T> {
   try {
-    return (await (await fetchOnce(url)).json()) as T;
+    return await fetchOnce<T>(url);
   } catch {
-    return (await (await fetchOnce(url)).json()) as T;
+    return await fetchOnce<T>(url);
   }
 }
 

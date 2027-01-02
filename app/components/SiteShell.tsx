@@ -23,6 +23,7 @@ import {
   SIREN,
   SITE_URL,
 } from "../lib/facts";
+import { DESCRIPTOR as DESCRIPTOR_FR, FOUNDER as FOUNDER_FR } from "../lib/fr/facts";
 import { SUPPORTERS } from "../lib/supporters";
 import type { Lang } from "../lib/i18n";
 
@@ -151,6 +152,31 @@ const SITE_JSONLD = {
   ],
 };
 
+/** The same facts, worded in French for the pages under /fr. */
+const DESCRIPTION_FR =
+  "Spectral Flow conçoit des capteurs quantiques à diamant. La première application est une navigation fiable sans GPS\u00A0: un instrument conçu pour lire le champ magnétique de la Terre et donner chaque position avec sa borne d’erreur.";
+
+const SITE_JSONLD_FR = {
+  ...SITE_JSONLD,
+  "@graph": SITE_JSONLD["@graph"].map((node) => {
+    if (node["@type"] === "Person") return { ...node, jobTitle: FOUNDER_FR.role };
+    if (node["@type"] === "WebSite") return { ...node, description: DESCRIPTION_FR };
+    return {
+      ...node,
+      description: DESCRIPTION_FR,
+      slogan: DESCRIPTOR_FR,
+      knowsAbout: [
+        "Capteurs quantiques à diamant",
+        "Centres azote-lacune du diamant",
+        "Magnétométrie quantique",
+        "Navigation magnétique",
+        "Navigation sans GNSS",
+        "Capteurs quantiques",
+      ],
+    };
+  }),
+};
+
 export default function SiteShell({
   lang,
   children,
@@ -166,7 +192,7 @@ export default function SiteShell({
         </noscript>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSONLD) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(lang === "fr" ? SITE_JSONLD_FR : SITE_JSONLD) }}
         />
         <a
           href="#main"

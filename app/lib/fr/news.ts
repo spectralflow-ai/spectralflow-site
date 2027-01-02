@@ -1,4 +1,4 @@
-// fr-source: app/lib/news.ts sha256:d350bbe5835d6cd5
+// fr-source: app/lib/news.ts sha256:9319e353fd415805
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 
 /**
@@ -59,7 +59,7 @@ const TEXT: Record<string, PostText> = {
     excerpt:
       "Une chercheuse ou un chercheur pour mener les mesures sur notre premier prototype, et une ingénieure ou un ingénieur d’industrialisation pour imaginer la fabrication du capteur en Europe.",
     body: [
-      "En 2027, Spectral Flow construit son équipe. Deux postes sont ouverts, avec des candidatures jusqu’au 24 janvier 2027.",
+      "En 2027, Spectral Flow construit son équipe. Deux postes sont ouverts\u202F; les candidatures sont reçues jusqu’au 24 janvier 2027.",
       "La chercheuse ou le chercheur nous rejoint en CDI à partir d’avril. Son travail : mener les mesures sur notre premier prototype mobile, trouver ce qui le limite, et s’appuyer sur ces résultats pour définir la prochaine génération du capteur. Le poste est basé près de Nice ou, pour commencer, dans un laboratoire près de chez vous.",
       "L’ingénieure ou l’ingénieur d’industrialisation commence par une mission de 40 jours, de mai à juillet, qui a vocation à mener à un poste salarié. La question : en partant d’une feuille blanche, comment dessiner ensemble ce capteur et l’usine qui le fabriquera, en Europe ?",
       "Chaque candidature recevra une réponse.",
@@ -91,12 +91,12 @@ const TEXT: Record<string, PostText> = {
   "first-mobile-prototype-designed": {
     title: "Notre premier prototype mobile est conçu",
     excerpt:
-      "La conception de notre premier prototype mobile est achevée. Ses pièces sont en commande et son assemblage commence en décembre.",
+      "Le capteur, son électronique et sa mécanique sont conçus. L’assemblage vient ensuite.",
     body: [
-      "La conception de notre premier prototype mobile est achevée : le capteur, l’électronique qui le pilote et le lit, et la mécanique qui les porte sur un véhicule en mouvement.",
+      "Notre premier prototype mobile est conçu : le capteur, l’électronique qui le pilote et le lit, et la mécanique qui les porte sur un véhicule en mouvement.",
       "Son premier rôle est de vérifier, sous les contraintes d’un instrument qui se déplace, que rien n’a été oublié entre la simulation et le matériel.",
       "Le logiciel de navigation a déjà effectué des missions complètes en simulation. Ici, c’est le logiciel qui attend le matériel, et non l’inverse.",
-      "Ses pièces sont en commande et son assemblage commence en décembre. Viendront ensuite les premières mesures, puis les essais en mouvement.",
+      "L’assemblage vient ensuite, puis les premières mesures et les essais en mouvement.",
       "Mise à jour, janvier 2027 : le prototype est en cours d’assemblage. Les premières mesures sont prévues au premier semestre 2027.",
     ],
     ctaLabel: "Où nous en sommes",
@@ -107,8 +107,9 @@ const TEXT: Record<string, PostText> = {
       "Spectral Flow a été sélectionnée pour présenter son projet au Tech Tour Quantum & Defence 2026, à Berlin les 8 et 9 octobre.",
     body: [
       "Spectral Flow a été sélectionnée pour présenter son projet au Tech Tour Quantum & Defence 2026, qui se tient à Berlin les 8 et 9 octobre.",
-      "Le Tech Tour met en relation des jeunes entreprises sélectionnées avec des investisseurs et des groupes industriels. Nous y présenterons une navigation fiable sans GPS : un instrument conçu pour lire le champ magnétique de la Terre et donner chaque position avec sa borne d’erreur.",
+      "Le Tech Tour met en relation de jeunes entreprises sélectionnées avec des investisseurs et des groupes industriels. Nous y présenterons une navigation fiable sans GPS : un instrument conçu pour lire le champ magnétique de la Terre et donner chaque position avec sa borne d’erreur.",
       "Nous cherchons des partenaires de programme : intégrateurs de navigation, laboratoires de recherche et investisseurs qui apportent un programme. Si vous êtes à Berlin, venez nous parler.",
+      "Mise à jour, janvier 2027 : nous y avons présenté notre projet les 8 et 9 octobre.",
     ],
     ctaLabel: "Nous écrire",
   },
@@ -128,11 +129,11 @@ const TEXT: Record<string, PostText> = {
       "La navigation magnétique a déjà été essayée en vol. L’étape suivante est un instrument qui dit au véhicule, à chaque instant, de combien sa position peut être fausse.",
     body: [
       "La navigation magnétique a déjà été essayée en vol. Plusieurs équipes ont montré que la lecture du champ magnétique de la Terre peut corriger la position d’un véhicule sans satellites. La question n’est plus de savoir si cela fonctionne.",
-      "La question ouverte est celle de la confiance. Une position seule laisse le pilote, ou le pilote automatique, deviner jusqu’à quel point s’y fier. Ce qui compte n’est pas la précision du système un bon jour. C’est de combien la position peut être fausse, à l’instant.",
-      "L’aviation civile fonctionne déjà ainsi avec la navigation par satellite. Pour une approche guidée par satellite, le récepteur calcule un niveau de protection : une borne que l’erreur de sa position ne devrait dépasser qu’avec une probabilité très faible et spécifiée. L’approche n’est disponible que si cette borne convient à l’opération. La navigation magnétique a besoin de la même discipline.",
-      "Nous concevons notre instrument autour de cette idée. Chaque recalage s’accompagne de sa borne d’erreur, calculée à chaque instant. Intégrité : l’instrument dit quand il ne faut pas s’y fier.",
-      "Il complète la centrale inertielle, il ne la remplace pas. Entre deux recalages, la centrale inertielle porte la position ; chaque recalage magnétique la corrige et s’accompagne de sa borne.",
-      "La borne est déclarée par l’instrument lui-même. La certifier est le travail d’un programme, avec ses utilisateurs et son autorité. Tant que notre premier prototype n’est pas assemblé et essayé, ce que nous montrons est issu du modèle, calculé en simulation.",
+      "La question ouverte est celle de la confiance. Une position seule laisse le pilote, ou le pilote automatique, deviner jusqu’à quel point s’y fier. Ce qui compte n’est pas la précision du système un bon jour. C’est de savoir de combien la position peut être fausse, à cet instant.",
+      "L’aviation civile fonctionne déjà ainsi avec la navigation par satellite. Pour une approche guidée par satellite, le récepteur calcule un niveau de protection : une borne que l’erreur de sa position ne devrait dépasser qu’avec une probabilité très faible, fixée à l’avance. L’approche n’est disponible que si cette borne convient à l’opération. La navigation magnétique a besoin de la même rigueur.",
+      "Nous concevons notre instrument autour de cette idée. Chaque recalage s’accompagne de sa borne d’erreur, calculée à chaque instant. Intégrité : l’instrument est conçu pour dire quand il ne faut pas s’y fier.",
+      "Il complète la centrale inertielle, il ne la remplace pas. Entre deux recalages, la centrale inertielle tient la position\u202F; chaque recalage magnétique la corrige et s’accompagne de sa borne.",
+      "La borne est déclarée par l’instrument lui-même. La certifier est l’affaire d’un programme, avec ses utilisateurs et l’autorité dont il relève. Tant que notre premier prototype n’est pas assemblé et essayé, ce que nous montrons est issu du modèle, calculé en simulation.",
     ],
     ctaLabel: "Piloter une mission",
   },
@@ -146,7 +147,7 @@ const TEXT: Record<string, PostText> = {
       "Des signalements arrivent chaque jour, et l’aviation européenne traite le problème comme durable plutôt que passager. Les chiffres ci-dessous proviennent des publications de l’aviation elle-même, chacun avec sa source.",
       "La navigation par satellite restera essentielle. Ce qui change, c’est qu’un véhicule ne peut plus tenir sa position pour acquise. Le leurrage est le cas le plus difficile : le récepteur ne sait pas toujours qu’il est trompé.",
       "C’est le problème sur lequel nous travaillons. Notre instrument est conçu pour corriger la position d’un véhicule sans satellites, à l’aide du champ magnétique de la Terre. Passif : il lit le champ propre de la Terre et n’a besoin d’aucun signal extérieur. Il complète la centrale inertielle, il ne la remplace pas.",
-      "Chaque recalage s’accompagne de sa borne d’erreur : non pas la précision de la position un bon jour, mais de combien elle peut être fausse, à l’instant.",
+      "Chaque recalage s’accompagne de sa borne d’erreur : elle dit de combien la position peut être fausse à cet instant, et non sa précision un bon jour.",
       "Une source magnétique placée à proximité peut perturber un magnétomètre. L’instrument est conçu pour le détecter et le dire.",
     ],
     ctaLabel: "Comment fonctionne notre navigation",
@@ -156,11 +157,11 @@ const TEXT: Record<string, PostText> = {
   "esa-estec-quantum-workshop": {
     title: "Spectral Flow à l’atelier quantique de l’ESA, à l’ESTEC",
     excerpt:
-      "Nous avons participé à l’atelier Quantum Technologies for Space Exploration de l’ESA, à l’ESTEC à Noordwijk, avec la communauté européenne des capteurs quantiques.",
+      "Nous avons participé à l’atelier Quantum Technologies for Space Exploration de l’ESA, à l’ESTEC à Noordwijk, avec la communauté européenne des technologies quantiques.",
     body: [
-      "Nous avons participé à l’atelier Quantum Technologies for Space Exploration de l’ESA, à l’ESTEC à Noordwijk, aux côtés de la communauté européenne des capteurs quantiques.",
+      "Nous avons participé à l’atelier Quantum Technologies for Space Exploration de l’ESA, à l’ESTEC à Noordwijk, aux côtés de la communauté européenne des technologies quantiques.",
       "Après l’atelier, nous avons envoyé une contribution écrite à la feuille de route préliminaire. Son message était simple : pour l’autonomie de l’exploration, l’intégrité compte autant que la sensibilité. Un instrument doit savoir quand se méfier de lui-même.",
-      "Un capteur compact, conçu pour rejeter à bord le champ magnétique propre de l’engin spatial, pourrait réduire la longueur du mât et l’effort de propreté magnétique que les missions paient encore aujourd’hui.",
+      "À notre avis, un capteur compact, conçu pour retirer de sa mesure, à bord, le champ magnétique de l’engin spatial, pourrait réduire la longueur du mât et les efforts de propreté magnétique que les missions doivent encore consentir.",
     ],
     ctaLabel: "Piloter le profil spatial",
   },
@@ -186,9 +187,9 @@ const TEXT: Record<string, PostText> = {
     title: "L’Instrument est public : pilotez une mission dans votre navigateur",
     excerpt: "Nos missions de démonstration sont désormais ouvertes à tous, dans le navigateur, sans créer de compte.",
     body: [
-      "Nos missions de démonstration sont désormais ouvertes à tous, dans le navigateur, sans créer de compte. Pilotez une mission complète là où les satellites ne sont d’aucun secours, injectez des attaques contre votre propre instrument et voyez comment il les signale.",
-      "Chaque chiffre est recalculé en direct, le bilan de mission montre l’apport de chaque couche, et la science derrière chaque panneau est à un clic. Chaque chiffre porte la mention « issu du modèle » : c’est une simulation, encore à calibrer sur le matériel, et utile en valeurs relatives.",
-      "Mise à jour, janvier 2027 : les missions publiques sont désormais calculées à l’avance, pour s’ouvrir aussitôt.",
+      "Nos missions de démonstration sont désormais ouvertes à tous, dans le navigateur, sans créer de compte. Pilotez une mission complète là où les satellites ne sont d’aucun secours, lancez des attaques contre votre propre instrument et voyez comment il les signale.",
+      "Chaque chiffre est recalculé en direct, le bilan de mission montre l’apport de chaque couche, et l’explication scientifique de chaque panneau est à un clic. Chaque chiffre porte la mention « issu du modèle » : c’est une simulation, encore à calibrer sur le matériel, et utile en valeurs relatives.",
+      "Mise à jour, janvier 2027 : depuis octobre 2026, les missions publiques sont calculées à l’avance, pour s’ouvrir aussitôt.",
     ],
     ctaLabel: "Piloter l’Instrument",
   },
@@ -208,18 +209,18 @@ const TEXT: Record<string, PostText> = {
     excerpt:
       "Avant l’assemblage de notre premier prototype, notre capteur, tel que conçu, effectue des missions complètes en simulation.",
     body: [
-      "Avant l’assemblage de notre premier prototype, notre capteur, tel que conçu, effectue des missions complètes en simulation : relief magnétique, véhicule avec ses propres interférences, modèle du capteur et filtre de navigation, de bout en bout.",
-      "Chaque chiffre porte la mention « issu du modèle ». La simulation reste à calibrer sur le matériel et elle est utile en valeurs relatives : elle fixe les objectifs de conception que vise notre programme matériel. Des sessions de simulation expertes sont proposées sur demande.",
+      "Avant l’assemblage de notre premier prototype, notre capteur, tel que conçu, effectue des missions complètes en simulation : relief magnétique, véhicule avec ses propres perturbations, modèle du capteur et filtre de navigation, de bout en bout.",
+      "Chaque chiffre porte la mention « issu du modèle ». La simulation reste à calibrer sur le matériel et elle est utile en valeurs relatives : elle fixe les objectifs que notre matériel devra atteindre. Des sessions de simulation expertes sont proposées sur demande.",
     ],
     ctaLabel: "Piloter une mission",
   },
   "they-compensate-we-measure": {
-    title: "Rejeter le champ propre du véhicule, à bord",
+    title: "Retirer de la mesure le champ du véhicule, à bord",
     excerpt:
-      "Les magnétomètres embarqués aujourd’hui sont le plus souvent corrigés par des modèles de compensation ajustés à chaque véhicule. Nous concevons notre capteur pour rejeter aussi, à bord, le champ propre de la plateforme.",
+      "Les magnétomètres embarqués aujourd’hui sont le plus souvent corrigés par des modèles de compensation ajustés à chaque véhicule. Nous concevons notre capteur pour retirer aussi de la mesure, à bord, le champ propre du véhicule.",
     body: [
       "Les magnétomètres embarqués aujourd’hui sont le plus souvent corrigés par des modèles de compensation ajustés à chaque véhicule, une méthode éprouvée de longue date dans les levés aéroportés.",
-      "Nous ajoutons une seconde ligne de défense : un capteur conçu pour rejeter à bord le champ magnétique propre de la plateforme, afin qu’il reste moins à corriger pour le modèle.",
+      "Nous ajoutons une seconde ligne de défense : un capteur conçu pour retirer de la mesure, à bord, le champ magnétique propre du véhicule, afin que le modèle ait moins à corriger.",
     ],
   },
   "joins-nvidia-inception": {
@@ -241,7 +242,7 @@ const TEXT: Record<string, PostText> = {
     title: "Concevoir un capteur quantique, d’abord en logiciel",
     excerpt: "Avant d’arriver en salle blanche, un capteur vit dans notre simulation.",
     body: [
-      "Avant d’arriver en salle blanche, un capteur vit dans notre simulation. Modéliser la cohérence et la sensibilité sur l’ensemble des canaux de décohérence permet à une petite équipe d’explorer vite l’espace de conception et de choisir ce qu’il faut fabriquer.",
+      "Avant d’arriver en salle blanche, un capteur vit dans notre simulation. Modéliser la cohérence et la sensibilité sur l’ensemble des canaux de décohérence permet à une petite équipe de comparer vite de nombreuses conceptions et de choisir ce qu’il faut fabriquer.",
       "La simulation doit encore être calibrée sur le matériel. Nous nous en servons pour comparer des conceptions, pas pour promettre des chiffres.",
     ],
   },

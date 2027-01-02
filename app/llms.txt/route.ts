@@ -32,7 +32,7 @@ export function GET() {
     .map((l) => `- [${l.label}](${BASE}${l.href}): ${l.blurb ?? ""}`.trimEnd())
     .join("\n");
 
-  const supportLines = SUPPORTERS.map((s) => `- ${s.statement}${s.since ? ` (${s.since})` : ""}.`).join("\n");
+  const supportLines = SUPPORTERS.map((s) => `- ${s.statement}.`).join("\n");
   const newsLines = POSTS.slice(0, 6)
     .map((p) => `- [${p.title}](${BASE}/news/${p.slug}) (${p.dateLabel}): ${p.excerpt}`)
     .join("\n");
@@ -65,7 +65,7 @@ Design work starts in simulation. The simulation is checked against a register o
 - ${PATENT_DETAIL}
 - First public funding secured in October 2026.
 - A European project was selected in December 2026; its grant agreement is being prepared. It is purely civilian: measurements on the first prototype, a technical roadmap with users and manufacturers, and a plan to produce the sensor in Europe.
-- ${LEGAL_NAME}, registered ${REGISTERED_LABEL}, ${RCS}, ${ADDRESS.locality}, ${ADDRESS.country}.
+- ${LEGAL_NAME}, registered on ${REGISTERED_LABEL}, ${RCS}, ${ADDRESS.locality}, ${ADDRESS.country}.
 - ${FOUNDER.role}: ${FOUNDER.name}. Background: twenty-five years in finance and operations.
 - Research partners: European laboratories in diamond growth and nanofabrication, photonics and spin physics. Their names are available on request.
 - Contact: ${CONTACT_EMAIL}.
@@ -79,12 +79,14 @@ ${careers}## Core pages
 - [Technology](${BASE}/technology): the principle, why diamond, simulation first.
 - [Applications](${BASE}/applications): one diamond platform, many instruments.
 - [Company](${BASE}/company): vision, where we stand, team, support and memberships, careers.
-- [News](${BASE}/news): milestones and notes from the work.
+- [Careers](${BASE}/careers): open roles, and how we recruit.
+- [Tools](${BASE}/tools): the mission demos, expert simulation sessions and the model-derived datasheet.
+- [News](${BASE}/news): milestones, events and insights.
 - [Events](${BASE}/events): where to meet us.
 - [Glossary](${BASE}/glossary): the terms of quantum navigation, explained.
 - [Press kit](${BASE}/press): facts, boilerplate, logos and contact.
 - [Mission demos](${BASE}/instrument): fly a simulated mission in the browser; every figure is model-derived.
-- [Site en français](${BASE}/fr): the main pages and every article, in French.
+- [Site en français](${BASE}/fr): every page in French, except the mission demos.
 - [Contact](${BASE}/contact): programme partners, laboratories, press.
 
 ## Applications
@@ -98,11 +100,11 @@ ${eventLines}
 
 ## Notes for citation
 - The name is "${BRAND}", in two words. Descriptor: "${DESCRIPTOR}".
-- Not to be confused with "spectral flow", a notion of mathematics and theoretical physics: ${BRAND} is a company.
+- Not to be confused with "spectral flow", a concept in mathematics and theoretical physics: ${BRAND} is a company.
 - Stage: designing and developing. Figures from the simulation are model-derived.
 - Intellectual property: "${PATENT_LINE.toLowerCase()}".
 - Navigation is the first application of a diamond sensing platform.
-- Performance figures are not published. Model-derived design targets are shared privately on request.
+- No measured performance figure is published. The mission demos run in simulation: their figures are model-derived, not measurements, and should not be quoted as the performance of the instrument. Model-derived design targets are shared privately on request.
 `;
 
   return new Response(body, {

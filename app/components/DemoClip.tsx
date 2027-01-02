@@ -15,15 +15,15 @@ const TEXT = {
     label:
       "A sequence from the mission demo. Noise is injected into the flight: the instrument withholds several position fixes, marked with crosses, then accepts a fix again. The inertial-only error keeps growing.",
     caption:
-      "A sequence from our mission demo. Noise is injected: the instrument withholds the fixes it cannot vouch for, then accepts one again. A simulation on a synthetic map, model-derived.",
+      "A sequence from our mission demo. Grey dashes: the inertial unit alone. Blue line: with magnetic fixes. Dotted steps: the error bound, the only one of the three known in flight. Crosses: fixes the instrument withholds while noise is injected. A simulation on a synthetic map, model-derived.",
     play: "Play the sequence",
     pause: "Pause the sequence",
   },
   fr: {
     label:
-      "Une séquence de la démo de mission. Un bruit est injecté dans le vol\u00A0: l’instrument retient plusieurs recalages, marqués d’une croix, puis en accepte un de nouveau. L’erreur de la seule centrale inertielle continue de croître.",
+      "Une séquence de la mission de démonstration. Un bruit est injecté dans le vol\u00A0: l’instrument retient plusieurs recalages, marqués d’une croix, puis en accepte un de nouveau. L’erreur de la seule centrale inertielle continue de croître.",
     caption:
-      "Une séquence de notre démo de mission, en anglais. Un bruit est injecté\u00A0: l’instrument met de côté les recalages dont il ne peut pas répondre, puis en accepte un de nouveau. Simulation sur une carte synthétique, issue du modèle.",
+      "Une séquence de notre mission de démonstration, en anglais. Tirets gris\u00A0: la centrale inertielle seule. Trait bleu\u00A0: avec les recalages magnétiques. Pointillés\u00A0: la borne d’erreur, la seule des trois connue en vol. Croix\u00A0: les recalages mis de côté pendant le bruit injecté. Simulation sur une carte synthétique, issue du modèle.",
     play: "Lancer la séquence",
     pause: "Mettre la séquence en pause",
   },

@@ -756,7 +756,7 @@ export default function FlightDeck({
             borderRight: "1px solid var(--border)",
             display: "flex",
             flexDirection: "column",
-            padding: "1.4rem 1.5rem 0",
+            padding: "1.2rem 1.5rem 0",
           }}
         >
           <div
@@ -839,7 +839,7 @@ export default function FlightDeck({
                 color: T_SECONDARY,
                 fontSize: "0.85rem",
                 lineHeight: 1.55,
-                margin: "0 0 1.2rem",
+                margin: "0 0 0.8rem",
                 maxWidth: 620,
               }}
             >
@@ -854,6 +854,7 @@ export default function FlightDeck({
               the fix and say so.
             </p>
             <div
+              className="deck-debrief-actions"
               style={{
                 display: "flex",
                 gap: "0.6rem",
@@ -861,9 +862,9 @@ export default function FlightDeck({
                 alignItems: "center",
                 position: "sticky",
                 bottom: 0,
-                marginTop: "auto",
-                padding: "0.9rem 0 1.2rem",
+                padding: "0.6rem 0 0.8rem",
                 background: "#090C15",
+                boxShadow: "0 -8px 10px #090C15",
               }}
             >
               <a
@@ -893,7 +894,7 @@ export default function FlightDeck({
                 color: T_SECONDARY,
                 fontSize: "0.85rem",
                 lineHeight: 1.55,
-                margin: "1.1rem 0 0",
+                margin: "0.2rem 0 0.9rem",
                 maxWidth: 620,
               }}
             >
@@ -951,6 +952,7 @@ export default function FlightDeck({
           bottom: 0;
           width: min(46%, 560px);
         }
+        .deck-debrief-actions { margin-top: auto; }
         .deck-shell:fullscreen {
           height: calc(100vh / 1.12) !important;
           max-height: none !important;
@@ -979,7 +981,7 @@ export default function FlightDeck({
         .deck-clock { min-width: 130px; }
         .wf-row {
           display: grid;
-          grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr);
+          grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
           gap: 0.7rem;
           align-items: center;
         }
@@ -988,6 +990,7 @@ export default function FlightDeck({
         }
         @media (max-width: 899px) {
           .deck-debrief { right: 0; width: auto; }
+          .deck-debrief-actions { margin-top: 0; }
           /* the deck is taller than a phone screen: open at its top */
           .deck-cold { align-items: flex-start !important; padding-top: 2.5rem !important; }
           .deck-fs { display: none; }
@@ -1006,6 +1009,12 @@ export default function FlightDeck({
             grid-column: 1 / -1;
             order: 3;
           }
+        }
+        @media (max-width: 430px) {
+          /* clock and buttons share one row on a small phone */
+          .deck-top { gap: 0.6rem !important; }
+          .deck-clock > div:first-child { font-size: 1.1rem !important; }
+          .deck-top .btn-ghost { padding: 0.45rem 0.55rem !important; }
         }
       `}</style>
     </div>
@@ -1944,7 +1953,7 @@ function ErrorPanel({
               whiteSpace: "nowrap",
             }}
           >
-            {m === 0 ? "0" : `${m} min`}
+            {m === 0 ? "0" : m === 10 ? "10 min" : m}
           </span>
         ))}
       </div>

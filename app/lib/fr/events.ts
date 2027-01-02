@@ -1,4 +1,4 @@
-// fr-source: app/lib/events.ts sha256:af94ec6f8219340f
+// fr-source: app/lib/events.ts sha256:be656785aa035ec4
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 
 /**

@@ -80,7 +80,7 @@ const SECTIONS = [
 /** One line per application card on this page, keyed by route slug. */
 const APPLICATION_LINE: Record<string, string> = {
   navigation: "Positioning you can trust without GPS.",
-  "life-sciences": "Magnetic resonance on small samples, and the magnetic signature of cells.",
+  "life-sciences": "Magnetic resonance on small samples, and free radicals in living cells.",
   semiconductors: "Seeing current paths and buried defects, without damage.",
   "quantum-computing": "Spin control at room temperature.",
 };
@@ -158,7 +158,7 @@ const MILESTONES: Milestone[] = [
     when: "October 2026",
     dateTime: "2026-10",
     title: "First mobile prototype designed",
-    body: "The sensor, the electronics that drive and read it, and the mechanics that carry them on a moving vehicle.",
+    body: "The sensor, the electronics that drive and read it, and the mechanical structure that carries them on a moving vehicle.",
     link: newsLink("first-mobile-prototype-designed", "About the prototype"),
   },
   {
@@ -291,7 +291,7 @@ export default function Company() {
               follow navigation, each at its own pace.
             </Body>
             <Body>
-              We design the sensor, its electronics and its software, with European research
+              We design the sensor, its electronics and its software. In diamond, photonics and spin physics, we work with European research
               laboratories.
             </Body>
           </Reveal>
@@ -381,7 +381,7 @@ export default function Company() {
           <H2 className="max-w-3xl mb-6">In 2027, we are building the team.</H2>
           <Lead className="max-w-2xl mb-12">
             {BRAND} works with European research laboratories on diamond, photonics and spin physics.
-            This year, its first scientific and engineering roles open.
+            This year, it is opening its first scientific and engineering roles.
           </Lead>
         </Reveal>
 
@@ -413,11 +413,11 @@ export default function Company() {
                 disciplines.
               </Body>
               <Body className="mb-4">
-                It began with a simple question: what can quantum physics do without cooling
+                The company began with a simple question: what can quantum physics do without cooling
                 everything close to absolute zero? In November 2025 he read his first papers on
                 quantum sensors in diamond, which work at room temperature. Published advances do
                 not all deal with the same sources of noise. His bet: combine them, by designing the
-                material, the sensor and the software together. As a first use, we chose navigation.
+                material, the sensor and the software together. We chose navigation as the first application.
               </Body>
               <Body>
                 His operating rule: every instrument must also make commercial sense.
@@ -432,7 +432,7 @@ export default function Company() {
             <div className="max-w-2xl">
               <Body className="mb-3">{RESEARCH_PARTNERS_LINE}</Body>
               <Link href="/contact" className="textlink">
-                Laboratories, write to us <span aria-hidden>→</span>
+                Write to us about a collaboration <span aria-hidden>→</span>
               </Link>
             </div>
           </div>
@@ -440,7 +440,7 @@ export default function Company() {
 
         <Reveal>
           <div className="hairline mt-10 pt-8 grid grid-cols-1 md:grid-cols-[0.6fr_1.4fr] gap-3 md:gap-12">
-            <h3 className="eyebrow">The company on paper</h3>
+            <h3 className="eyebrow">Company details</h3>
             <div className="max-w-2xl">
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-5">
                 {ON_PAPER.map((r) => (
@@ -468,7 +468,7 @@ export default function Company() {
       <Prose id="support">
         <Reveal>
           <Eyebrow>Support and memberships</Eyebrow>
-          <H2 className="max-w-3xl mb-10">Recognitions, memberships and selections.</H2>
+          <H2 className="max-w-3xl mb-10">Recognition, memberships and selections.</H2>
         </Reveal>
         <Reveal delay={80}>
           <Supporters variant="full" heading={null} showResearchLine={false} />
@@ -514,7 +514,7 @@ export default function Company() {
               <H2 className="max-w-3xl mb-6">Two roles are open.</H2>
               <Lead className="max-w-2xl mb-10">
                 We are building the team that will take our sensor from a first prototype to a product.
-                Applications are open until 24 January 2027.
+                Applications are open until 24&nbsp;January 2027.
               </Lead>
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <li>
@@ -528,7 +528,7 @@ export default function Company() {
                       generation.
                     </span>
                     <span className="textlink mt-2">
-                      Read the offer <span aria-hidden>→</span>
+                      Read the description <span aria-hidden>→</span>
                     </span>
                   </Link>
                 </li>
@@ -542,7 +542,7 @@ export default function Company() {
                       Work out how to design the sensor and its factory together, in Europe.
                     </span>
                     <span className="textlink mt-2">
-                      Read the offer <span aria-hidden>→</span>
+                      Read the description <span aria-hidden>→</span>
                     </span>
                   </Link>
                 </li>
@@ -581,7 +581,7 @@ export default function Company() {
                 Facts, boilerplate, the mark to download and a press contact, in one place.
               </Body>
             </div>
-            <Link href="/press" className="btn-ghost">
+            <Link href="/press" className="btn-ghost justify-self-start">
               Open the press kit <span aria-hidden>→</span>
             </Link>
           </div>

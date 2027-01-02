@@ -84,7 +84,7 @@ const REQUIREMENTS: { need: string; answer: string; origin: Origin }[] = [
     origin: "material",
   },
   {
-    need: "Ride through vibration and shock",
+    need: "Withstand vibration and shock",
     answer: "A solid crystal, carried by the sensor head.",
     origin: "both",
   },
@@ -215,7 +215,7 @@ export default function Technology() {
                 </div>
               </div>
               <figcaption className="figure-label is-plain mt-4">
-                An NV centre: a vacancy (dashed) with the nitrogen (blue) on one of its four bonds.
+                An NV centre: a vacancy (dashed) with the nitrogen (blue) on one of the four sites around it.
                 NV centres point along these four directions.
               </figcaption>
             </figure>
@@ -239,7 +239,7 @@ export default function Technology() {
             className="hidden md:grid md:grid-cols-[1fr_1.35fr_0.75fr] gap-8 pb-4 figure-label"
             aria-hidden="true"
           >
-            <span>The vehicle needs to</span>
+            <span>The instrument must</span>
             <span>How it is met</span>
             <span>Where it comes from</span>
           </div>
@@ -346,7 +346,7 @@ export default function Technology() {
           <Reveal delay={100}>
             <div className="flex flex-col gap-3 md:items-end">
               <Link href="/company#where-we-stand" className="textlink">
-                See the dated timeline <span>→</span>
+                See the timeline <span>→</span>
               </Link>
               <Link href="/applications/navigation" className="textlink">
                 Navigation, our first application <span>→</span>

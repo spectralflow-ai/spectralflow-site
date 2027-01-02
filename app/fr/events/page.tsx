@@ -1,4 +1,4 @@
-// fr-source: app/(en)/events/page.tsx sha256:c3e92c15739198ea
+// fr-source: app/(en)/events/page.tsx sha256:a04f8ed6f1bc0e07
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -15,7 +15,7 @@ import { POSTS } from "../../lib/fr/news";
 
 const PAGE_PATH = "/fr/events";
 const DESCRIPTION =
-  "Où rencontrer Spectral Flow : les événements où nous intervenons ou participons, et comment prendre rendez-vous.";
+  "Où rencontrer Spectral Flow\u00A0: les événements auxquels nous participons, et comment prendre rendez-vous.";
 
 export const metadata: Metadata = {
   title: "Événements",
@@ -129,7 +129,7 @@ export default function EventsPage() {
       <PageHeader
         eyebrow="Événements"
         title="Où nous rencontrer."
-        intro="Nous intervenons et participons à des rencontres de l’industrie et de la recherche. Pour nous y retrouver, ou pour parler d’un programme, écrivez-nous."
+        intro="Nous participons à des rencontres de l’industrie et de la recherche, et nous y prenons la parole. Pour nous y retrouver, ou pour parler d’un programme, écrivez-nous."
       />
 
       {/* Upcoming */}

@@ -1,4 +1,4 @@
-// fr-source: app/(en)/contact/page.tsx sha256:5b6bbf596bd0e3cf
+// fr-source: app/(en)/contact/page.tsx sha256:4f4d13ca650ab860
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -75,8 +75,8 @@ function CareersNote() {
   return (
     <>
       {rolesOpen()
-        ? "Deux postes sont ouverts jusqu’au 24 janvier 2027\u00A0: recherche et industrialisation. Des stages en nanofabrication du diamant et en capteurs quantiques suivront en 2027. "
-        : "Aucun poste n’est ouvert pour le moment. Des stages en nanofabrication du diamant et en capteurs quantiques suivront en 2027. "}
+        ? "Deux postes sont ouverts jusqu’au 24\u00a0janvier 2027\u00A0: recherche et industrialisation. Nous accueillons aussi les demandes de stage. "
+        : "Aucun poste n’est ouvert pour le moment. Nous accueillons aussi les demandes de stage. "}
       <Link href="/fr/careers" className="textlink">
         Carrières
       </Link>

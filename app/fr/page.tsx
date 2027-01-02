@@ -1,4 +1,4 @@
-// fr-source: app/(en)/page.tsx sha256:b4384538c59704d3
+// fr-source: app/(en)/page.tsx sha256:786485b2ea8fe6a0
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -406,8 +406,8 @@ const NAV_STEPS = [
   },
   {
     n: "02",
-    t: "Rejeter",
-    d: "Moteurs, courants et acier donnent à chaque véhicule son propre champ magnétique. L’instrument est conçu pour rejeter à bord, en temps réel, le champ magnétique propre de la plateforme.",
+    t: "Nettoyer",
+    d: "Moteurs, courants et acier donnent à chaque véhicule son propre champ magnétique. L’instrument est conçu pour le retirer de la mesure, à bord, en temps réel.",
   },
   {
     n: "03",
@@ -483,7 +483,7 @@ const MILESTONES: Milestone[] = [
   {
     date: "Septembre 2026",
     title: "Deux nouvelles demandes de brevet",
-    text: `Déposées en France. Total depuis 2026 : ${PATENT_APPLICATIONS}\u00a0demandes.`,
+    text: `Déposées en France. ${PATENT_APPLICATIONS}\u00a0demandes au total en ${FACTS_AS_OF}.`,
     state: "done",
   },
   {
@@ -562,7 +562,7 @@ function Timeline() {
             )}
             <MilestoneDot state={m.state} />
             <p className="figure-label is-plain" style={m.state === "now" ? { color: "var(--accent)" } : undefined}>
-              {m.state === "now" ? `${m.date} · Maintenant` : m.date}
+              {m.state === "now" ? `${m.date} · Maintenant`.replaceAll(" ", "\u00a0") : m.date}
             </p>
             <p className="font-semibold mt-1.5 leading-snug" style={{ color: "var(--text-primary)" }}>
               {m.title}
@@ -594,13 +594,13 @@ const PLATFORM: { label: string; href: string; blurb?: string; slug: string; en?
   {
     label: "Sciences du vivant",
     href: "/fr/applications/life-sciences",
-    blurb: "La résonance magnétique sur de petits échantillons, et la signature magnétique des cellules.",
+    blurb: "La résonance magnétique sur de petits échantillons, et les radicaux libres dans les cellules.",
     slug: "life-sciences",
   },
   {
     label: "Semi-conducteurs et industrie",
     href: "/fr/applications/semiconductors",
-    blurb: "Chemins de courant et défauts enfouis, vus par leur champ magnétique.",
+    blurb: "Chemins de courant et défauts enfouis, révélés par leur champ magnétique.",
     slug: "semiconductors",
   },
   {
@@ -627,7 +627,7 @@ export default function Accueil() {
         <section aria-label="Postes ouverts" className="cinema hairline">
           <div className="max-w-6xl mx-auto px-6 md:px-8 py-5 flex flex-wrap items-center justify-between gap-x-10 gap-y-2">
             <p className="text-[15px] leading-7" style={{ color: "var(--text-primary)" }}>
-              Deux postes sont ouverts jusqu’au 24 janvier 2027 : recherche et industrialisation.
+              Deux postes sont ouverts jusqu’au 24 janvier 2027&nbsp;: recherche et industrialisation.
             </p>
             <Link href="/fr/careers" className="textlink">
               Voir les postes <span aria-hidden>→</span>
@@ -729,12 +729,12 @@ export default function Accueil() {
           <Reveal>
             <Eyebrow>La borne d’erreur</Eyebrow>
             <H2 className="mb-6">
-              Non pas la précision d’un bon jour&nbsp;: l’erreur possible, à l’instant.
+              L’erreur possible à chaque instant, et non la précision d’un bon jour.
             </H2>
             <Lead className="mb-4">Chaque recalage s’accompagne de sa borne d’erreur.</Lead>
             <Body className="max-w-xl">
               Entre deux recalages magnétiques, la borne s’élargit, et à chaque recalage elle se
-              resserre. L’intégrité passe en premier&nbsp;: l’instrument signale quand il ne faut
+              resserre. L’intégrité passe en premier&nbsp;: l’instrument est conçu pour signaler quand il ne faut
               pas s’y fier, pour que le système qu’il alimente puisse décider de la conduite à tenir.
             </Body>
             <Link href="/fr/applications/navigation#bound" className="textlink mt-7">
@@ -750,7 +750,7 @@ export default function Accueil() {
                   truth: "Trajectoire réelle",
                 }}
                 note="Illustration, pas des données."
-                ariaLabel={"Illustration : sur la même trajectoire, une position donnée seule s’éloigne sans rien qui montre son erreur, tandis qu’une position donnée avec sa borne d’erreur reste dans un disque en pointillés qui s’élargit entre deux recalages magnétiques et se resserre à chaque recalage."}
+                ariaLabel={"Illustration : sur la même trajectoire, une position donnée seule s’éloigne sans rien qui montre son erreur, tandis qu’une position donnée avec sa borne d’erreur est entourée d’un disque en pointillés qui contient la position réelle, s’élargit entre deux recalages magnétiques et se resserre à chaque recalage."}
               />
             </div>
           </Reveal>
@@ -777,8 +777,8 @@ export default function Accueil() {
             </p>
             <Body className="max-w-xl">
               La navigation magnétique modélise depuis longtemps le champ propre du véhicule à partir
-              d’un vol de calibration, puis le soustrait. Notre instrument est conçu pour rejeter aussi
-              ce champ à bord, en temps réel, afin qu’il reste moins à corriger pour le modèle.
+              d’un vol de calibration, puis le soustrait. Notre instrument est conçu pour le retirer aussi de la mesure,
+              à bord, en temps réel, afin que le modèle ait moins à corriger.
             </Body>
           </div>
         </Reveal>
@@ -817,7 +817,7 @@ export default function Accueil() {
           <Reveal delay={120}>
             <DiamondPlate
               lang="fr"
-              caption={"Image d’illustration : une plaque de diamant, avec les quatre axes cristallins selon lesquels pointent les centres NV."}
+              caption={"Image d’illustration : une plaque de diamant. Les quatre traits représentent les quatre axes cristallins des centres NV ; leurs angles sont schématiques."}
             />
           </Reveal>
         </div>
@@ -913,7 +913,7 @@ export default function Accueil() {
             Une plateforme diamant, de nombreux instruments. La navigation d’abord.
           </H2>
           <Lead className="max-w-2xl mb-12">
-            La navigation est le premier instrument. Son cœur, des spins du diamant lus par la lumière,
+            Notre premier instrument sert à la navigation. Son cœur, des spins du diamant lus par la lumière,
             peut servir d’autres domaines&nbsp;: les sciences du vivant, l’inspection des
             semi-conducteurs et l’informatique quantique.
           </Lead>
@@ -994,11 +994,11 @@ export default function Accueil() {
       </Prose>
 
       {/* ============ RECOGNITIONS, MEMBERSHIPS AND SELECTIONS ============ */}
-      <section aria-label="Reconnaissances, adhésions et sélections">
+      <section aria-label="Qualification, adhésions et sélections">
         <Supporters
           variant="strip"
           id="support"
-          heading="Reconnaissances, adhésions et sélections"
+          heading="Qualification, adhésions et sélections"
           showResearchLine
           lang="fr"
         />

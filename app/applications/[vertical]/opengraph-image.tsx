@@ -1,12 +1,17 @@
 import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
-import { getVertical } from "../../lib/verticals";
+import { getVertical, VERTICALS_CONTENT } from "../../lib/verticals";
 import { BRAND, DESCRIPTOR } from "../../lib/facts";
 import { geist } from "../../lib/share-fonts";
 
 export const alt = `${BRAND} · Applications of ${DESCRIPTOR.toLowerCase()}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+/** Drawn once, at build time, like the other share images. */
+export function generateStaticParams() {
+  return VERTICALS_CONTENT.map((v) => ({ vertical: v.slug }));
+}
 
 const pill = (text: string) => (
   <div

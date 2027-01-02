@@ -443,7 +443,7 @@ const MISSION_PROFILES: { key: ProfileKey; kicker: string; title: string; text: 
     key: "geo",
     kicker: "Survey and exploration",
     title: "Airborne survey",
-    text: "Fly a magnetic survey line that keeps its position without satellite navigation.",
+    text: "Fly a magnetic survey line and keep your position without satellite navigation.",
   },
   {
     key: "defence",
@@ -479,7 +479,7 @@ const MILESTONES: Milestone[] = [
   {
     date: "September 2026",
     title: "Two further patent applications",
-    text: `Filed in France. Total since 2026: ${PATENT_APPLICATIONS}\u00a0applications.`,
+    text: `Filed in France. ${PATENT_APPLICATIONS}\u00a0applications in all as of ${FACTS_AS_OF}.`,
     state: "done",
   },
   {
@@ -558,7 +558,7 @@ function Timeline() {
             )}
             <MilestoneDot state={m.state} />
             <p className="figure-label is-plain" style={m.state === "now" ? { color: "var(--accent)" } : undefined}>
-              {m.state === "now" ? `${m.date} · Now` : m.date}
+              {m.state === "now" ? `${m.date} · Now`.replaceAll(" ", "\u00a0") : m.date}
             </p>
             <p className="font-semibold mt-1.5 leading-snug" style={{ color: "var(--text-primary)" }}>
               {m.title}
@@ -672,7 +672,7 @@ export default function Home() {
                 className="text-xl md:text-[1.4rem] leading-snug font-semibold tracking-tight"
                 style={{ color: "var(--text-primary)" }}
               >
-                The map shows where aircraft lost confidence in satellite positioning. It cannot show
+                The map shows where aircraft reported degraded satellite positioning. It does not say
                 how wrong each position was.
               </p>
               <p className="text-[15px] leading-7 mt-3" style={{ color: "var(--muted)" }}>
@@ -700,7 +700,7 @@ export default function Home() {
             <Lead className="mb-4">Every fix comes with its error bound.</Lead>
             <Body className="max-w-xl">
               Between magnetic fixes the bound widens, and at each fix it tightens again. Integrity
-              comes first: the instrument says when not to trust it, so the system it feeds can decide
+              comes first: the instrument is designed to say when not to trust it, so the system it feeds can decide
               what to do.
             </Body>
             <Link href="/applications/navigation#bound" className="textlink mt-7">
@@ -715,7 +715,7 @@ export default function Home() {
                   ours: "A position with its error bound",
                   truth: "True path",
                 }}
-                ariaLabel="Illustration: along the same path, a position given on its own drifts away with nothing to show its error, while a position given with its error bound stays inside a dashed disc that widens between magnetic fixes and tightens at each fix."
+                ariaLabel="Illustration: along the same path, a position given on its own drifts away with nothing to show its error, while a position given with its error bound is drawn with a dashed disc that contains the true position, widens between magnetic fixes and tightens at each fix."
               />
             </div>
           </Reveal>
@@ -869,7 +869,7 @@ export default function Home() {
           <Eyebrow>One platform</Eyebrow>
           <H2 className="max-w-3xl mb-6">One diamond platform, many instruments. Navigation first.</H2>
           <Lead className="max-w-2xl mb-12">
-            Navigation is the first instrument. Its core, spins in diamond read with light, can serve
+            Our first instrument is for navigation. Its core, spins in diamond read with light, can serve
             other fields too: life sciences, semiconductor inspection and quantum computing.
           </Lead>
         </Reveal>
@@ -949,11 +949,11 @@ export default function Home() {
       </Prose>
 
       {/* ============ RECOGNITIONS, MEMBERSHIPS AND SELECTIONS ============ */}
-      <section aria-label="Recognitions, memberships and selections">
+      <section aria-label="Recognition, memberships and selections">
         <Supporters
           variant="strip"
           id="support"
-          heading="Recognitions, memberships and selections"
+          heading="Recognition, memberships and selections"
           showResearchLine
         />
       </section>

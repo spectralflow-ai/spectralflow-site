@@ -33,7 +33,7 @@ const FR: Record<string, string> = {
   "fix": "recalage",
   "heading": "cap",
   "NV centres read two ways: the nuclear spin of a molecule bound at the diamond surface, and the radical noise inside a living cell.": "Des centres NV lus de deux façons : le spin nucléaire d’une molécule fixée à la surface du diamant, et le bruit des radicaux à l’intérieur d’une cellule vivante.",
-  "An NV sensor above a stacked chip images the magnetic field of a buried current path.": "Un capteur NV au-dessus d’une puce empilée image le champ magnétique d’un chemin de courant enfoui.",
+  "An NV sensor above a stacked chip images the magnetic field of a buried current path.": "Un capteur NV au-dessus d’une puce empilée cartographie le champ magnétique d’un chemin de courant enfoui.",
   "A nitrogen-vacancy electron spin coupled to a neighbouring nuclear spin: a small quantum register in diamond.": "Le spin électronique d’un centre azote-lacune couplé à un spin nucléaire voisin : un petit registre quantique dans le diamant.",
   "A vehicle matches its magnetometer readings against a magnetic map to correct its position.": "Un véhicule compare les mesures de son magnétomètre à une carte magnétique pour corriger sa position.",
 };
@@ -116,7 +116,7 @@ function LifeSciences({ tr }: { tr: Tr }) {
       <line x1="240" y1="30" x2="240" y2="210" stroke={BORDER} strokeWidth="1" />
       {/* relaxometry scene */}
       <ellipse cx={cx} cy={cy} rx="88" ry="80" fill="none" stroke={INK} strokeWidth="1.2" />
-      <text x="266" y="46" fontSize="8.5" letterSpacing="1.2" fill={MUT} fontFamily={FONT}>{tr("CELL")}</text>
+      <text x="266" y="34" fontSize="8.5" letterSpacing="1.2" fill={MUT} fontFamily={FONT}>{tr("CELL")}</text>
       {radicals.map((p, i) => (
         <g key={`r${i}`}>
           <circle cx={p[0]} cy={p[1]} r="2.4" fill={BORDERS} />

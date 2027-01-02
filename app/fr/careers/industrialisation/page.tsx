@@ -1,4 +1,4 @@
-// fr-source: app/(en)/careers/industrialisation/page.tsx sha256:9d45d0b334db803b
+// fr-source: app/(en)/careers/industrialisation/page.tsx sha256:5427f4e5de95a1b7
 import type { Metadata } from "next";
 import { JobPage, type JobSection } from "../../../components/JobPage";
 import { BRAND, LEGAL_NAME, SITE_URL } from "../../../lib/fr/facts";
@@ -15,6 +15,9 @@ const DESCRIPTION = "Mission de 40 jours : choisir comment produire notre capte
 
 /** This offer's own share card (app/lib/share-cards.ts). */
 const OG_IMAGE = shareImage("fr", "industrialisation", `${BRAND} · Ingénieure ou ingénieur d’industrialisation, capteurs quantiques. Candidatures jusqu’au 24 janvier 2027.`);
+
+/** The offer closes by itself after its last day (app/lib/careers.ts). */
+export const revalidate = 21600;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -187,7 +190,7 @@ const SECTIONS: JobSection[] = [
     "blocks": [
       {
         "kind": "text",
-        "text": "Écrivez à **info@spectralflow.ai** au plus tard le **24 janvier 2027**, avec votre CV et la réponse à une question : qu’avez-vous fait autrement que tout le monde, et mené jusqu’au bout ? Dites-nous l’idée, l’obstacle et le résultat. Chaque message recevra une réponse."
+        "text": "Écrivez à **info@spectralflow.ai** au plus tard le **24\u00a0janvier 2027**, avec votre CV et la réponse à une question : qu’avez-vous fait autrement que tout le monde, et mené jusqu’au bout ? Dites-nous l’idée, l’obstacle et le résultat. Chaque message recevra une réponse."
       },
       {
         "kind": "steps",
@@ -234,6 +237,7 @@ export default function Industrialisation() {
       facts={FACTS}
       sections={SECTIONS}
       jsonLd={JSON_LD}
+      lang="fr"
     />
   );
 }

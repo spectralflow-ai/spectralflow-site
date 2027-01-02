@@ -1,4 +1,4 @@
-// fr-source: app/(en)/press/page.tsx sha256:46df7a9f99a2e8ec
+// fr-source: app/(en)/press/page.tsx sha256:65dfcc6c5c717c6e
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -216,7 +216,7 @@ const FILES: PressFile[] = [
   },
   {
     label: fr("Icône d'application"),
-    note: "Le symbole sur son carré porcelaine. SVG, ou PNG de 1024 × 1024\u00A0px.",
+    note: "Le symbole sur son carré porcelaine. SVG, ou PNG de 1024\u00A0×\u00A01024\u00A0px.",
     files: [
       { href: "/press/spectral-flow-mark.svg", kind: "SVG" },
       { href: "/press/spectral-flow-mark-1024.png", kind: "PNG" },
@@ -244,7 +244,7 @@ const USAGE: { t: string; d: ReactNode }[] = [
     ),
   },
   {
-    t: "Reconnaissances, adhésions et sélections",
+    t: "Qualification, adhésions et sélections",
     d: (
       <>
         {fr("Merci de citer chaque mention telle qu'elle est écrite :")}

@@ -235,14 +235,14 @@ main p, main li, main figcaption { text-wrap: pretty; }
 
 /* Arrow text link : the arrow leans on hover. */
 .textlink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+  display: inline-block;
+  text-wrap: balance;
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--accent);
 }
 .textlink > span:last-child {
+  margin-left: 0.3rem;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   display: inline-block;
 }
@@ -410,6 +410,7 @@ main p, main li, main figcaption { text-wrap: pretty; }
   margin-top: 0.15rem;
   font-size: 0.8rem;
   line-height: 1.45;
+  text-wrap: pretty;
   color: var(--muted);
 }
 

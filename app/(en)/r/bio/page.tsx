@@ -73,7 +73,7 @@ const LAYERS = [
   {
     tag: "The readout",
     title: "An inference layer for noisy traces",
-    body: "The hard part of relaxometry is pulling a reliable signal out of a noisy trace. Our estimation stack turns that trace into a reading with its uncertainty, and flags a trace unlike those it was calibrated on.",
+    body: "The hard part of relaxometry is pulling a reliable signal out of a noisy trace. Our estimation stack is designed to turn that trace into a reading with its uncertainty, and to flag a trace unlike those it was calibrated on.",
   },
   {
     tag: "The proof, in design",
@@ -93,7 +93,7 @@ export default function BioLeaveBehind() {
             <br className="hidden md:block" /> of biology.
           </>
         }
-        intro="NV centres, the defects in diamond that we use for navigation, can also read biology, in two ways: one reads chemistry at a surface, the other follows free-radical activity inside a cell. This is a research direction, and we are looking for research partners."
+        intro="NV centres, the defects in diamond at the heart of our navigation sensor, can also read biology, in two ways: one reads chemistry at a surface, the other follows free-radical activity inside a cell. This is a research direction, and we are looking for research partners."
       />
 
       {/* Two windows */}
@@ -196,7 +196,7 @@ export default function BioLeaveBehind() {
         <div className="max-w-6xl mx-auto px-6 md:px-8 py-10">
           <p style={{ color: "var(--muted)", fontSize: "0.85rem", maxWidth: "42rem", lineHeight: 1.6 }}>
             As of {FACTS_AS_OF}, our first mobile prototype, for
-            navigation, is designed and its assembly is under way. The life-sciences
+            navigation, has been designed and is being assembled. The life-sciences
             work on this page is a research direction: every target here is model-derived, and what
             each method can read is taken from the published literature.
           </p>

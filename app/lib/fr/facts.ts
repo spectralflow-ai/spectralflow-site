@@ -1,4 +1,4 @@
-// fr-source: app/lib/facts.ts sha256:1ba12a5dd1ea8c7c
+// fr-source: app/lib/facts.ts sha256:023666f70a973193
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 
 /**
@@ -90,7 +90,7 @@ export const STAGE_LINE =
 
 /* ----- La société sur le papier ---------------------------------------- */
 
-export const REGISTERED_LABEL = dateLabelFr(REGISTERED_LABEL_EN);
+export const REGISTERED_LABEL = dateLabelFr(REGISTERED_LABEL_EN).replace(" ", "\u00a0");
 
 export const FOUNDER = {
   name: FOUNDER_EN.name,

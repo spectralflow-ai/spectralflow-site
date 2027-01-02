@@ -72,8 +72,8 @@ function CareersNote() {
   return (
     <>
       {rolesOpen()
-        ? "Two roles are open until 24 January 2027: a research scientist and an industrialisation engineer. Internships in diamond nanofabrication and quantum sensing will follow in 2027. "
-        : "No role is open at the moment. Internships in diamond nanofabrication and quantum sensing will follow in 2027. "}
+        ? "Two roles are open until 24 January 2027: a research scientist and an industrialisation engineer. We also welcome applications for internships. "
+        : "No role is open at the moment. We also welcome applications for internships. "}
       <Link href="/careers" className="textlink">
         Careers
       </Link>
@@ -146,7 +146,7 @@ const CHECKS = [
     t: "Read the method.",
     d: "The simulation rests on physics and mathematics, and more than a hundred published experiments help us improve it. The list is available on request.",
     href: "/technology#simulation",
-    label: "See simulation first",
+    label: "Read about the simulation",
   },
   {
     t: "Verify the company.",

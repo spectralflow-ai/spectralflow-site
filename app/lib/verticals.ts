@@ -78,7 +78,7 @@ const APPLICATION_PAGES: ApplicationPage[] = [
     title: "Diamond sensors for molecules and living cells.",
     tagline: "Chip-scale NMR of molecules, and the magnetic noise of free radicals in living cells.",
     intro:
-      "NV centres, the defects in diamond that we use for navigation, can also read biology, in two ways: nuclear magnetic resonance of molecules on a diamond surface, and relaxometry, which follows free-radical activity inside living cells.",
+      "NV centres, the defects in diamond at the heart of our navigation sensor, can also read biology, in two ways: nuclear magnetic resonance of molecules on a diamond surface, and relaxometry, which follows free-radical activity inside living cells.",
     horizon: {
       label: "Research direction",
       note: "No product today. Work here would start with research partners, after navigation.",
@@ -162,7 +162,7 @@ const APPLICATION_PAGES: ApplicationPage[] = [
     title: "See the current inside the chip.",
     tagline: "Magnetic imaging of buried current paths and defects, at room temperature.",
     intro:
-      "As chips stack into 2.5D and 3D packages, the faults that matter hide in layers that light and electrons struggle to reach. A quantum diamond microscope images the magnetic field of the current itself, at room temperature, with a measurement that does not alter the part.",
+      "As chips move into 2.5D and 3D packages, the faults that matter hide in layers that light and electrons struggle to reach. A quantum diamond microscope images the magnetic field of the current itself, at room temperature, with a measurement that does not alter the part.",
     horizon: {
       label: "Adjacent market",
       note: "The same physics as navigation, used for imaging. No instrument offered today.",
@@ -259,7 +259,7 @@ const APPLICATION_PAGES: ApplicationPage[] = [
     },
     whyNV: {
       eyebrow: "Why diamond",
-      h: "What helps sensing also helps information.",
+      h: "What helps sensing also helps quantum information.",
       points: [
         {
           h: "Read with light",

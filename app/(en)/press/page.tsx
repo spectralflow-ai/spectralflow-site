@@ -68,13 +68,13 @@ const BOILERPLATE_SHORT = `${BRAND} designs diamond quantum sensors. Its first a
 /** About 130 words. */
 const BOILERPLATE_LONG = [
   `${BRAND} designs diamond quantum sensors. They read magnetic fields with nitrogen-vacancy (NV) centres: atomic-scale defects in diamond that behave like tiny compasses read with light, at room temperature.`,
-  "The first application is navigation you can trust without GPS. The instrument is designed to read the Earth's magnetic field, match it to a magnetic anomaly map and return each position with its error bound. It complements the vehicle's inertial unit; it does not replace it. The same diamond platform opens applications in life sciences, semiconductors and quantum computing.",
-  `${LEGAL_NAME}, based in ${ADDRESS.locality}, ${ADDRESS.country}, was registered on ${REGISTERED_LABEL}. ${STAGE_THIRD_PERSON} It is qualified as a deeptech company by Bpifrance and is a member of NVIDIA Inception.`,
+  "The first application is navigation you can trust without GPS. The instrument is designed to read the Earth's magnetic field, match it to a magnetic anomaly map and return each position with its error bound. It complements the vehicle's inertial unit; it does not replace it. The same diamond platform opens up applications in life sciences, semiconductors and quantum computing.",
+  `${LEGAL_NAME}, based in ${ADDRESS.locality}, ${ADDRESS.country}, was registered on ${REGISTERED_LABEL}. ${STAGE_THIRD_PERSON} The company is qualified as a deeptech company by Bpifrance and is a member of NVIDIA Inception.`,
 ];
 
 const FOUNDER_ONE_LINE = `${FOUNDER.name} is the founder and president of ${BRAND}, which designs diamond quantum sensors for navigation without GPS.`;
 
-const FOUNDER_BIO = `${FOUNDER.name} is the founder and president of ${BRAND}. He spent twenty-five years in finance and operations: deputy to the chief financial officer of an 11,000-person group, then interim chief financial officer of smaller companies. He started from a question: what can quantum physics do without cooling everything close to absolute zero? In November 2025 he read his first papers on diamond quantum sensing, which works at room temperature. Navigation is the first use his company chose. He founded ${BRAND} in ${ADDRESS.locality}, and the company was registered on ${REGISTERED_LABEL}.`;
+const FOUNDER_BIO = `${FOUNDER.name} is the founder and president of ${BRAND}. He spent twenty-five years in finance and operations: deputy to the chief financial officer of an 11,000-person group, then interim chief financial officer of smaller companies. He started from a question: what can quantum physics do without cooling everything close to absolute zero? In November 2025 he read his first papers on diamond quantum sensing, which works at room temperature. His company chose navigation as its first application. He founded ${BRAND} in ${ADDRESS.locality}, and the company was registered on ${REGISTERED_LABEL}.`;
 
 /* ----- Facts --------------------------------------------------------- */
 
@@ -100,7 +100,7 @@ const FACTS: { k: string; v: ReactNode }[] = [
     k: "What we do",
     v: `${DESCRIPTOR}. First application: navigation you can trust without GPS.`,
   },
-  { k: "Founded", v: REGISTERED_LABEL },
+  { k: "Registered on", v: REGISTERED_LABEL },
   { k: "Headquarters", v: `${ADDRESS.locality}, ${ADDRESS.country}` },
   { k: "Registration", v: RCS },
   { k: FOUNDER.role, v: FOUNDER.name },
@@ -209,13 +209,13 @@ const USAGE: { t: string; d: ReactNode }[] = [
     t: "The name",
     d: (
       <>
-        {BRAND}, in two words, with a capital at each. The legal name is {LEGAL_NAME}. Where a
+        {BRAND}, in two words, each with a capital letter. The legal name is {LEGAL_NAME}. Where a
         descriptor helps: {BRAND}, {DESCRIPTOR.toLowerCase()}.
       </>
     ),
   },
   {
-    t: "Recognition, memberships and selection",
+    t: "Recognitions, memberships and selections",
     d: (
       <>
         Please quote each one exactly as written:
@@ -314,7 +314,7 @@ export default function PressPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-16 items-start">
           <Reveal className="lg:sticky lg:top-28">
             <Eyebrow>Facts</Eyebrow>
-            <H2 className="mb-6">The company, on paper.</H2>
+            <H2 className="mb-6">Company facts.</H2>
             <Lead>What journalists and event organisers ask for most, in one place.</Lead>
             <p className="figure-label is-plain mt-6">As of {FACTS_AS_OF}</p>
           </Reveal>
@@ -403,7 +403,7 @@ export default function PressPage() {
           <Eyebrow>Visuals</Eyebrow>
           <H2 className="max-w-3xl mb-4">The lockup and the mark.</H2>
           <Body className="max-w-2xl mb-12">
-            Our mark is an ink diamond with a blue point at its centre. The lockup sets it next to
+            Our mark is an ink-coloured diamond shape with a blue point at its centre. The lockup sets it next to
             the name, in two words, in Geist, our typeface: an open-source sans-serif. As an app
             icon, the mark sits on a porcelain square.
           </Body>

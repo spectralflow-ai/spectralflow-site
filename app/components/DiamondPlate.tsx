@@ -29,8 +29,8 @@ export default function DiamondPlate({
   const text =
     caption === undefined
       ? lang === "fr"
-        ? "Image d’illustration : une plaque de diamant, avec les quatre axes cristallins selon lesquels pointent les centres NV."
-        : "Illustrative image: a diamond plate, with the four crystal axes along which NV centres point."
+        ? "Image d’illustration : une plaque de diamant. Les quatre traits représentent les quatre axes cristallins des centres NV ; leurs angles sont schématiques."
+        : "Illustrative image: a diamond plate. The four lines stand for the four crystal axes of NV centres; their angles are schematic."
       : caption;
   return (
     <figure className={className}>

@@ -80,8 +80,8 @@ export default function Supporters({
     const title =
       heading === undefined
         ? lang === "fr"
-          ? "Reconnaissances, adhésions et sélections"
-          : "Recognitions, memberships and selections"
+          ? "Qualification, adhésions et sélections"
+          : "Recognition, memberships and selections"
         : heading;
     const all = SUPPORTER_KINDS.flatMap((k) => byKind(k));
     return (

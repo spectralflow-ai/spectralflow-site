@@ -1,4 +1,4 @@
-// fr-source: app/(en)/applications/navigation/page.tsx sha256:67c971f6576d1689
+// fr-source: app/(en)/applications/navigation/page.tsx sha256:5e6532fa0bafe404
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -137,7 +137,7 @@ const BOUND_POINTS = [
   {
     t: fr("Intégrité"),
     d: fr(
-      "L'instrument est conçu pour dire quand ne pas s'y fier, au lieu de transmettre une erreur comme si elle était sûre."
+      "L'instrument est conçu pour dire quand ne pas s'y fier, au lieu de transmettre une position fausse comme si elle était sûre."
     ),
   },
   {
@@ -158,9 +158,9 @@ const HOW_STEPS = [
   },
   {
     n: "02",
-    t: "Rejeter",
+    t: "Nettoyer",
     d: fr(
-      "Le véhicule porte son propre champ magnétique : moteurs, courants, acier. L'instrument est conçu pour le rejeter à bord, en temps réel."
+      "Le véhicule porte son propre champ magnétique : moteurs, courants, acier. L'instrument est conçu pour le retirer de la mesure, à bord, en temps réel."
     ),
   },
   {
@@ -174,7 +174,7 @@ const HOW_STEPS = [
     n: "04",
     t: "Borner",
     d: fr(
-      "Chaque recalage s'accompagne de sa borne d'erreur. Entre deux recalages, la centrale inertielle porte la position et la borne s'élargit."
+      "Chaque recalage s'accompagne de sa borne d'erreur. Entre deux recalages, la centrale inertielle tient la position et la borne s'élargit."
     ),
   },
 ];
@@ -216,7 +216,7 @@ const SITUATIONS: Situation[] = [
     label: fr("Levés et prospection"),
     title: fr("Une position bornée pour chaque mesure."),
     body: fr(
-      "Un levé magnétique aéroporté ne vaut que par la position de chaque mesure et le calme magnétique de l'aéronef. L'instrument est conçu pour aider sur les deux points : rejeter à bord le champ propre de l'aéronef, et maintenir chaque position dans sa borne, y compris là où le positionnement par satellite est perdu."
+      "Un levé magnétique aéroporté ne vaut que par la position de chaque mesure et le calme magnétique de l'aéronef. L'instrument est conçu pour aider sur les deux points : retirer de la mesure, à bord, le champ propre de l'aéronef, et donner chaque position avec sa borne d'erreur, y compris là où le positionnement par satellite est perdu."
     ),
     status: [fr("Mission de démonstration disponible"), fr("Issu du modèle")],
     photo: {
@@ -273,13 +273,13 @@ const OFFERS = [
   {
     t: fr("Des programmes"),
     d: fr(
-      "Avec les intégrateurs de navigation et les porteurs de programme, nous développons l'instrument pour votre plateforme et votre mission, au sein de votre programme."
+      "Avec les intégrateurs de navigation et les porteurs de programme, nous développons l'instrument pour leur plateforme et leur mission, au sein de leur programme."
     ),
   },
   {
     t: fr("Des études de faisabilité et d'intégration"),
     d: fr(
-      "Nous étudions, en simulation et avant tout matériel, si la navigation magnétique peut fonctionner sur votre plateforme, au-dessus de votre zone et pour votre profil de mission."
+      "Nous étudions, en simulation et avant toute fabrication, si la navigation magnétique peut fonctionner sur votre plateforme, au-dessus de votre zone et pour votre profil de mission."
     ),
   },
   {
@@ -321,7 +321,7 @@ const FAQ: FaqItem[] = [
   {
     q: fr("Qu'est-ce qui le limite ?"),
     a: fr(
-      "D'abord la carte : un recalage magnétique ne vaut que ce que vaut la carte d'anomalies à laquelle il est comparé. Ensuite le véhicule, dont il faut rejeter proprement le champ magnétique. Et le Soleil : pendant une tempête magnétique, le champ lui-même bouge. Au-delà d'un seuil, davantage de sensibilité du capteur n'apporte plus grand-chose : l'erreur se loge dans le véhicule et dans la carte. Ce que le diamant apporte, c'est un vecteur complet issu du réseau cristallin, sur une plateforme en mouvement, à température ambiante. Nous travaillons aussi sur le véhicule et sur la carte."
+      "D'abord la carte : un recalage magnétique ne vaut que ce que vaut la carte d'anomalies à laquelle il est comparé. Ensuite le véhicule, dont il faut retirer proprement le champ magnétique. Et le Soleil : pendant une tempête magnétique, le champ lui-même varie. Au-delà d'un seuil, un capteur plus sensible n'apporte plus grand-chose : l'erreur vient alors du véhicule et de la carte. Ce que le diamant apporte, c'est un vecteur complet issu du réseau cristallin, sur une plateforme en mouvement, à température ambiante. Nous travaillons aussi sur le véhicule et sur la carte."
     ),
   },
   {
@@ -557,7 +557,7 @@ export default function NavigationPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-8 lg:gap-16 items-end">
           <Reveal>
             <Eyebrow>{fr("La borne d'erreur")}</Eyebrow>
-            <H2>{fr("Non pas la précision d'un bon jour : l'erreur possible, à l'instant.")}</H2>
+            <H2>{fr("L'erreur possible à chaque instant, et non la précision d'un bon jour.")}</H2>
           </Reveal>
           <Reveal delay={100}>
             <Lead>
@@ -583,7 +583,7 @@ export default function NavigationPage() {
               }}
               note={fr("Illustration, pas des données.")}
               ariaLabel={fr(
-                "Illustration : le long d'une même trajectoire, une position donnée seule s'écarte sans rien qui montre son erreur, tandis qu'une position donnée avec sa borne d'erreur reste dans un disque en pointillés qui s'élargit entre deux recalages magnétiques et se resserre à chaque recalage."
+                "Illustration : le long d'une même trajectoire, une position donnée seule s'écarte sans rien qui montre son erreur, tandis qu'une position donnée avec sa borne d'erreur est entourée d'un disque en pointillés qui contient la position réelle, s'élargit entre deux recalages magnétiques et se resserre à chaque recalage."
               )}
             />
           </div>
@@ -608,7 +608,7 @@ export default function NavigationPage() {
             </H2>
             <Lead className="mb-5">
               {fr(
-                "Les roches de la croûte terrestre portent une signature magnétique qui change d'un endroit à l'autre. Les services géologiques en ont cartographié une grande partie depuis des décennies, sur terre et en mer, à des résolutions variables."
+                "Les roches de la croûte terrestre portent une signature magnétique qui change d'un endroit à l'autre. Les services géologiques en ont cartographié une grande partie au fil des décennies, sur terre et en mer, à des résolutions variables."
               )}
             </Lead>
             <Body>
@@ -627,7 +627,7 @@ export default function NavigationPage() {
             className="display text-2xl md:text-3xl font-semibold tracking-tight mt-16 md:mt-20 max-w-3xl"
             style={{ color: "var(--text-primary)" }}
           >
-            La carte, plus que le capteur, fait la valeur. Nous travaillons sur les deux.
+            C’est la carte, plus que le capteur, qui fait la valeur d’un recalage. Nous travaillons sur les deux.
           </p>
         </Reveal>
 
@@ -672,7 +672,7 @@ export default function NavigationPage() {
           </H2>
           <Lead className="max-w-3xl mb-14">
             {fr(
-              "Un instrument, quatre situations. Chacune dit clairement où elle en est : une mission de démonstration est une simulation, et tout ce qu'elle montre est issu du modèle."
+              "Un instrument, quatre situations. Pour chacune, nous disons où en est le travail : une mission de démonstration est une simulation, et tout ce qu'elle montre est issu du modèle."
             )}
           </Lead>
         </Reveal>
@@ -840,7 +840,7 @@ export default function NavigationPage() {
             </Link>
           </div>
           <p className="text-[15px] leading-7 mt-12" style={{ color: "var(--text-secondary)" }}>
-            {fr("La navigation est la première application d'une plateforme à diamant unique.")}{" "}
+            {fr("La navigation est la première application de notre plateforme diamant.")}{" "}
             <Link href="/fr/applications" className="textlink">
               Voir les autres <span aria-hidden>→</span>
             </Link>

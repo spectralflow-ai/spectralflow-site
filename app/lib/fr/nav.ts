@@ -1,4 +1,4 @@
-// fr-source: app/lib/nav.ts sha256:d6d7543d42592543
+// fr-source: app/lib/nav.ts sha256:8d69c00bf3e34f9f
 // Traduit à la main (menu court) : corriger l’anglais, puis reporter ici et mettre à jour l’empreinte.
 // Les liens vont vers la page française quand elle existe, vers l’anglaise sinon (signalée « en anglais »).
 
@@ -31,7 +31,7 @@ export const NAV: NavSection[] = [
       {
         label: "Situations",
         href: frHref("/applications/navigation#situations"),
-        blurb: "Relevé, en mer, dans les airs et dans l’espace.",
+        blurb: "Levés, en mer, dans les airs et dans l’espace.",
       },
       {
         label: "Questions fréquentes",
@@ -57,12 +57,12 @@ export const NAV: NavSection[] = [
       {
         label: "La simulation d’abord",
         href: frHref("/technology#simulation"),
-        blurb: "Conçu en simulation, confronté aux expériences publiées.",
+        blurb: "Notre simulation, confrontée aux expériences publiées.",
       },
       {
         label: "Où nous en sommes",
         href: frHref("/company#where-we-stand"),
-        blurb: "Ce qui est fait et ce qui vient, daté.",
+        blurb: "Ce qui est fait et ce qui vient, avec les dates.",
       },
     ],
   },
@@ -78,12 +78,12 @@ export const NAV: NavSection[] = [
       {
         label: "Sciences du vivant",
         href: frHref("/applications/life-sciences"),
-        blurb: "La résonance magnétique sur de petits échantillons, et la signature magnétique des cellules.",
+        blurb: "La résonance magnétique sur de petits échantillons, et les radicaux libres dans les cellules.",
       },
       {
         label: "Semi-conducteurs et industrie",
         href: frHref("/applications/semiconductors"),
-        blurb: "Chemins de courant et défauts enfouis, vus par leur champ magnétique.",
+        blurb: "Chemins de courant et défauts enfouis, révélés par leur champ magnétique.",
       },
       {
         label: "Informatique quantique",
@@ -95,8 +95,8 @@ export const NAV: NavSection[] = [
   {
     label: "Ressources",
     links: [
-      { label: "Actualités", href: frHref("/news"), blurb: "Les étapes et les notes du travail." },
-      { label: "Événements", href: frHref("/events"), blurb: "Où nous rencontrer, et où nous étions." },
+      { label: "Actualités", href: frHref("/news"), blurb: "Nos étapes et nos analyses." },
+      { label: "Événements", href: frHref("/events"), blurb: "Où nous rencontrer, et où nous sommes allés." },
       { label: "Glossaire", href: frHref("/glossary"), blurb: "Les termes de la navigation quantique, expliqués." },
       { label: "Dossier de presse", href: frHref("/press"), blurb: "Faits, présentation, logos et contact." },
       { label: "Missions de démonstration", href: "/instrument", blurb: "Pilotez une mission simulée dans votre navigateur." + EN },
@@ -111,11 +111,11 @@ export const NAV: NavSection[] = [
       {
         label: "Soutiens et adhésions",
         href: frHref("/company#support"),
-        blurb: "Reconnaissances, adhésions et sélections.",
+        blurb: "Qualification, adhésions et sélections.",
       },
       { label: "Carrières", href: frHref("/careers"), blurb: "Les postes ouverts, et comment nous recrutons." },
       { label: "Contact", href: frHref("/contact"), blurb: "Programmes, laboratoires, presse." },
-      { label: "En bref", href: "/fr/en-bref", blurb: "Spectral Flow sur une page." },
+      { label: "En bref", href: "/fr/en-bref", blurb: "Spectral Flow en une page." },
       { label: "In English", href: "/", blurb: "The site in English." },
     ],
   },

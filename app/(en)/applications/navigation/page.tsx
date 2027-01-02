@@ -99,11 +99,11 @@ const BOUND_POINTS = [
   },
   {
     t: "Integrity",
-    d: "The instrument is designed to say when not to trust it, instead of passing on an error as if it were sound.",
+    d: "The instrument is designed to say when not to trust it, instead of passing on a wrong position as if it were sound.",
   },
   {
     t: "Declared by the instrument",
-    d: "The bound is declared by the instrument itself. Certifying it is the work of a programme, with its users and its authority.",
+    d: "The bound is declared by the instrument itself. Certifying it is the work of a programme, with its users and the certification authority.",
   },
 ];
 
@@ -162,7 +162,7 @@ const SITUATIONS: Situation[] = [
   {
     label: "Survey and exploration",
     title: "A bounded position for every reading.",
-    body: "An airborne magnetic survey is only as good as the position of each reading and the magnetic quiet of the aircraft. The instrument is designed to help with both: to reject the aircraft's own field on board, and to keep each position within its bound, including where satellite positioning is lost.",
+    body: "An airborne magnetic survey is only as good as the position of each reading and the magnetic quiet of the aircraft. The instrument is designed to help with both: to reject the aircraft's own field on board, and to give each position with its error bound, including where satellite positioning is lost.",
     status: ["Mission demo available", "Model-derived"],
     photo: {
       src: "/img/v3/survey-drone.webp",
@@ -211,11 +211,11 @@ const SITUATIONS: Situation[] = [
 const OFFERS = [
   {
     t: "Programmes",
-    d: "With navigation integrators and programme owners, we develop the instrument for your platform and your mission, inside your programme.",
+    d: "We work with navigation integrators and programme owners to develop the instrument for their platform and their mission, inside their programme.",
   },
   {
     t: "Feasibility and integration studies",
-    d: "We study whether magnetic navigation can work on your platform and over your area, on your mission profile, in simulation, before any hardware is fitted.",
+    d: "We study, in simulation and before any hardware is fitted, whether magnetic navigation can work on your platform, over your area and for your mission profile.",
   },
   {
     t: "Expert simulation sessions",
@@ -247,11 +247,11 @@ const FAQ: FaqItem[] = [
   },
   {
     q: "What limits it?",
-    a: "The map first: a magnetic fix is only as good as the anomaly map it is matched against. Then the vehicle, whose own magnetic field has to be rejected cleanly. And the Sun: during a magnetic storm, the field itself moves. Past a threshold, more sensor sensitivity buys little: the error sits in the vehicle and in the map. What the diamond brings is a full vector from the crystal lattice, on a moving platform, at room temperature. We work on the vehicle and the map as well.",
+    a: "The map first: a magnetic fix is only as good as the anomaly map it is matched against. Then the vehicle, whose own magnetic field has to be rejected cleanly. And the Sun: during a magnetic storm, the field itself varies. Past a threshold, more sensor sensitivity buys little: the error sits in the vehicle and in the map. What the diamond brings is a full vector from the crystal lattice, on a moving platform, at room temperature. We work on the vehicle and the map as well.",
   },
   {
     q: "What do you sell today?",
-    a: "Studies and programme work, not units. We offer feasibility and integration studies on your mission profile and expert simulation sessions, and we look for programmes to join with navigation integrators and programme owners. Units will follow from those programmes.",
+    a: "Studies and programme work, not units. We offer feasibility and integration studies for your mission profile and expert simulation sessions, and we are looking for programmes to join with navigation integrators and programme owners. Units will follow from those programmes.",
   },
   {
     q: "Where are you today?",
@@ -493,7 +493,7 @@ export default function NavigationPage() {
                 ours: "A position with its error bound",
                 truth: "True path",
               }}
-              ariaLabel="Illustration: along the same path, a position given on its own drifts away with nothing to show its error, while a position given with its error bound stays inside a dashed disc that widens between magnetic fixes and tightens at each fix."
+              ariaLabel="Illustration: along the same path, a position given on its own drifts away with nothing to show its error, while a position given with its error bound is drawn with a dashed disc that contains the true position, widens between magnetic fixes and tightens at each fix."
             />
           </div>
         </Reveal>
@@ -515,7 +515,7 @@ export default function NavigationPage() {
             <H2 className="mb-6">The Earth has a magnetic fingerprint, and it is mapped.</H2>
             <Lead className="mb-5">
               The rocks of the crust carry a magnetic signature that changes from place to place.
-              Geological surveys have mapped much of it for decades, over land and sea, at varying
+              Over the decades, geological surveys have mapped much of it, over land and sea, at varying
               resolution.
             </Lead>
             <Body>
@@ -534,7 +534,7 @@ export default function NavigationPage() {
             className="display text-2xl md:text-3xl font-semibold tracking-tight mt-16 md:mt-20 max-w-3xl"
             style={{ color: "var(--text-primary)" }}
           >
-            The map, more than the sensor, sets the value. We work on both.
+            The accuracy of a fix depends more on the map than on the sensor. We work on both.
           </p>
         </Reveal>
 
@@ -575,8 +575,8 @@ export default function NavigationPage() {
           <Eyebrow>Situations</Eyebrow>
           <H2 className="max-w-3xl mb-6">Wherever satellite positioning cannot be trusted.</H2>
           <Lead className="max-w-3xl mb-14">
-            One instrument, four situations. Each says plainly where it stands: a mission demo is a
-            simulation, and everything it shows is model-derived.
+            One instrument, four situations. For each one, we say where the work stands: a mission demo
+            is a simulation, and everything it shows is model-derived.
           </Lead>
         </Reveal>
 
@@ -630,7 +630,7 @@ export default function NavigationPage() {
       <Prose id="offer">
         <Reveal>
           <Eyebrow>What we offer</Eyebrow>
-          <H2 className="max-w-3xl mb-6">A market of programmes first, then units.</H2>
+          <H2 className="max-w-3xl mb-6">Programmes first, then units.</H2>
           <Lead className="max-w-3xl mb-14">
             Navigation without satellites is bought through programmes before it is bought by the
             unit. That is where we start, with navigation integrators and programme owners.
@@ -692,7 +692,7 @@ export default function NavigationPage() {
         </div>
         <Reveal>
           <Link href="/company#where-we-stand" className="textlink mt-8">
-            Where we stand, dated <span aria-hidden>→</span>
+            Where we stand, with dates <span aria-hidden>→</span>
           </Link>
         </Reveal>
       </Prose>

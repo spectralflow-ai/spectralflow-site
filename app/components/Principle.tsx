@@ -7,7 +7,7 @@ import { useEffect, useRef } from "react";
 const WORDS = {
   en: {
     resAria: "Green light enters a diamond and red light comes out, while microwaves drive the defect. Below, the red glow plotted against microwave frequency shows two dips. The dashed curve is a weaker field; in a stronger field the dips move apart.",
-    cohAria: "A spin drawn as an arrow turning around the direction of the magnetic field, like a spinning top. Below, its oscillation over time stays regular at first, then fades: that fading is the loss of coherence.",
+    cohAria: "A spin drawn as an arrow turning around the axis of the NV centre, like a spinning top. Below, its oscillation over time stays regular at first, then fades: that fading is the loss of coherence.",
     reliefAlt: "Contour lines of a magnetic relief, with a blue route crossing it.",
     reliefCap: "Illustration: a magnetic relief, and a route across it.",
     microwaves: "microwaves",
@@ -16,10 +16,10 @@ const WORDS = {
     moves: "the field moves the dips",
     freq: "microwave frequency",
     weaker: "weaker field",
-    field: "field",
+    field: "NV axis",
     spin1: "the spin, like a top,",
-    spin2: "turns around the field,",
-    spin3: "faster when it is stronger",
+    spin2: "turns around the NV axis,",
+    spin3: "and the field changes its pace",
     keeps: "keeps the beat",
     loses: "loses it",
     time: "time",
@@ -27,7 +27,7 @@ const WORDS = {
   },
   fr: {
     resAria: "La lumière verte entre dans un diamant et la lumière rouge en sort, pendant que des micro-ondes agissent sur le spin du défaut. En dessous, la lueur rouge en fonction de la fréquence micro-onde montre deux creux. La courbe en tirets correspond à un champ plus faible ; dans un champ plus fort, les creux s’écartent.",
-    cohAria: "Un spin dessiné comme une flèche qui tourne autour de la direction du champ magnétique, comme une toupie. En dessous, son oscillation dans le temps reste régulière au début, puis s’atténue : cette atténuation est la perte de cohérence.",
+    cohAria: "Un spin dessiné comme une flèche qui tourne autour de l’axe du centre NV, comme une toupie. En dessous, son oscillation dans le temps reste régulière au début, puis s’atténue : cette atténuation est la perte de cohérence.",
     reliefAlt: "Lignes de niveau d’un relief magnétique, traversé par une trajectoire bleue.",
     reliefCap: "Illustration : un relief magnétique, et une trajectoire qui le traverse.",
     microwaves: "micro-ondes",
@@ -36,10 +36,9 @@ const WORDS = {
     moves: "le champ déplace les creux",
     freq: "fréquence micro-onde",
     weaker: "champ plus faible",
-    field: "champ",
+    field: "axe NV",
     spin1: "le spin, comme une toupie,",
-    spin2: "tourne autour du champ,",
-    spin3: "plus vite s’il est plus fort",
+    spin2: "tourne autour de l’axe NV,",    spin3: "et le champ règle son rythme",
     keeps: "garde le rythme",
     loses: "le perd",
     time: "temps",
@@ -359,8 +358,8 @@ function Fingerprint({ t }: { t: Words }) {
 
 const STEPS_FR = [
   { title: "La Terre a une empreinte", text: "Les roches magnétiques de la croûte déforment le champ terrestre, un peu différemment partout. Une grande partie de ce relief a été cartographiée, depuis les airs et en mer, plus finement à certains endroits qu’à d’autres." },
-  { title: "Une résonance, comme en IRM", text: "Un centre NV, un défaut du diamant, porte un spin que des micro-ondes mettent en résonance, comme dans un appareil d’IRM. Lumière verte à l’entrée, lumière rouge à la sortie : la lueur rouge baisse aux fréquences de résonance, et le champ les déplace. La position des creux donne le champ." },
-  { title: "La cohérence du spin", text: "Comme une toupie, le spin tourne autour du champ, plus vite quand le champ est plus fort. Garder ce rythme s’appelle la cohérence : plus elle dure, plus la mesure est fine." },
+  { title: "Une résonance, comme en IRM", text: "Un centre NV, un défaut du diamant, porte un spin électronique. Des micro-ondes le mettent en résonance, comme les ondes radio le font avec les spins des noyaux dans un appareil d’IRM. Lumière verte à l’entrée, lumière rouge à la sortie : la lueur rouge baisse aux fréquences de résonance, et le champ les déplace. La position des creux donne le champ." },
+  { title: "La cohérence du spin", text: "Comme une toupie, le spin tourne autour de l’axe du centre NV, et le champ le long de cet axe règle son rythme. Garder ce rythme s’appelle la cohérence : plus elle dure, plus la mesure est fine." },
 ];
 
 const STEPS = [
@@ -373,13 +372,13 @@ const STEPS = [
   {
     n: "02",
     title: "Resonance, as in MRI",
-    text: "An NV centre, a defect in diamond, carries a spin that microwaves drive into resonance, as in an MRI scanner. Green light in, red light out: the red glow dips at the resonance frequencies, and the field shifts them. Where the dips sit gives the field.",
+    text: "An NV centre, a defect in diamond, carries an electron spin. Microwaves drive it into resonance, as radio waves do with nuclear spins in an MRI scanner. Green light in, red light out: the red glow dips at the resonance frequencies, and the field shifts them. The positions of the dips give the field.",
     Media: Resonance,
   },
   {
     n: "03",
     title: "Spin coherence",
-    text: "Like a spinning top, the spin turns around the field, faster when the field is stronger. Keeping that beat is called coherence: the longer it lasts, the finer the measurement.",
+    text: "Like a spinning top, the spin turns around the axis of the NV centre, and the field along that axis changes its pace. Keeping a steady beat is called coherence: the longer it lasts, the finer the measurement.",
     Media: Coherence,
   },
 ];

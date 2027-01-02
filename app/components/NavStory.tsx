@@ -64,7 +64,7 @@ const WORDS: Record<Lang, { note: string; whole: string; keys: { line: Line; tex
   fr: {
     note: "Illustration, pas des données.",
     whole:
-      "Illustration en quatre états. Un véhicule traverse une carte magnétique, et une courbe sous la carte montre ce qu’il lit ; son propre champ magnétique est retiré de la mesure ; la mesure est comparée à la carte et la position, qui dérivait, est ramenée ; la position avance ensuite dans un disque en pointillés, sa borne d’erreur, qui se resserre à chaque recalage.",
+      "Illustration en quatre états. Un véhicule traverse une carte magnétique, et une courbe sous la carte montre ce qu’il lit\u202F; son propre champ magnétique est retiré de la mesure\u202F; la mesure est comparée à la carte et la position, qui dérivait, est ramenée\u202F; la position avance ensuite dans un disque en pointillés, sa borne d’erreur, qui se resserre à chaque recalage.",
     keys: [
       [{ line: "reading", text: "mesure magnétique" }],
       [
@@ -81,10 +81,10 @@ const WORDS: Record<Lang, { note: string; whole: string; keys: { line: Line; tex
       ],
     ],
     alts: [
-      "Illustration : un véhicule traverse une carte magnétique ; la courbe sous la carte montre ce qu’il lit en chemin.",
-      "Illustration : des anneaux autour du véhicule figurent son propre champ magnétique ; sous la carte, une courbe nette sort d’une courbe bruitée.",
-      "Illustration : la position tenue à bord s’est écartée de la route réelle ; elle est ramenée quand la mesure correspond à la carte.",
-      "Illustration : la position avance dans un disque en pointillés, sa borne d’erreur, qui s’élargit entre deux recalages et se resserre à chacun.",
+      "Illustration\u00A0: un véhicule traverse une carte magnétique\u202F; la courbe sous la carte montre ce qu’il lit en chemin.",
+      "Illustration\u00A0: des anneaux autour du véhicule figurent son propre champ magnétique\u202F; sous la carte, une courbe nette sort d’une courbe bruitée.",
+      "Illustration\u00A0: la position tenue à bord s’est écartée de la route réelle\u202F; elle est ramenée quand la mesure correspond à la carte.",
+      "Illustration\u00A0: la position avance dans un disque en pointillés, sa borne d’erreur, qui s’élargit entre deux recalages et se resserre à chacun.",
     ],
   },
 };
@@ -237,8 +237,8 @@ function useScrolledDrawing(
       }
     };
     const size = () => {
-      if (!near) return;
-      paint = prepare(canvas);
+      // off screen: forget the old size, the next approach prepares the new one
+      paint = near ? prepare(canvas) : null;
       wake();
     };
 

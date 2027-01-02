@@ -134,8 +134,8 @@ export default function InstrumentPage() {
             and scenarios. The
             simulation is still to be calibrated against hardware and is useful
             in relative terms. The design software, the device design rules and
-            the full estimation stack are proprietary. Patent applications were
-            filed in 2026. All figures are model-derived, on a synthetic map: they are neither measurements
+            the full estimation stack are proprietary. Patent applications have been
+            filed since 2026. All figures are model-derived, on a synthetic map: they are neither measurements
             nor specifications. {STAGE_DATED}
           </p>
           <p style={{ marginTop: "0.7rem" }}>

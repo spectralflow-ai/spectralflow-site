@@ -69,7 +69,7 @@ export default function Legal() {
         <dl>
           <Row label="Company name">{BRAND}</Row>
           <Row label="Legal form">
-            Société par actions simplifiée (SAS), French private limited company
+            Société par actions simplifiée (SAS), a French simplified joint-stock company
           </Row>
           <Row label="Share capital">€10,000</Row>
           <Row label="Registered office">

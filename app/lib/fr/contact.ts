@@ -50,7 +50,7 @@ const TEXT: Record<Intent, { label: string; subject: string }> = {
     subject: "Demande presse",
   },
   careers: {
-    label: "Carrières",
+    label: "Carrières et stages",
     subject: "Demande sur les emplois et les stages",
   },
 };

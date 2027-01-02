@@ -88,7 +88,7 @@ const TEXT: Record<
     legendAfter:
       " by John Wiseman, built from aircraft ADS-B navigation-accuracy reports. Red cells mean that more than 10% of the aircraft reported low accuracy, usually but not always caused by interference. Third-party data, not Spectral Flow's.",
     argument:
-      "The map shows where aircraft lost confidence in satellite positioning. It cannot show how wrong each position was. That is the question our instrument is designed to answer.",
+      "The map shows where aircraft reported degraded satellite positioning. It does not say how wrong each position was. That is the question our instrument is designed to answer.",
   },
   fr: {
     title: `GPSJAM${NBSP}: carte quotidienne des interférences GNSS probables, par John Wiseman`,

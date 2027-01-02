@@ -101,11 +101,11 @@ const MEET_POINTS = [
   },
   {
     t: "Talk about a programme",
-    d: "Tell us your platform and your mission. We will look together at where magnetic navigation fits, and at what a study or a programme would involve.",
+    d: "Tell us about your platform and your mission. We will look together at where magnetic navigation fits, and at what a study or a programme would involve.",
   },
   {
     t: "Invite us",
-    d: "If you organise an event on navigation, quantum sensing or space, we are glad to present our work.",
+    d: "If you organise an event on navigation, quantum sensing or space, we would be glad to present our work.",
   },
 ];
 

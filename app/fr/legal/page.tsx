@@ -1,4 +1,4 @@
-// fr-source: app/(en)/legal/page.tsx sha256:b8c8927d1bdc5b27
+// fr-source: app/(en)/legal/page.tsx sha256:9ff6434e9434a363
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -73,7 +73,7 @@ export default function Legal() {
             {RCS}, immatriculée le {REGISTERED_LABEL}
           </Row>
           <Row label="Numéro de TVA intracommunautaire">FR&nbsp;71&nbsp;103&nbsp;022&nbsp;588 (assujettie à la TVA)</Row>
-          <Row label="Directeur de la publication">{FOUNDER.name}, Président</Row>
+          <Row label="Directeur de la publication">{FOUNDER.name}, président</Row>
           <Row label="Contact">
             <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: "var(--accent)" }}>
               {CONTACT_EMAIL}

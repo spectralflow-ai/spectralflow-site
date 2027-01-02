@@ -80,7 +80,7 @@ const QUESTIONS = [
 const JOIN = [
   {
     t: "A prototype to measure",
-    d: "Our first mobile prototype is designed and being assembled. Its first measurements are planned for the first half of 2027.",
+    d: "Our first mobile prototype has been designed and is being assembled. Its first measurements are planned for the first half of 2027.",
   },
   {
     t: "A European project",
@@ -118,7 +118,7 @@ export default function CareersPage() {
         title={<>Measure the first prototype. Shape the next one.</>}
         intro={
           open
-            ? "Our first mobile prototype is being assembled, and its first measurements are planned for the first half of 2027. Two people will join us this year: one to measure it, one to work out how the sensor will be made in Europe."
+            ? "Our first mobile prototype is being assembled, and its first measurements are planned for the first half of 2027. Two roles are open: one to measure it, one to work out how the sensor will be made in Europe."
             : "Our first mobile prototype is being assembled, and its first measurements are planned for the first half of 2027. No role is open at the moment. We read every message we receive."
         }
       />
@@ -144,8 +144,8 @@ export default function CareersPage() {
                     <p className="text-[17px] leading-7 max-w-lg mb-7" style={{ color: "var(--text-secondary)" }}>
                       {r.text}
                     </p>
-                    <Link href={r.href} className="btn-primary" aria-label={`Read the offer: ${r.title}`}>
-                      Read the offer <span aria-hidden>→</span>
+                    <Link href={r.href} className="btn-primary" aria-label={`Read the description: ${r.title}`}>
+                      Read the description <span aria-hidden>→</span>
                     </Link>
                   </div>
                   <dl className="self-start">
@@ -189,7 +189,7 @@ export default function CareersPage() {
       <Prose id="join">
         <Reveal>
           <Eyebrow>What you would join</Eyebrow>
-          <H2 className="max-w-3xl mb-12">A young company, as its first instrument is being assembled.</H2>
+          <H2 className="max-w-3xl mb-12">A young company whose first instrument is being assembled.</H2>
         </Reveal>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16">
           {JOIN.map((p, i) => (
@@ -243,7 +243,7 @@ export default function CareersPage() {
           <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-8 lg:gap-16 items-end">
             <div>
               <Eyebrow>Students and researchers</Eyebrow>
-              <H2 className="mb-5">Close to our subjects? Write to us.</H2>
+              <H2 className="mb-5">Working in a related field? Write to us.</H2>
               <Body className="max-w-xl">
                 We also welcome applications for internships, and from researchers and postdocs whose work is
                 close to ours: diamond growth and nanofabrication, spin physics, photonics and magnetic

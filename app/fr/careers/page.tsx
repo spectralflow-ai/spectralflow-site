@@ -1,4 +1,4 @@
-// fr-source: app/(en)/careers/page.tsx sha256:fd5ca25cd27757ac
+// fr-source: app/(en)/careers/page.tsx sha256:8327e0d9ab585e82
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -15,10 +15,10 @@ export const revalidate = 21600;
 
 const EN_PATH = "/careers";
 /** Made by app/og/[lang]/[card]/route.tsx. */
-const CARD = shareImage("fr", "careers", "Carrières chez Spectral Flow : mesurer le premier prototype, dessiner le suivant.");
+const CARD = shareImage("fr", "careers", "Carrières chez Spectral Flow\u00A0: mesurer le premier prototype, dessiner le suivant.");
 const PAGE_PATH = "/fr/careers";
 const DESCRIPTION =
-  "Rejoignez Spectral Flow, société française qui conçoit des capteurs quantiques à diamant, entre le premier prototype et le produit. Postes ouverts et déroulé.";
+  "Rejoignez Spectral Flow, société française qui conçoit des capteurs quantiques à diamant, entre le premier prototype et le produit. Postes ouverts et étapes du recrutement.";
 
 export const metadata: Metadata = {
   title: "Carrières",
@@ -63,7 +63,7 @@ const ROLES: { href: string; kind: string; title: string; text: string; facts: [
     facts: [
       ["Période", "De mai à juillet 2027"],
       ["Lieu", "À distance, avec des visites de fabricants"],
-      ["Tarif", "550 € HT par jour"],
+      ["Tarif", "550\u00A0€ HT par jour"],
       ["Ensuite", "Poste salarié, selon les résultats et le financement"],
     ],
   },
@@ -121,7 +121,7 @@ export default function CarrieresPage() {
         title={<>Mesurer le premier prototype. Dessiner le suivant.</>}
         intro={
           open
-            ? "Notre premier prototype mobile est en cours d’assemblage, et ses premières mesures sont prévues au premier semestre 2027. Deux personnes nous rejoignent cette année : l’une pour le mesurer, l’autre pour définir comment le capteur sera fabriqué en Europe."
+            ? "Notre premier prototype mobile est en cours d’assemblage, et ses premières mesures sont prévues au premier semestre 2027. Deux postes sont ouverts : l’un pour le mesurer, l’autre pour définir comment le capteur sera fabriqué en Europe."
             : "Notre premier prototype mobile est en cours d’assemblage, et ses premières mesures sont prévues au premier semestre 2027. Aucun poste n’est ouvert en ce moment. Nous lisons tous les messages que nous recevons."
         }
       />

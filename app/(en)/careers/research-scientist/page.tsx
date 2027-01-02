@@ -15,6 +15,9 @@ const DESCRIPTION = "Permanent position at Spectral Flow: measure, compare and d
 /** This offer's own share card (app/lib/share-cards.ts). */
 const OG_IMAGE = shareImage("en", "research-scientist", `${BRAND} · Research Scientist, diamond quantum sensors. Apply by 24 January 2027.`);
 
+/** The offer closes by itself after its last day (app/lib/careers.ts). */
+export const revalidate = 21600;
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,

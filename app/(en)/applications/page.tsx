@@ -16,7 +16,7 @@ import { BRAND, SITE_URL, SHARE_IMAGE } from "../../lib/facts";
 const PAGE_PATH = "/applications";
 const SHARE_TITLE = `Applications · ${BRAND}`;
 const DESCRIPTION =
-  "Diamond quantum sensors, navigation first. Then life sciences, semiconductors and quantum computing, on the same diamond, each shown with where it stands.";
+  "Diamond quantum sensors, navigation first. Then life sciences, semiconductors and quantum computing, on the same diamond, with the current status of each.";
 
 export const metadata: Metadata = {
   title: "Applications",
@@ -50,11 +50,11 @@ const SHARED = [
   },
   {
     h: "The readout",
-    p: "The NV spin is read with light: green in, red out, with microwaves to find the resonance. The same reading serves every application.",
+    p: "The NV spin is read with light: green in, red out, with microwaves to find the resonance. The same readout serves every application.",
   },
   {
     h: "The software",
-    p: "Every value comes with its uncertainty, and our designs are tried in simulation before they are made.",
+    p: "Every value comes with its uncertainty, and our designs are tested in simulation before they are made.",
   },
 ];
 
@@ -102,7 +102,7 @@ export default function Applications() {
             <br className="hidden md:block" /> Navigation first.
           </>
         }
-        intro="Nitrogen-vacancy centres in diamond measure magnetic fields at room temperature. We are developing that capability for navigation first. The same diamond, readout and software reach other fields, and each one below says where we stand."
+        intro="Nitrogen-vacancy centres in diamond measure magnetic fields at room temperature. We are developing that capability for navigation first. The same diamond, readout and software also apply to other fields. For each one below, we say where we stand."
       />
 
       {/* First application: navigation */}

@@ -78,7 +78,7 @@ export const EVENTS: SiteEvent[] = [
     dateLabel: "19 November 2026",
     role: "Attending",
     blurb:
-      "We joined the space community of the Région Sud in Cannes.",
+      "We met the space community of the Région Sud, in Cannes.",
     ask: "Meet us in Cannes",
     logo: { src: "/logos/safe-cluster.png", alt: "SAFE cluster", width: 1001, height: 348 },
   },

@@ -106,7 +106,7 @@ export const PROFILES: Record<ProfileKey, Profile> = {
       },
       spoof: {
         title: "An industrial emitter switches on ahead",
-        body: "A large magnetic installation on the ground starts emitting near your route. A magnetic field fades with the cube of distance, so even a very large source only disturbs the sensor near its closest approach, where its own passage signature can give it away. Watch the log as it passes.",
+        body: "A large magnetic installation on the ground starts emitting near your route. The field of a compact source fades with the cube of distance, so even a very large one only disturbs the sensor near its closest approach, where its own passage signature can give it away. Watch the log as it passes.",
       },
     },
   },

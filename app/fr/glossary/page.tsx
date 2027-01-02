@@ -1,4 +1,4 @@
-// fr-source: app/(en)/glossary/page.tsx sha256:50832d13a6ce1f3c
+// fr-source: app/(en)/glossary/page.tsx sha256:05fcb3f869b5da49
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -103,7 +103,7 @@ const GROUPS: Group[] = [
         id: "jamming",
         term: "Brouillage",
         def: fr(
-          "Émission volontaire d'un bruit radio sur les fréquences de la navigation par satellite. Ce bruit noie le signal des satellites : le récepteur perd sa position et, en général, il sait qu'il l'a perdue. Quand le même effet est involontaire, on parle d'interférence ou de brouillage involontaire."
+          "Émission volontaire d'un bruit radio sur les fréquences de la navigation par satellite. Ce bruit noie le signal des satellites : le récepteur perd sa position et, en général, il sait qu'il l'a perdue. Un bruit radio involontaire peut avoir le même effet ; le mot interférence couvre les deux."
         ),
         see: ["spoofing", "gnss"],
         more: { href: frHref("/applications/navigation#problem"), label: "Le problème" },
@@ -112,7 +112,7 @@ const GROUPS: Group[] = [
         id: "spoofing",
         term: "Leurrage",
         def: fr(
-          "Émission de faux signaux de navigation par satellite, destinés à prendre la place des vrais. Le récepteur calcule une position qui paraît saine mais qui est fausse, et il n'a pas toujours le moyen de s'en apercevoir."
+          "Émission de faux signaux de navigation par satellite, destinés à prendre la place des vrais. Le récepteur calcule une position qui paraît juste mais qui est fausse, et il n'a pas toujours le moyen de s'en apercevoir."
         ),
         see: ["jamming", "integrity"],
         more: { href: frHref("/applications/navigation#problem"), label: "Le problème" },
@@ -190,7 +190,7 @@ const GROUPS: Group[] = [
         term: "Champ magnétique propre du véhicule",
         alt: "Perturbations magnétiques du porteur",
         def: fr(
-          "Champ magnétique que le véhicule produit lui-même, par son acier, ses moteurs et ses courants électriques. Il change quand le véhicule tourne et quand ses équipements s'allument ou s'éteignent, et il faut l'écarter avant de pouvoir lire le champ de la Terre. Notre instrument est conçu pour le rejeter à bord, en temps réel."
+          "Champ magnétique que le véhicule produit lui-même, par son acier, ses moteurs et ses courants électriques. Il change quand le véhicule tourne et quand ses équipements s'allument ou s'éteignent, et il faut l'écarter avant de pouvoir lire le champ de la Terre. Notre instrument est conçu pour retirer ce champ parasite de la mesure, à bord, en temps réel."
         ),
         see: ["magnetic-navigation", "vector-magnetometer"],
       },
@@ -260,7 +260,7 @@ const GROUPS: Group[] = [
         id: "spin-coherence",
         term: "Cohérence de spin",
         def: fr(
-          "Aptitude d'un spin à garder un rythme bien défini, comme une toupie avant qu'elle ne vacille. Elle est limitée surtout par le bruit magnétique des autres spins, dans le cristal et à sa surface. Plus la cohérence dure, plus la mesure du champ est fine."
+          "Durée pendant laquelle un spin garde un rythme régulier, avant que les perturbations qui l'entourent ne le brouillent. Elle est limitée surtout par le bruit magnétique des autres spins, dans le cristal et à sa surface. Plus la cohérence dure, plus la mesure du champ est fine."
         ),
         see: ["nv-centre", "diamond-lattice"],
       },

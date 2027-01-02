@@ -15,6 +15,9 @@ const DESCRIPTION = "A 40-day assignment: choose how to produce our quantum sens
 /** This offer's own share card (app/lib/share-cards.ts). */
 const OG_IMAGE = shareImage("en", "industrialisation", `${BRAND} · Industrialisation Engineer, quantum sensors. Apply by 24 January 2027.`);
 
+/** The offer closes by itself after its last day (app/lib/careers.ts). */
+export const revalidate = 21600;
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,

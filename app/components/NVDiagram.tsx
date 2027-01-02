@@ -200,8 +200,8 @@ export function NVAxes({ lang = "en" }: { lang?: "en" | "fr" } = {}) {
     >
       <title id="nv-axes-title">
         {lang === "fr"
-          ? "Un centre NV en trois dimensions : une lacune au centre, liée à quatre sites voisins, dont l’un porte l’azote. Les centres NV pointent selon ces quatre directions. Une flèche montre le champ magnétique."
-          : "One NV centre in three dimensions: a vacancy at the centre, bonded to four neighbouring sites, with the nitrogen on one of them. NV centres point along these four directions. An arrow shows the magnetic field."}
+          ? "Un centre NV en trois dimensions : une lacune au centre, entourée de quatre sites voisins, dont l’un porte l’azote. Les centres NV pointent selon ces quatre directions. Une flèche montre le champ magnétique."
+          : "One NV centre in three dimensions: a vacancy at the centre, surrounded by four neighbouring sites, with the nitrogen on one of them. NV centres point along these four directions. An arrow shows the magnetic field."}
       </title>
 
       {/* bonds */}

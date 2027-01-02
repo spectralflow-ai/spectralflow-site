@@ -1,4 +1,4 @@
-// fr-source: app/(en)/careers/research-scientist/page.tsx sha256:4f0b94e21121774c
+// fr-source: app/(en)/careers/research-scientist/page.tsx sha256:b4af0554e9093ffc
 import type { Metadata } from "next";
 import { JobPage, type JobSection } from "../../../components/JobPage";
 import { BRAND, LEGAL_NAME, SITE_URL } from "../../../lib/fr/facts";
@@ -15,6 +15,9 @@ const DESCRIPTION = "Poste en CDI chez Spectral Flow : mesurer, comparer et dé
 
 /** This offer's own share card (app/lib/share-cards.ts). */
 const OG_IMAGE = shareImage("fr", "research-scientist", `${BRAND} · Chercheuse ou chercheur, capteurs quantiques à diamant. Candidatures jusqu’au 24 janvier 2027.`);
+
+/** The offer closes by itself after its last day (app/lib/careers.ts). */
+export const revalidate = 21600;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -195,7 +198,7 @@ const SECTIONS: JobSection[] = [
     "blocks": [
       {
         "kind": "text",
-        "text": "Écrivez à **info@spectralflow.ai** au plus tard le **24 janvier 2027**, avec votre CV, une publication ou un rapport dont vous êtes fier ou fière, et quelques lignes sur une expérience difficile que vous avez réussie. Chaque candidature recevra une réponse."
+        "text": "Écrivez à **info@spectralflow.ai** au plus tard le **24\u00a0janvier 2027**, avec votre CV, une publication ou un rapport dont vous êtes fier ou fière, et quelques lignes sur une expérience difficile que vous avez réussie. Chaque candidature recevra une réponse."
       },
       {
         "kind": "steps",
@@ -203,7 +206,7 @@ const SECTIONS: JobSection[] = [
           "Un appel vidéo de 20 minutes avec Alexandre Papa, fondateur.",
           "Une discussion technique sur l’une de vos expériences.",
           "Un accord de confidentialité, puis une visite pour voir le prototype et parler du travail.",
-          "Notre décision au plus tard à la mi-février 2027."
+          "Notre décision au plus tard à la mi\u2011février 2027."
         ]
       },
       {
@@ -242,6 +245,7 @@ export default function ResearchScientist() {
       facts={FACTS}
       sections={SECTIONS}
       jsonLd={JSON_LD}
+      lang="fr"
     />
   );
 }

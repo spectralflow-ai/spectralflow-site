@@ -109,8 +109,10 @@ export default function Tools() {
                 <div className="md:col-start-2 lg:col-start-3">
                   {/* The card says it is in English: the full label would not fit the column. */}
                   <Link href={r.cta.href} hrefLang={hrefLangOf(r.cta.href)} className="btn-primary whitespace-nowrap lg:w-full">
-                    {fr(r.cta.label)}
-                    {hrefLangOf(r.cta.href) && <span className="sr-only"> (en anglais)</span>}{" "}
+                    <span>
+                      {fr(r.cta.label)}
+                      {hrefLangOf(r.cta.href) && <span className="sr-only"> (en anglais)</span>}
+                    </span>{" "}
                     <span aria-hidden>→</span>
                   </Link>
                 </div>

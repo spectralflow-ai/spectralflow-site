@@ -33,26 +33,26 @@ const WORDS: Record<Lang, Record<string, Words>> = {
     "quantum-computing": {
       alt: "Chevron pattern of a spin driven by microwaves, with one oscillation drawn in blue.",
       caption:
-        "A spin driven by microwaves: time runs down, distance from resonance runs across. Computed, not measured.",
+        "A spin driven by microwaves. Time reads from top to bottom, the offset from resonance from left to right. Computed, not measured.",
     },
   },
   fr: {
     navigation: {
       alt: "Lignes de niveau d’un relief magnétique, traversées par une trajectoire qui aboutit à une position et à sa borne d’erreur en pointillés.",
-      caption: "Un relief magnétique, une trajectoire, une position et sa borne d’erreur. Calcul, pas une mesure.",
+      caption: "Un relief magnétique, une trajectoire, une position et sa borne d’erreur. Un calcul, pas une mesure.",
     },
     "life-sciences": {
       alt: "Lignes de niveau du champ magnétique de quelques petits aimants placés dans des contours de cellules.",
-      caption: "Le champ magnétique de quelques spins dans des cellules, chacun un minuscule aimant. Calcul, pas une mesure.",
+      caption: "Le champ magnétique de quelques spins dans des cellules, chacun un minuscule aimant. Un calcul, pas une mesure.",
     },
     semiconductors: {
       alt: "Lignes de niveau du champ magnétique au-dessus d’un chemin de courant sinueux.",
-      caption: "Le champ magnétique au-dessus d’un chemin de courant, tel que le verrait un capteur. Calcul, pas une mesure.",
+      caption: "Le champ magnétique au-dessus d’un chemin de courant, tel que le verrait un capteur. Un calcul, pas une mesure.",
     },
     "quantum-computing": {
       alt: "Motif en chevrons d’un spin commandé par des micro-ondes, avec une oscillation tracée en bleu.",
       caption:
-        "Un spin commandé par des micro-ondes : le temps descend, l’écart à la résonance se lit en largeur. Calcul, pas une mesure.",
+        "Un spin commandé par des micro-ondes\u00A0: le temps s’écoule de haut en bas, l’écart à la résonance se lit de gauche à droite. Un calcul, pas une mesure.",
     },
   },
 };

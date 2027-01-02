@@ -1,4 +1,4 @@
-// fr-source: app/lib/verticals.ts sha256:c2efcde2c563305e
+// fr-source: app/lib/verticals.ts sha256:3fc235ca74d6b249
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 
 /**
@@ -45,7 +45,7 @@ const APPLICATION_TEXT: Record<string, Omit<ApplicationPage, Fixed>> = {
     title: "Des capteurs à diamant pour les molécules et les cellules vivantes.",
     tagline: "La RMN de molécules à l’échelle d’une puce, et le bruit magnétique des radicaux libres dans les cellules vivantes.",
     intro:
-      "Les centres NV, ces défauts du diamant que nous utilisons pour la navigation, peuvent aussi lire le vivant, de deux façons : la résonance magnétique nucléaire de molécules posées à la surface d’un diamant, et la relaxométrie, qui suit l’activité des radicaux libres à l’intérieur de cellules vivantes.",
+      "Les centres NV, ces défauts du diamant au cœur de notre capteur de navigation, peuvent aussi lire le vivant, de deux façons\u00A0: la résonance magnétique nucléaire de molécules posées à la surface d’un diamant, et la relaxométrie, qui suit l’activité des radicaux libres à l’intérieur de cellules vivantes.",
     horizon: {
       label: "Axe de recherche",
       note: "Aucun produit aujourd’hui. Les travaux commenceraient ici avec des partenaires de recherche, après la navigation.",
@@ -54,7 +54,7 @@ const APPLICATION_TEXT: Record<string, Omit<ApplicationPage, Fixed>> = {
     metaDescription:
       "Les centres NV du diamant pour les sciences du vivant : RMN sur puce de molécules en surface, et relaxométrie dans les cellules vivantes. Un axe de recherche de Spectral Flow.",
     glyphCaption:
-      "Deux lectures avec des centres NV : une molécule à la surface du diamant, et le bruit des radicaux dans une cellule.",
+      "Deux lectures avec des centres NV\u00A0: une molécule à la surface du diamant, et le bruit des radicaux dans une cellule.",
     teach: {
       eyebrow: "Le domaine",
       h: "Des molécules en surface, et le bruit magnétique d’une cellule vivante.",
@@ -127,7 +127,7 @@ const APPLICATION_TEXT: Record<string, Omit<ApplicationPage, Fixed>> = {
     title: "Voir le courant à l’intérieur de la puce.",
     tagline: "L’imagerie magnétique des chemins de courant et des défauts enfouis, à température ambiante.",
     intro:
-      "À mesure que les puces s’empilent dans des boîtiers 2,5D et 3D, les défauts qui comptent se cachent dans des couches que la lumière et les électrons peinent à atteindre. Un microscope quantique à diamant image le champ magnétique du courant lui-même, à température ambiante, par une mesure qui n’altère pas la pièce.",
+      "À mesure que les puces s’empilent dans des boîtiers 2,5D et 3D, les défauts qui comptent se cachent dans des couches que la lumière et les électrons peinent à atteindre. Un microscope quantique à diamant cartographie le champ magnétique du courant lui-même, à température ambiante, par une mesure qui n’altère pas la pièce.",
     horizon: {
       label: "Marché adjacent",
       note: "La même physique que la navigation, utilisée pour l’imagerie. Aucun instrument proposé aujourd’hui.",
@@ -135,14 +135,14 @@ const APPLICATION_TEXT: Record<string, Omit<ApplicationPage, Fixed>> = {
     metaTitle: "Analyse de défaillance des semi-conducteurs et inspection industrielle",
     metaDescription:
       "La microscopie quantique à diamant pour l’analyse de défaillance et l’inspection : des images magnétiques des chemins de courant et des défauts enfouis. Un marché adjacent pour Spectral Flow.",
-    glyphCaption: "Une couche de centres NV image le champ magnétique d’un chemin de courant enfoui.",
+    glyphCaption: "Une couche de centres NV cartographie le champ magnétique d’un chemin de courant enfoui.",
     teach: {
       eyebrow: "Le domaine",
       h: "Les défauts qui comptent sont enfouis.",
       lead:
         "La mise en boîtier avancée empile le silicium en structures denses 2,5D et 3D. Quand une pièce tombe en panne, le défaut se trouve souvent plusieurs couches plus bas, difficile à atteindre par les méthodes optiques et à faisceau d’électrons.",
       body:
-        "Tout courant crée un champ magnétique, et ce champ traverse les couches qui arrêtent la lumière. L’imager montre où le courant circule réellement, et où il ne devrait pas circuler. Un microscope quantique à diamant cartographie ces champs sur une surface et transforme une image magnétique en une vue des chemins de courant, des courts-circuits et des défauts enfouis. Le même principe s’applique à l’inspection industrielle, où beaucoup de défauts cachés dans les soudures, les batteries et les pièces critiques modifient le champ magnétique local.",
+        "Tout courant crée un champ magnétique, et ce champ traverse les couches qui arrêtent la lumière. Le cartographier montre où le courant circule réellement, et où il ne devrait pas circuler. Un microscope quantique à diamant cartographie ces champs sur une surface et transforme une image magnétique en une vue des chemins de courant, des courts-circuits et des défauts enfouis. Le même principe s’applique à l’inspection industrielle, où beaucoup de défauts cachés dans les soudures, les batteries et les pièces critiques modifient le champ magnétique local.",
     },
     whyNV: {
       eyebrow: "Pourquoi le diamant",
@@ -150,11 +150,11 @@ const APPLICATION_TEXT: Record<string, Omit<ApplicationPage, Fixed>> = {
       points: [
         {
           h: "Une mesure non destructive",
-          p: "Elle image le champ que produit la pièce sous tension. La mesure elle-même n’altère pas la pièce. Certains échantillons demandent tout de même une préparation pour approcher le capteur.",
+          p: "Elle cartographie le champ que produit la pièce sous tension. La mesure elle-même n’altère pas la pièce. Certains échantillons demandent tout de même une préparation pour approcher le capteur.",
         },
         {
           h: "Toute une zone à la fois",
-          p: "Une fine couche de centres NV image un champ de vue d’un seul coup, au lieu de balayer point par point.",
+          p: "Une fine couche de centres NV mesure tout un champ de vue d’un seul coup, au lieu de balayer point par point.",
         },
         {
           h: "Température ambiante",
@@ -173,18 +173,18 @@ const APPLICATION_TEXT: Record<string, Omit<ApplicationPage, Fixed>> = {
         "L’imagerie magnétique de puces par le diamant a été démontrée dans des laboratoires de recherche, et des instruments de ce type existent déjà. Ce que nous apporterions, c’est ce que nous développons pour la navigation : le matériau diamant, sa lecture optique, et un logiciel qui donne chaque valeur avec son incertitude.",
     },
     cta: {
-      h: "Analyse de défaillance ou inspection là où les méthodes classiques s’arrêtent ?",
+      h: "Vos analyses ou vos inspections atteignent la limite des méthodes classiques\u202F?",
       body:
         "Nous aimerions échanger avec les équipes de la mise en boîtier avancée, du stockage d’énergie et de l’inspection des pièces critiques. Dites-nous ce que vous avez besoin de voir.",
     },
     faq: [
       {
         q: "Qu’est-ce qu’un microscope quantique à diamant ?",
-        a: "Un microscope quantique à diamant utilise une fine couche de centres azote-lacune du diamant pour imager les champs magnétiques sur une surface. Comme tout courant électrique produit un champ magnétique, il peut cartographier les chemins du courant, à température ambiante, par une mesure qui n’altère pas l’échantillon.",
+        a: "Un microscope quantique à diamant utilise une fine couche de centres azote-lacune du diamant pour cartographier les champs magnétiques sur une surface. Comme tout courant électrique produit un champ magnétique, il peut cartographier les chemins du courant, à température ambiante, par une mesure qui n’altère pas l’échantillon.",
       },
       {
         q: "Comment trouve-t-il les défauts à l’intérieur d’une puce ?",
-        a: "Les champs magnétiques traversent les couches d’un boîtier qui arrêtent la lumière. En imageant le champ d’une puce sous tension, le microscope montre où le courant circule réellement, ce qui révèle les courts-circuits, les circuits ouverts et les défauts enfouis. Plus un courant est loin du diamant, plus son image est grossière : la profondeur fixe ce que l’on peut résoudre.",
+        a: "Les champs magnétiques traversent les couches d’un boîtier qui arrêtent la lumière. En cartographiant le champ d’une puce sous tension, le microscope montre où le courant circule réellement, ce qui révèle les courts-circuits, les circuits ouverts et les défauts enfouis. Plus un courant est loin du diamant, plus son image est grossière : la profondeur fixe ce que l’on peut résoudre.",
       },
       {
         q: "Que peut-il inspecter au-delà des semi-conducteurs ?",
@@ -216,7 +216,7 @@ const APPLICATION_TEXT: Record<string, Omit<ApplicationPage, Fixed>> = {
       eyebrow: "Le domaine",
       h: "Beaucoup de qubits doivent être gardés au froid.",
       lead:
-        "Plusieurs plateformes de qubits de premier plan fonctionnent à une fraction de degré au-dessus du zéro absolu, dans des réfrigérateurs à dilution. Ce refroidissement ajoute du coût et de la complexité.",
+        "Plusieurs plateformes de qubits de premier plan fonctionnent à une fraction de degré au-dessus du zéro absolu, dans des réfrigérateurs à dilution. Ce refroidissement augmente le coût et la complexité.",
       body:
         "Un centre azote-lacune du diamant se comporte autrement. Son spin électronique peut être préparé et lu avec de la lumière, et contrôlé par micro-ondes, à température ambiante. Couplé à des spins nucléaires voisins, il forme un petit registre quantique. Étendre ce registre à de nombreux qubits connectés reste un problème de recherche ouvert, et la plupart des travaux qui relient des qubits NV à distance se font à des températures cryogéniques.",
     },
@@ -234,7 +234,7 @@ const APPLICATION_TEXT: Record<string, Omit<ApplicationPage, Fixed>> = {
         },
         {
           h: "Un registre local",
-          p: "Des spins nucléaires voisins étendent un centre unique en un petit registre quantique.",
+          p: "Avec les spins nucléaires voisins, un seul centre devient un petit registre quantique.",
         },
         {
           h: "Un socle commun",

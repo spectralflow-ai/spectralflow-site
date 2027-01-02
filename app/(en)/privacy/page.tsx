@@ -140,7 +140,7 @@ export default function Privacy() {
           .
         </Body>
         <Body className="max-w-3xl">
-          If you believe your rights are not respected, you may lodge a complaint with the French
+          If you believe your rights have not been respected, you may lodge a complaint with the French
           data-protection authority, the CNIL (
           <a href="https://www.cnil.fr" className="underline underline-offset-4" style={{ color: "var(--accent)" }} target="_blank" rel="noopener noreferrer">
             cnil.fr

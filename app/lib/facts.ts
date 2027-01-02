@@ -49,7 +49,7 @@ export const PATENT_DETAIL = `${PATENT_APPLICATIONS}\u00a0patent applications fi
 /* ----- Stage --------------------------------------------------------- */
 
 export const STAGE_LINE =
-  "Our first mobile prototype is designed and its assembly is under way.";
+  "Our first mobile prototype has been designed and is being assembled.";
 
 /* ----- Company on paper ---------------------------------------------- */
 

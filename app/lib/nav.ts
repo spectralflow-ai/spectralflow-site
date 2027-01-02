@@ -33,7 +33,7 @@ export const NAV: NavSection[] = [
       {
         label: "The error bound",
         href: "/applications/navigation#bound",
-        blurb: "Every fix comes with how wrong it can be.",
+        blurb: "Every fix says how wrong it can be.",
       },
       {
         label: "How it works",
@@ -43,7 +43,7 @@ export const NAV: NavSection[] = [
       {
         label: "Situations",
         href: "/applications/navigation#situations",
-        blurb: "Survey, at sea, in the air and in space.",
+        blurb: "Survey, sea, air and space.",
       },
       {
         label: "FAQ",
@@ -69,12 +69,12 @@ export const NAV: NavSection[] = [
       {
         label: "Simulation first",
         href: "/technology#simulation",
-        blurb: "Designed in simulation, checked against published experiments.",
+        blurb: "Our simulation, checked against published experiments.",
       },
       {
         label: "Where we stand",
         href: "/company#where-we-stand",
-        blurb: "What is done and what comes next, dated.",
+        blurb: "What is done and what comes next, with dates.",
       },
     ],
   },
@@ -90,7 +90,7 @@ export const NAV: NavSection[] = [
       {
         label: "Life sciences",
         href: "/applications/life-sciences",
-        blurb: "Magnetic resonance on small samples, and the magnetic signature of cells.",
+        blurb: "Magnetic resonance on small samples, and free radicals in living cells.",
       },
       {
         label: "Semiconductors & industry",
@@ -107,7 +107,7 @@ export const NAV: NavSection[] = [
   {
     label: "Resources",
     links: [
-      { label: "News", href: "/news", blurb: "Milestones and notes from the work." },
+      { label: "News", href: "/news", blurb: "Milestones, events and insights." },
       { label: "Events", href: "/events", blurb: "Where to meet us, and where we have been." },
       { label: "Glossary", href: "/glossary", blurb: "The terms of quantum navigation, explained." },
       { label: "Press kit", href: "/press", blurb: "Facts, boilerplate, logos and contact." },
@@ -123,7 +123,7 @@ export const NAV: NavSection[] = [
       {
         label: "Support & memberships",
         href: "/company#support",
-        blurb: "Recognitions, memberships and selections.",
+        blurb: "Recognition, memberships and selections.",
       },
       { label: "Careers", href: "/careers", blurb: "Open roles, and how we recruit." },
       { label: "Contact", href: "/contact", blurb: "Programmes, laboratories, press." },
