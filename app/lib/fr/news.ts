@@ -1,4 +1,4 @@
-// fr-source: app/lib/news.ts sha256:9319e353fd415805
+// fr-source: app/lib/news.ts sha256:7356736564b5cbd5
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 
 /**
@@ -73,7 +73,7 @@ const TEXT: Record<string, PostText> = {
     body: [
       "Notre projet européen a été retenu en décembre 2026. Sa convention est en préparation.",
       "Le projet est purement civil. Il couvre les campagnes de mesure sur notre premier prototype mobile, une feuille de route technique établie avec de futurs utilisateurs et des fabricants, et un plan pour produire le capteur en Europe.",
-      "Il fait suite à notre premier financement public, acquis en 2026. L’assemblage du prototype est en cours.",
+      "Il fait suite à notre premier financement public, acquis en 2026 dans le cadre de France 2030. L’assemblage du prototype est en cours.",
     ],
     ctaLabel: "Où nous en sommes",
   },

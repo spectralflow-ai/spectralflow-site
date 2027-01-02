@@ -1,4 +1,4 @@
-// fr-source: app/(en)/page.tsx sha256:786485b2ea8fe6a0
+// fr-source: app/(en)/page.tsx sha256:38ab6d0d64f8b162
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -319,8 +319,8 @@ function Hero() {
             className="hero-rise text-[1.0625rem] md:text-lg leading-relaxed max-w-[34rem] mt-6 md:mt-8"
             style={{ color: "var(--text-secondary)", animationDelay: "160ms" }}
           >
-            Nous lisons le champ magnétique de la Terre avec des défauts atomiques du diamant, et nous
-            rendons une position avec une borne d’erreur garantie.
+            Notre instrument est conçu pour lire le champ magnétique de la Terre avec des défauts atomiques
+            du diamant, et pour donner une position avec une borne d’erreur garantie.
           </p>
           <div
             className="hero-rise flex flex-wrap items-center gap-x-7 gap-y-4 mt-8 md:mt-10"

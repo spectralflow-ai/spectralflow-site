@@ -848,8 +848,8 @@ export default function FlightDeck({
               </strong>{" "}
               This flight crosses a synthetic map. On a real mission, the
               precision of each fix depends on the map and the terrain, and it
-              comes with the fix: about a metre over magnetically rich terrain
-              with a fine map, tens of metres over ordinary terrain; over flat
+              comes with the fix: finest over magnetically rich terrain
+              with a fine map, coarser over ordinary terrain; over flat
               terrain or with a coarse map, the instrument is designed to refuse
               the fix and say so.
             </p>

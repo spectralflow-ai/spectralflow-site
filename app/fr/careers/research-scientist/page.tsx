@@ -1,4 +1,4 @@
-// fr-source: app/(en)/careers/research-scientist/page.tsx sha256:b4af0554e9093ffc
+// fr-source: app/(en)/careers/research-scientist/page.tsx sha256:7984a8f8d9c28ee4
 import type { Metadata } from "next";
 import { JobPage, type JobSection } from "../../../components/JobPage";
 import { BRAND, LEGAL_NAME, SITE_URL } from "../../../lib/fr/facts";
@@ -71,7 +71,7 @@ const SECTIONS: JobSection[] = [
       },
       {
         "kind": "text",
-        "text": "Notre premier prototype mobile est conçu et en cours d’assemblage ; ses premières mesures sont prévues au premier semestre 2027. Notre premier financement public est acquis, et notre projet européen a été retenu en décembre 2026. Sa convention est en préparation. Nous travaillons avec des laboratoires de recherche européens sur la croissance du diamant, la nanofabrication, la photonique et la physique du spin."
+        "text": "Notre premier prototype mobile est conçu et en cours d’assemblage ; ses premières mesures sont prévues au premier semestre 2027. Notre premier financement public est acquis dans le cadre de France 2030, et notre projet européen a été retenu en décembre 2026. Sa convention est en préparation. Nous travaillons avec des laboratoires de recherche européens sur la croissance du diamant, la nanofabrication, la photonique et la physique du spin."
       }
     ]
   },
@@ -96,7 +96,7 @@ const SECTIONS: JobSection[] = [
         "title": "Mesurer",
         "items": [
           "Écrire le protocole de mesure et mener les campagnes d’essais sur le prototype.",
-          "Identifier chaque source de bruit : laser, hyperfréquences, électronique, diamant, véhicule.",
+          "Identifier chaque source de bruit : laser, micro-ondes, électronique, diamant, véhicule.",
           "Comparer notre capteur à d’autres magnétomètres dans les mêmes conditions."
         ]
       },
@@ -150,7 +150,7 @@ const SECTIONS: JobSection[] = [
         "items": [
           "Doctorat en physique, photonique, électronique ou domaine proche, obtenu ou soutenu avant la prise de poste.",
           "Pratique expérimentale : vous avez monté une expérience vous-même, vous l’avez fait fonctionner et vous en avez résolu les problèmes.",
-          "Compétences solides dans au moins un de ces domaines : centres NV, physique du spin ou résonance magnétique ; atomes froids, vapeurs atomiques ou magnétométrie optique ; lasers, photonique ou détection à bas bruit ; hyperfréquences ou traitement du signal.",
+          "Compétences solides dans au moins un de ces domaines : centres NV, physique du spin ou résonance magnétique ; atomes froids, vapeurs atomiques ou magnétométrie optique ; lasers, photonique ou détection à bas bruit ; électronique micro-ondes ou traitement du signal.",
           "Python ou un langage équivalent, pour piloter des instruments et analyser des données.",
           "Bon niveau d’anglais professionnel. Le français n’est pas exigé."
         ]
@@ -198,7 +198,7 @@ const SECTIONS: JobSection[] = [
     "blocks": [
       {
         "kind": "text",
-        "text": "Écrivez à **info@spectralflow.ai** au plus tard le **24\u00a0janvier 2027**, avec votre CV, une publication ou un rapport dont vous êtes fier ou fière, et quelques lignes sur une expérience difficile que vous avez réussie. Chaque candidature recevra une réponse."
+        "text": "Écrivez à **info@spectralflow.ai** au plus tard le **24 janvier 2027**, avec votre CV, une publication ou un rapport dont vous êtes fier ou fière, et quelques lignes sur une expérience difficile que vous avez réussie. Chaque candidature recevra une réponse."
       },
       {
         "kind": "steps",
@@ -206,12 +206,12 @@ const SECTIONS: JobSection[] = [
           "Un appel vidéo de 20 minutes avec Alexandre Papa, fondateur.",
           "Une discussion technique sur l’une de vos expériences.",
           "Un accord de confidentialité, puis une visite pour voir le prototype et parler du travail.",
-          "Notre décision au plus tard à la mi\u2011février 2027."
+          "Notre décision au plus tard à la mi‑février 2027."
         ]
       },
       {
         "kind": "text",
-        "text": "Toutes les candidatures sont les bienvenues, quelles que soient votre origine et votre situation. Si vous ne remplissez pas tous les critères, dites-nous ce que vous apporteriez. Vos données servent uniquement à étudier votre candidature. Vos droits : spectralflow.ai/fr/privacy."
+        "text": "Toutes les candidatures sont les bienvenues, quelles que soient votre origine et votre situation. Si vous ne remplissez pas tous les critères, dites-nous ce que vous apporteriez. Vos données servent à étudier votre candidature et, sauf refus de votre part, à vous recontacter pour un autre poste dans les deux ans. Vos droits : spectralflow.ai/fr/privacy."
       }
     ]
   }

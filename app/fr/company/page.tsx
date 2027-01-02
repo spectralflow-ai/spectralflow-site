@@ -1,4 +1,4 @@
-// fr-source: app/(en)/company/page.tsx sha256:0a4eb684f319cec4
+// fr-source: app/(en)/company/page.tsx sha256:da40e890cad4e00b
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -205,6 +205,7 @@ const MILESTONES: Milestone[] = [
     when: "Octobre 2026",
     dateTime: "2026-10",
     title: "Premier financement public acquis",
+    body: "Ce projet a été financé par l'État dans le cadre de France 2030.",
   },
   {
     status: "done",

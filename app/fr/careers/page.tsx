@@ -1,4 +1,4 @@
-// fr-source: app/(en)/careers/page.tsx sha256:8327e0d9ab585e82
+// fr-source: app/(en)/careers/page.tsx sha256:e7cca656b42bc053
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -87,7 +87,7 @@ const JOIN = [
   },
   {
     t: "Un projet européen",
-    d: "Il a été retenu en décembre 2026 et sa convention de subvention est en préparation. Notre premier financement public est acquis.",
+    d: "Il a été retenu en décembre 2026 et sa convention de subvention est en préparation. Notre premier financement public est acquis dans le cadre de France 2030.",
   },
   {
     t: "Des laboratoires avec qui travailler",
@@ -250,8 +250,8 @@ export default function CarrieresPage() {
               <Body className="max-w-xl">
                 Nous accueillons aussi les demandes de stage et les candidatures de chercheurs et de
                 postdoctorants dont les travaux sont proches des nôtres : croissance et nanofabrication du
-                diamant, physique du spin, photonique et navigation magnétique. Vos données servent
-                uniquement à étudier votre candidature :{" "}
+                diamant, physique du spin, photonique et navigation magnétique. Comment nous
+                utilisons vos données, et{" "}
                 <Link
                   href={frHref("/privacy")}
                   className="underline underline-offset-4 decoration-[var(--border-strong)] hover:decoration-current"

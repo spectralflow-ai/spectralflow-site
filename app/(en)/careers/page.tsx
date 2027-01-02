@@ -84,7 +84,7 @@ const JOIN = [
   },
   {
     t: "A European project",
-    d: "It was selected in December 2026 and its grant agreement is being prepared. Our first public funding is secured.",
+    d: "It was selected in December 2026 and its grant agreement is being prepared. Our first public funding is secured as part of France 2030.",
   },
   {
     t: "Laboratories to work with",
@@ -247,7 +247,7 @@ export default function CareersPage() {
               <Body className="max-w-xl">
                 We also welcome applications for internships, and from researchers and postdocs whose work is
                 close to ours: diamond growth and nanofabrication, spin physics, photonics and magnetic
-                navigation. We use your data only to consider your application:{" "}
+                navigation. How we use your data, and{" "}
                 <Link
                   href="/privacy"
                   className="underline underline-offset-4 decoration-[var(--border-strong)] hover:decoration-current"

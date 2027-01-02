@@ -1,4 +1,4 @@
-// fr-source: app/(en)/privacy/page.tsx sha256:f092ad33148c3dce
+// fr-source: app/(en)/privacy/page.tsx sha256:9c017b61dc8b1c4e
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -129,8 +129,9 @@ export default function Privacy() {
         <Body className="max-w-3xl mb-4">
           Nous conservons les données des demandes le temps de traiter votre demande et la relation
           qui s’ensuit, et au plus trois ans après notre dernier échange&#8239;; nous les supprimons
-          ensuite. Les candidatures servent uniquement à étudier votre candidature et sont supprimées au
-          plus tard deux ans après notre dernier contact. Nous ne vendons pas de données personnelles. Elles peuvent être traitées par nos
+          ensuite. Si vous candidatez, vos données servent à étudier votre candidature et, sauf refus de votre
+          part, à vous recontacter pour un autre poste&#8239;; vous pouvez refuser à tout moment, sans
+          donner de motif. Elles sont supprimées au plus tard deux ans après notre dernier contact. Nous ne vendons pas de données personnelles. Elles peuvent être traitées par nos
           prestataires (hébergement, calcul et acheminement des courriels, nommés ci-dessus), qui
           agissent sur nos instructions. Certains d’entre eux opèrent hors de l’Union européenne,
           notamment aux États-Unis&#8239;; ces transferts reposent sur les garanties prévues par le

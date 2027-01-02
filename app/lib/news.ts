@@ -75,7 +75,7 @@ const ENTRIES: Post[] = [
     body: [
       "Our European project was selected in December 2026. Its grant agreement is being prepared.",
       "The project is purely civilian. It covers the measurement campaigns on our first mobile prototype, a technical roadmap drawn up with future users and manufacturers, and a plan to produce the sensor in Europe.",
-      "It comes after our first public funding, secured in 2026. The assembly of the prototype is under way.",
+      "It comes after our first public funding, secured in 2026 as part of France 2030. The assembly of the prototype is under way.",
     ],
     cta: { href: "/company#where-we-stand", label: "Where we stand" },
   },

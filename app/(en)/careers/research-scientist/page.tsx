@@ -66,11 +66,11 @@ const SECTIONS: JobSection[] = [
     "blocks": [
       {
         "kind": "text",
-        "text": "Spectral Flow is a French deep-tech company founded in 2026. We are designing quantum sensors that use NV centres in diamond and work at room temperature. Our first application is navigation without GPS, by reading the Earth's magnetic field from a moving vehicle."
+        "text": "Spectral Flow is a French deeptech company founded in 2026. We are designing quantum sensors that use NV centres in diamond and work at room temperature. Our first application is navigation without GPS, by reading the Earth's magnetic field from a moving vehicle."
       },
       {
         "kind": "text",
-        "text": "Our first mobile prototype has been designed and is being assembled; its first measurements are planned for the first half of 2027. Our first public funding is secured, and our European project was selected in December 2026. Its grant agreement is being prepared. We work with research laboratories in Europe on diamond growth, nanofabrication, photonics and spin physics."
+        "text": "Our first mobile prototype has been designed and is being assembled; its first measurements are planned for the first half of 2027. Our first public funding is secured as part of France 2030, and our European project was selected in December 2026. Its grant agreement is being prepared. We work with research laboratories in Europe on diamond growth, nanofabrication, photonics and spin physics."
       }
     ]
   },
@@ -210,7 +210,7 @@ const SECTIONS: JobSection[] = [
       },
       {
         "kind": "text",
-        "text": "We welcome applications from people of all backgrounds. If you do not meet every point, tell us what you would bring. We use your data only to consider your application. Your rights: spectralflow.ai/privacy."
+        "text": "We welcome applications from people of all backgrounds. If you do not meet every point, tell us what you would bring. We use your data to consider your application and, unless you object, to contact you about another position within two years. Your rights: spectralflow.ai/privacy."
       }
     ]
   }

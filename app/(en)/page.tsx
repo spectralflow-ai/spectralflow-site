@@ -315,8 +315,8 @@ function Hero() {
             className="hero-rise text-[1.0625rem] md:text-lg leading-relaxed max-w-[34rem] mt-6 md:mt-8"
             style={{ color: "var(--text-secondary)", animationDelay: "160ms" }}
           >
-            We read the Earth&apos;s magnetic field with atomic-scale defects in diamond, and return a
-            position with a guaranteed error bound.
+            Our instrument is designed to read the Earth&apos;s magnetic field with atomic-scale defects in
+            diamond, and to return a position with a guaranteed error bound.
           </p>
           <div
             className="hero-rise flex flex-wrap items-center gap-x-7 gap-y-4 mt-8 md:mt-10"

@@ -372,6 +372,7 @@ const MILESTONES: Milestone[] = [
     when: "Octobre 2026",
     dateTime: "2026-10",
     title: "Premier financement public acquis",
+    body: "Ce projet a été financé par l'État dans le cadre de France 2030.",
   },
   {
     status: "done",
@@ -550,7 +551,7 @@ export default function EnBref() {
               <div className="hero-rise" style={{ animationDelay: "140ms" }}>
                 <Lead className="max-w-xl mt-7">
                   {fr(
-                    "Nous lisons le champ magnétique de la Terre avec des défauts atomiques du diamant, et nous rendons une position avec une borne d'erreur garantie."
+                    "Notre instrument est conçu pour lire le champ magnétique de la Terre avec des défauts atomiques du diamant, et pour donner une position avec une borne d'erreur garantie."
                   )}
                 </Lead>
                 <Body className="max-w-xl mt-4">

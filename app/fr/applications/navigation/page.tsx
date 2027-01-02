@@ -1,4 +1,4 @@
-// fr-source: app/(en)/applications/navigation/page.tsx sha256:5e6532fa0bafe404
+// fr-source: app/(en)/applications/navigation/page.tsx sha256:2011f592674ddb29
 // Généré par traduction de la page anglaise : corriger l'anglais ou le cahier, puis retraduire.
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -58,7 +58,7 @@ const DESCRIPTION = fr(
 );
 /** Longer version for share cards. */
 const SHARE_DESCRIPTION = fr(
-  "Spectral Flow conçoit des magnétomètres quantiques à diamant pour la navigation, là où le positionnement par satellite n'est pas digne de confiance. L'instrument lit le champ magnétique de la Terre, le compare à une carte et donne chaque position avec sa borne d'erreur."
+  "Spectral Flow conçoit des magnétomètres quantiques à diamant pour la navigation, là où le positionnement par satellite n'est pas digne de confiance. L'instrument est conçu pour lire le champ magnétique de la Terre, le comparer à une carte et donner chaque position avec sa borne d'erreur."
 );
 /** This page's own share card (app/lib/share-cards.ts). */
 const SHARE_IMAGE = shareImage(
@@ -418,7 +418,7 @@ export default function NavigationPage() {
               </Lead>
               <Body className="max-w-xl mt-4">
                 {fr(
-                  "L'instrument lit le champ magnétique de la Terre, le compare à une carte et donne chaque position avec une borne d'erreur garantie."
+                  "L'instrument est conçu pour lire le champ magnétique de la Terre, le comparer à une carte et donner chaque position avec une borne d'erreur garantie."
                 )}
               </Body>
             </div>

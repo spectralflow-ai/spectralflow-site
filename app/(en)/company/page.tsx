@@ -166,6 +166,7 @@ const MILESTONES: Milestone[] = [
     when: "October 2026",
     dateTime: "2026-10",
     title: "First public funding secured",
+    body: "This project was funded by the French State as part of France 2030.",
   },
   {
     status: "done",

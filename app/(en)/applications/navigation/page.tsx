@@ -36,7 +36,7 @@ const DESCRIPTION =
   "Diamond quantum magnetometers for navigation where satellite positioning cannot be trusted. Each position comes with its error bound.";
 /** Longer version for share cards. */
 const SHARE_DESCRIPTION =
-  "Spectral Flow designs diamond quantum magnetometers for navigation where satellite positioning cannot be trusted. The instrument reads the Earth's magnetic field, matches it to a map and returns each position with its error bound.";
+  "Spectral Flow designs diamond quantum magnetometers for navigation where satellite positioning cannot be trusted. The instrument is designed to read the Earth's magnetic field, match it to a map and return each position with its error bound.";
 
 /** This page's own share card (app/lib/share-cards.ts). */
 const OG_IMAGE = shareImage("en", "navigation", `${BRAND} · Navigation that knows how wrong it can be.`);
@@ -337,8 +337,8 @@ export default function NavigationPage() {
                 trusted.
               </Lead>
               <Body className="max-w-xl mt-4">
-                The instrument reads the Earth&apos;s magnetic field, matches it to a map and returns
-                each position with a guaranteed error bound.
+                The instrument is designed to read the Earth&apos;s magnetic field, match it to a map and
+                return each position with a guaranteed error bound.
               </Body>
             </div>
             <div className="hero-rise" style={{ animationDelay: "260ms" }}>

@@ -1,4 +1,4 @@
-// fr-source: app/(en)/careers/industrialisation/page.tsx sha256:5427f4e5de95a1b7
+// fr-source: app/(en)/careers/industrialisation/page.tsx sha256:52d17b76dde65515
 import type { Metadata } from "next";
 import { JobPage, type JobSection } from "../../../components/JobPage";
 import { BRAND, LEGAL_NAME, SITE_URL } from "../../../lib/fr/facts";
@@ -111,7 +111,7 @@ const SECTIONS: JobSection[] = [
         "items": [
           "Confronter vos idées à la physique, aux coûts et à des fabricants européens.",
           "Vérifier les tolérances que chaque procédé de fabrication sait tenir, et prévoir les essais que le capteur devra passer.",
-          "Proposer ce que nous ferions nous-mêmes et ce que nous confierions, avec une deuxième source pour les pièces critiques.",
+          "Proposer ce que nous ferions nous-mêmes et ce que nous confierions à d’autres, avec une deuxième source pour les pièces critiques.",
           "Écrire un plan que l’on peut exécuter : étapes, coûts, risques, règles de dessin."
         ]
       }
@@ -190,7 +190,7 @@ const SECTIONS: JobSection[] = [
     "blocks": [
       {
         "kind": "text",
-        "text": "Écrivez à **info@spectralflow.ai** au plus tard le **24\u00a0janvier 2027**, avec votre CV et la réponse à une question : qu’avez-vous fait autrement que tout le monde, et mené jusqu’au bout ? Dites-nous l’idée, l’obstacle et le résultat. Chaque message recevra une réponse."
+        "text": "Écrivez à **info@spectralflow.ai** au plus tard le **24 janvier 2027**, avec votre CV et la réponse à une question : qu’avez-vous fait autrement que tout le monde, et mené jusqu’au bout ? Dites-nous l’idée, l’obstacle et le résultat. Chaque message recevra une réponse."
       },
       {
         "kind": "steps",
@@ -202,7 +202,7 @@ const SECTIONS: JobSection[] = [
       },
       {
         "kind": "text",
-        "text": "Vos données servent uniquement à étudier votre candidature. Vos droits : spectralflow.ai/fr/privacy."
+        "text": "Vos données servent à étudier votre dossier et, sauf refus de votre part, à vous recontacter dans les deux ans. Vos droits : spectralflow.ai/fr/privacy."
       }
     ]
   }

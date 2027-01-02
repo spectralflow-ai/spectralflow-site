@@ -66,7 +66,7 @@ const SECTIONS: JobSection[] = [
     "blocks": [
       {
         "kind": "text",
-        "text": "Spectral Flow is a French deep-tech company founded in 2026. We are designing quantum sensors that use NV centres in diamond and work at room temperature. Our first application is navigation without GPS, by reading the Earth's magnetic field from a moving vehicle. Our first mobile prototype is being assembled, and our European project was selected in December 2026."
+        "text": "Spectral Flow is a French deeptech company founded in 2026. We are designing quantum sensors that use NV centres in diamond and work at room temperature. Our first application is navigation without GPS, by reading the Earth's magnetic field from a moving vehicle. Our first mobile prototype is being assembled, and our European project was selected in December 2026."
       }
     ]
   },
@@ -201,7 +201,7 @@ const SECTIONS: JobSection[] = [
       },
       {
         "kind": "text",
-        "text": "We use your data only to consider your application. Your rights: spectralflow.ai/privacy."
+        "text": "We use your data to consider your message and, unless you object, to contact you again within two years. Your rights: spectralflow.ai/privacy."
       }
     ]
   }

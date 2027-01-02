@@ -63,7 +63,7 @@ Design work starts in simulation. The simulation is checked against a register o
 ## Key facts (as of ${FACTS_AS_OF})
 - ${STAGE_LINE} Its first measurements are planned for the first half of 2027.
 - ${PATENT_DETAIL}
-- First public funding secured in October 2026.
+- First public funding secured in October 2026. This project was funded by the French State as part of France 2030.
 - A European project was selected in December 2026; its grant agreement is being prepared. It is purely civilian: measurements on the first prototype, a technical roadmap with users and manufacturers, and a plan to produce the sensor in Europe.
 - ${LEGAL_NAME}, registered on ${REGISTERED_LABEL}, ${RCS}, ${ADDRESS.locality}, ${ADDRESS.country}.
 - ${FOUNDER.role}: ${FOUNDER.name}. Background: twenty-five years in finance and operations.
